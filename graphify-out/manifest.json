@@ -1,0 +1,320 @@
+{
+  "README.md": {
+    "mtime": 1796090717.1645424,
+    "seen": 1796093127.0862474,
+    "ast_hash": "25c8b1a61016e4e6e2fe9de160987c56",
+    "semantic_hash": "25c8b1a61016e4e6e2fe9de160987c56"
+  },
+  "docs/superpowers/plans/2026-11-30-incremento-0-e-fase-1-core-tabuleiro.md": {
+    "mtime": 1796092546.8198497,
+    "seen": 1796093127.0862541,
+    "ast_hash": "fb262b6be6c61cf8638de3e67047c709",
+    "semantic_hash": "fb262b6be6c61cf8638de3e67047c709"
+  },
+  "docs/superpowers/specs/2026-11-30-azurechess-master-design.md": {
+    "mtime": 1796092303.7978065,
+    "seen": 1796093127.0862577,
+    "ast_hash": "24ced34a10379f6157d4cc747780b46a",
+    "semantic_hash": "24ced34a10379f6157d4cc747780b46a"
+  },
+  "docs/superpowers/specs/2026-11-30-especificacao-original.md": {
+    "mtime": 1796090550.9557676,
+    "seen": 1796093127.0862596,
+    "ast_hash": "d1457e708fdf8834c183fc910b9f1c86",
+    "semantic_hash": "d1457e708fdf8834c183fc910b9f1c86"
+  },
+  ".dependency-cruiser.cjs": {
+    "mtime": 1796123258.2577875,
+    "seen": 1796141579.282881,
+    "ast_hash": "488412ba0eca24063c2254a9f98c317f",
+    "semantic_hash": ""
+  },
+  ".github/workflows/ci.yml": {
+    "mtime": 1796123218.76285,
+    "seen": 1796141579.2828884,
+    "ast_hash": "886e8545c6c1ed32d82d0850ce9c3227",
+    "semantic_hash": ""
+  },
+  "content/curriculum/samples/ex_tactic_mate_f7_001.json": {
+    "mtime": 1796124536.8938477,
+    "seen": 1796141579.2828922,
+    "ast_hash": "9b1cf466e7f649692fc39aaf8023debd",
+    "semantic_hash": ""
+  },
+  "docker-compose.yml": {
+    "mtime": 1796123258.2976196,
+    "seen": 1796141579.2828941,
+    "ast_hash": "a4a3d26a5418a1f4f11fb4ca45ba211f",
+    "semantic_hash": ""
+  },
+  "eslint.config.mjs": {
+    "mtime": 1796123191.6473367,
+    "seen": 1796141579.282896,
+    "ast_hash": "25e7b3f7c5367ffaccdf9507b0719076",
+    "semantic_hash": ""
+  },
+  "next.config.ts": {
+    "mtime": 1796123189.9810665,
+    "seen": 1796141579.282898,
+    "ast_hash": "7b62785a4da10e84ab909d044f340dff",
+    "semantic_hash": ""
+  },
+  "package.json": {
+    "mtime": 1796123244.3668299,
+    "seen": 1796141579.2828994,
+    "ast_hash": "a816d2e7f5b3a89829338417c06aae7c",
+    "semantic_hash": ""
+  },
+  "postcss.config.mjs": {
+    "mtime": 1796123190.768016,
+    "seen": 1796141579.2829013,
+    "ast_hash": "e9d66e1263ec6f84f9c7f4b88b00e4f9",
+    "semantic_hash": ""
+  },
+  "src/adapters/audio-sfx/web-audio-sfx-adapter.ts": {
+    "mtime": 1796125663.6144476,
+    "seen": 1796141579.2829027,
+    "ast_hash": "9ce5a2aafd80761d3b0878de660f435f",
+    "semantic_hash": ""
+  },
+  "src/app/design-system/design-system-toolbar.tsx": {
+    "mtime": 1796141324.6103065,
+    "seen": 1796141579.2829046,
+    "ast_hash": "ce89f512295cf84dfd814bcb38d34fe5",
+    "semantic_hash": ""
+  },
+  "src/app/design-system/page.tsx": {
+    "mtime": 1796141490.599262,
+    "seen": 1796141579.282906,
+    "ast_hash": "385a52e9a7460114a418716edf78242a",
+    "semantic_hash": ""
+  },
+  "src/app/globals.css": {
+    "mtime": 1796125073.9032035,
+    "seen": 1796141579.2829077,
+    "ast_hash": "7c4ff904f17f703b1e579e520d37352c",
+    "semantic_hash": ""
+  },
+  "src/app/layout.tsx": {
+    "mtime": 1796125074.904509,
+    "seen": 1796141579.2829092,
+    "ast_hash": "b2abba2441487a43a811f956607254ba",
+    "semantic_hash": ""
+  },
+  "src/app/page.tsx": {
+    "mtime": 1796141323.6713796,
+    "seen": 1796141579.282911,
+    "ast_hash": "17495b5703ffa4eaba30c534435143f3",
+    "semantic_hash": ""
+  },
+  "src/app/workbench-root.tsx": {
+    "mtime": 1796141322.7631629,
+    "seen": 1796141579.2829125,
+    "ast_hash": "c2cdb9bc3f3f5cdb88fbf53107b5691a",
+    "semantic_hash": ""
+  },
+  "src/contracts/curriculum-schema.ts": {
+    "mtime": 1796124542.6681192,
+    "seen": 1796141579.2829142,
+    "ast_hash": "dabdef2fe8146f2af257ab88abb50fbb",
+    "semantic_hash": ""
+  },
+  "src/contracts/index.ts": {
+    "mtime": 1796124533.9447434,
+    "seen": 1796141579.2829156,
+    "ast_hash": "257fcaf294ba3da8c827a776cb3420c7",
+    "semantic_hash": ""
+  },
+  "src/core/chess/chess-engine-rules.ts": {
+    "mtime": 1796124044.7659326,
+    "seen": 1796141579.282917,
+    "ast_hash": "53c8c93135a1976be234f428fc0a314a",
+    "semantic_hash": ""
+  },
+  "src/core/chess/types.ts": {
+    "mtime": 1796124044.790959,
+    "seen": 1796141579.2829192,
+    "ast_hash": "aa6d150d01580fdf430e2a174807c6c9",
+    "semantic_hash": ""
+  },
+  "src/core/curriculum/validate-exercise.ts": {
+    "mtime": 1796124542.7733936,
+    "seen": 1796141579.2829206,
+    "ast_hash": "c29eb1ce7777401716f391c357bc9b0d",
+    "semantic_hash": ""
+  },
+  "src/core/index.ts": {
+    "mtime": 1796124535.7846062,
+    "seen": 1796141579.2829223,
+    "ast_hash": "2f7495054a44b28830611b55107a171e",
+    "semantic_hash": ""
+  },
+  "src/core/ports/audio-port.ts": {
+    "mtime": 1796123999.8278525,
+    "seen": 1796141579.2829237,
+    "ast_hash": "e6a5bfc9e0fd5796f4c37b79b1b0d93b",
+    "semantic_hash": ""
+  },
+  "src/features/board-workbench/board-workbench.tsx": {
+    "mtime": 1796141490.8328,
+    "seen": 1796141579.2829254,
+    "ast_hash": "67247d035994c45fe65a405666300a49",
+    "semantic_hash": ""
+  },
+  "src/features/board-workbench/preset-positions.ts": {
+    "mtime": 1796141490.8402238,
+    "seen": 1796141579.2829268,
+    "ast_hash": "b92ffe8001f6eea5553773c42fcf1337",
+    "semantic_hash": ""
+  },
+  "src/shared/board/arrow-palette.ts": {
+    "mtime": 1796126149.893643,
+    "seen": 1796141579.2829285,
+    "ast_hash": "ba31e2211eb8aeba8fbf5fd2f64987b5",
+    "semantic_hash": ""
+  },
+  "src/shared/board/interactive-chessboard.tsx": {
+    "mtime": 1796126819.536225,
+    "seen": 1796141579.2829301,
+    "ast_hash": "0f56cdbc45e4169fc093d3c62f9d0e58",
+    "semantic_hash": ""
+  },
+  "src/shared/design-system/board-preferences-context.tsx": {
+    "mtime": 1796125072.8990815,
+    "seen": 1796141579.282932,
+    "ast_hash": "f13be5f9b97e4948fc3e9a81b6f1a763",
+    "semantic_hash": ""
+  },
+  "src/shared/design-system/juicy-button.tsx": {
+    "mtime": 1796125071.9435706,
+    "seen": 1796141579.2829335,
+    "ast_hash": "5db533527e2a201b1bfb5b96f116c312",
+    "semantic_hash": ""
+  },
+  "src/shared/lib/cn.ts": {
+    "mtime": 1796125071.0627825,
+    "seen": 1796141579.2829347,
+    "ast_hash": "2d01b535f0be7422af24560c9f31c327",
+    "semantic_hash": ""
+  },
+  "tests/adapters/web-audio-sfx-adapter.test.ts": {
+    "mtime": 1796125663.92651,
+    "seen": 1796141579.2829366,
+    "ast_hash": "d6824cc2df1d25e08fb2679e5aa8be0e",
+    "semantic_hash": ""
+  },
+  "tests/arch/boundaries.arch.test.ts": {
+    "mtime": 1796122982.7640843,
+    "seen": 1796141579.282938,
+    "ast_hash": "64c67af9d9bdf5e8f1518e018de2dcb8",
+    "semantic_hash": ""
+  },
+  "tests/arch/curriculum-integrity.arch.test.ts": {
+    "mtime": 1796124542.8281808,
+    "seen": 1796141579.2829397,
+    "ast_hash": "9040c7767af34d4b0b109e16fdc630d2",
+    "semantic_hash": ""
+  },
+  "tests/core/chess/chess-engine-rules.test.ts": {
+    "mtime": 1796124038.2374258,
+    "seen": 1796141579.282941,
+    "ast_hash": "d0c24e30c8bb463e72466000dab80ec1",
+    "semantic_hash": ""
+  },
+  "tests/features/board-workbench.test.tsx": {
+    "mtime": 1796141491.0916066,
+    "seen": 1796141579.2829428,
+    "ast_hash": "aaf9a8e23f875ab8a19293081c4f6cea",
+    "semantic_hash": ""
+  },
+  "tests/shared/interactive-chessboard.test.tsx": {
+    "mtime": 1796127006.9388826,
+    "seen": 1796141579.2829442,
+    "ast_hash": "966e1a34fb036a3ee8951fd7e9c912a8",
+    "semantic_hash": ""
+  },
+  "tests/shared/juicy-button.test.tsx": {
+    "mtime": 1796125371.4068599,
+    "seen": 1796141579.2829459,
+    "ast_hash": "538e2809cbadc1642517f865b101e675",
+    "semantic_hash": ""
+  },
+  "tsconfig.core.json": {
+    "mtime": 1796123188.9946618,
+    "seen": 1796141579.2829473,
+    "ast_hash": "d6a0779122ed9d61db070a2969520b55",
+    "semantic_hash": ""
+  },
+  "tsconfig.json": {
+    "mtime": 1796123258.416916,
+    "seen": 1796141579.2829485,
+    "ast_hash": "0efa48cd6ca5cd12d5eec1db8d095c00",
+    "semantic_hash": ""
+  },
+  "vitest.config.ts": {
+    "mtime": 1796123203.0407276,
+    "seen": 1796141579.2829502,
+    "ast_hash": "9f8cb1651c806f1c704d7da64000edc9",
+    "semantic_hash": ""
+  },
+  "vitest.setup.ts": {
+    "mtime": 1796123202.2388496,
+    "seen": 1796141579.2829523,
+    "ast_hash": "b6047cb48430aab17d0c9a3cec1e4bb5",
+    "semantic_hash": ""
+  },
+  ".agents/skills/chess-core-board/SKILL.md": {
+    "mtime": 1796122384.4191177,
+    "seen": 1796141579.282954,
+    "ast_hash": "db9286f0b018a48d37cc9d1c960dc067",
+    "semantic_hash": ""
+  },
+  ".agents/skills/chess-engine-uci-review/SKILL.md": {
+    "mtime": 1796122385.466753,
+    "seen": 1796141579.2829554,
+    "ast_hash": "ce544f1fa8495fef1e2909773c372957",
+    "semantic_hash": ""
+  },
+  "AGENTS.md": {
+    "mtime": 1796122395.8749971,
+    "seen": 1796141579.2829568,
+    "ast_hash": "8b2892b4a75349b3eb9cd471181d1fd0",
+    "semantic_hash": ""
+  },
+  "CLAUDE.md": {
+    "mtime": 1796122415.7867265,
+    "seen": 1796141579.2829583,
+    "ast_hash": "2819b6803a8d1052e5f0686164f7590c",
+    "semantic_hash": ""
+  },
+  "DESIGN.md": {
+    "mtime": 1796122380.2181156,
+    "seen": 1796141579.28296,
+    "ast_hash": "fe77672c05c5ce7b6c25ab0f34a1d219",
+    "semantic_hash": ""
+  },
+  "PRODUCT.md": {
+    "mtime": 1796122379.0440414,
+    "seen": 1796141579.2829614,
+    "ast_hash": "a4466a142c14c13e9fbd884861962995",
+    "semantic_hash": ""
+  },
+  "docs/adr/ADR-001-arquitetura-web-pwa-core-hexagonal.md": {
+    "mtime": 1796122381.8072898,
+    "seen": 1796141579.2829683,
+    "ast_hash": "014e257aa14ce004e6ff0814e7a3c7d2",
+    "semantic_hash": ""
+  },
+  "docs/adr/ADR-002-licenciamento-mit-cc0-isolamento-uci.md": {
+    "mtime": 1796122383.0652778,
+    "seen": 1796141579.2829702,
+    "ast_hash": "efd8efc6dff0bc3ea16a21a2ae66a9d2",
+    "semantic_hash": ""
+  },
+  "package-lock.json": {
+    "mtime": 1796123107.162797,
+    "seen": 1796141579.2829797,
+    "ast_hash": "e05255d48aeb1818d8c4916b2d5a1024",
+    "semantic_hash": ""
+  }
+}
