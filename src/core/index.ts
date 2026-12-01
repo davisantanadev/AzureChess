@@ -27,3 +27,6 @@ export {
   inspectSquareDefense,
   loadChessPosition,
 } from './chess/chess-engine-rules';
+
+export { validateExerciseIntegrity } from './curriculum/validate-exercise';
+export type { ExerciseIntegrityResult } from './curriculum/validate-exercise';

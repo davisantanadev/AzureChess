@@ -1,0 +1,21 @@
+{
+  "exercise_id": "ex_tactic_mate_f7_001",
+  "lesson_id": "unit_02_lesson_03",
+  "type": "PLAY_MOVE",
+  "elo_rating": 650,
+  "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4",
+  "orientation": "white",
+  "tutor_prompt": "As Pretas deixaram o ponto f7 desprotegido. Encontre o xeque-mate em 1!",
+  "solution_uci": ["h5f7"],
+  "arrows": [
+    { "from": "c4", "to": "f7", "color": "green" },
+    { "from": "h5", "to": "f7", "color": "green" }
+  ],
+  "hints": [
+    "Olhe para a casa f7, atacada pelo seu Bispo e pela sua Dama.",
+    "Capture o peão em f7 com a Dama."
+  ],
+  "feedback_success": "Xeque-mate! O Bispo em c4 protege a Dama, impedindo o Rei de capturá-la.",
+  "feedback_error": "Esse lance não dá mate. Verifique qual peça pode capturar em f7 com proteção.",
+  "concept_tags": ["mateIn1", "f7Weakness"]
+}
