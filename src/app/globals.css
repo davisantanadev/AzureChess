@@ -1,1 +1,307 @@
 @import 'tailwindcss';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+
+  /* Superfícies e Tipografia (Light Mode — Azure Royal & Tactical) */
+  --ac-bg: #ffffff;
+  --ac-surface: #f4f8fb;
+  --ac-surface-elevated: #ffffff;
+  --ac-border: #dce7ee;
+  --ac-text: #131f24;
+  --ac-text-muted: #4b6472;
+
+  /* Ações, Feedback e Lábios 3D */
+  --ac-primary: #1cb0f6;
+  --ac-primary-lip: #1899d6;
+  --ac-success: #58cc02;
+  --ac-success-lip: #46a302;
+  --ac-danger: #ff4b4b;
+  --ac-danger-lip: #ea2b2b;
+  --ac-gold: #ffc800;
+  --ac-gold-lip: #e5a400;
+  --ac-streak: #ff9600;
+  --ac-streak-lip: #e07e00;
+  --ac-focus-ring: #0b74b8;
+
+  /* Tabuleiro "Azure Slate" */
+  --ac-board-light: #eef6fa;
+  --ac-board-dark: #4a89b8;
+  --ac-board-last-move: rgba(132, 216, 255, 0.42);
+  --ac-board-selected: rgba(255, 200, 0, 0.5);
+  --ac-board-check: radial-gradient(circle, #ff4b4b 0%, rgba(255, 75, 75, 0) 72%);
+
+  /* Setas Táticas (Padrão) */
+  --ac-arrow-good: #58cc02;
+  --ac-arrow-threat: #ff4b4b;
+  --ac-arrow-plan: #ffc800;
+
+  /* Paletas das 6 Seções Pedagógicas (0–2000+ Elo) */
+  --ac-section-1: #1cb0f6;
+  --ac-section-1-lip: #1899d6;
+  --ac-section-1-fg: #ffffff;
+
+  --ac-section-2: #00a896;
+  --ac-section-2-lip: #028072;
+  --ac-section-2-fg: #ffffff;
+
+  --ac-section-3: #ff9600;
+  --ac-section-3-lip: #e07e00;
+  --ac-section-3-fg: #131f24;
+
+  --ac-section-4: #8b5cf6;
+  --ac-section-4-lip: #6d28d9;
+  --ac-section-4-fg: #ffffff;
+
+  --ac-section-5: #e11d48;
+  --ac-section-5-lip: #be123c;
+  --ac-section-5-fg: #ffffff;
+
+  --ac-section-6: #ffc800;
+  --ac-section-6-lip: #e5a400;
+  --ac-section-6-fg: #131f24;
+
+  --ac-section-accent: var(--ac-section-1);
+  --ac-section-lip: var(--ac-section-1-lip);
+  --ac-section-fg: var(--ac-section-1-fg);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Superfícies e Tipografia (Dark Mode — Ardósia Profunda, nunca #000000) */
+  --ac-bg: #131f24;
+  --ac-surface: #202f36;
+  --ac-surface-elevated: #273942;
+  --ac-border: #2f4550;
+  --ac-text: #f1f7fa;
+  --ac-text-muted: #9cb3bf;
+
+  /* Ações, Feedback e Lábios 3D (Dark Mode) */
+  --ac-primary: #1cb0f6;
+  --ac-primary-lip: #1582b8;
+  --ac-success: #58cc02;
+  --ac-success-lip: #3d8f02;
+  --ac-danger: #ff4b4b;
+  --ac-danger-lip: #cc2424;
+  --ac-gold: #ffc800;
+  --ac-gold-lip: #cc9200;
+  --ac-streak: #ff9600;
+  --ac-streak-lip: #c76f00;
+  --ac-focus-ring: #67d2ff;
+
+  /* Lábios das 6 Seções no Dark Mode */
+  --ac-section-1-lip: #1582b8;
+  --ac-section-2-lip: #026b60;
+  --ac-section-3-lip: #c76f00;
+  --ac-section-4-lip: #5b21b6;
+  --ac-section-5-lip: #9f1239;
+  --ac-section-6-lip: #cc9200;
+}
+
+[data-colorblind='true'] {
+  /* Paleta Okabe-Ito para Daltonismo */
+  --ac-arrow-good: #1cb0f6;
+  --ac-arrow-threat: #e65100;
+  --ac-arrow-plan: #ffc800;
+}
+
+[data-section='1'] {
+  --ac-section-accent: var(--ac-section-1);
+  --ac-section-lip: var(--ac-section-1-lip);
+  --ac-section-fg: var(--ac-section-1-fg);
+}
+
+[data-section='2'] {
+  --ac-section-accent: var(--ac-section-2);
+  --ac-section-lip: var(--ac-section-2-lip);
+  --ac-section-fg: var(--ac-section-2-fg);
+}
+
+[data-section='3'] {
+  --ac-section-accent: var(--ac-section-3);
+  --ac-section-lip: var(--ac-section-3-lip);
+  --ac-section-fg: var(--ac-section-3-fg);
+}
+
+[data-section='4'] {
+  --ac-section-accent: var(--ac-section-4);
+  --ac-section-lip: var(--ac-section-4-lip);
+  --ac-section-fg: var(--ac-section-4-fg);
+}
+
+[data-section='5'] {
+  --ac-section-accent: var(--ac-section-5);
+  --ac-section-lip: var(--ac-section-5-lip);
+  --ac-section-fg: var(--ac-section-5-fg);
+}
+
+[data-section='6'] {
+  --ac-section-accent: var(--ac-section-6);
+  --ac-section-lip: var(--ac-section-6-lip);
+  --ac-section-fg: var(--ac-section-6-fg);
+}
+
+@theme inline {
+  --font-display: var(--font-fredoka), system-ui, sans-serif;
+  --font-sans: var(--font-nunito), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+
+  --color-ac-bg: var(--ac-bg);
+  --color-ac-surface: var(--ac-surface);
+  --color-ac-surface-elevated: var(--ac-surface-elevated);
+  --color-ac-border: var(--ac-border);
+  --color-ac-text: var(--ac-text);
+  --color-ac-text-muted: var(--ac-text-muted);
+  --color-ac-primary: var(--ac-primary);
+  --color-ac-primary-lip: var(--ac-primary-lip);
+  --color-ac-success: var(--ac-success);
+  --color-ac-success-lip: var(--ac-success-lip);
+  --color-ac-danger: var(--ac-danger);
+  --color-ac-danger-lip: var(--ac-danger-lip);
+  --color-ac-gold: var(--ac-gold);
+  --color-ac-gold-lip: var(--ac-gold-lip);
+  --color-ac-streak: var(--ac-streak);
+  --color-ac-streak-lip: var(--ac-streak-lip);
+  --color-ac-board-light: var(--ac-board-light);
+  --color-ac-board-dark: var(--ac-board-dark);
+  --color-ac-section-accent: var(--ac-section-accent);
+  --color-ac-section-lip: var(--ac-section-lip);
+  --color-ac-section-fg: var(--ac-section-fg);
+}
+
+@layer base {
+  body {
+    background-color: var(--ac-bg);
+    color: var(--ac-text);
+    font-family: var(--font-sans);
+  }
+
+  .font-mono-notation {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  .btn-juicy {
+    --btn-bg: var(--ac-primary);
+    --btn-fg: #ffffff;
+    --btn-lip: var(--ac-primary-lip);
+    --btn-border: transparent;
+
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 2px solid var(--btn-border);
+    background-color: var(--btn-bg);
+    color: var(--btn-fg);
+    font-family: var(--font-sans);
+    font-weight: 800;
+    letter-spacing: 0.015em;
+    line-height: 1.2;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    /* Reserva os 4px do lábio 3D no fluxo para garantir CLS = 0 */
+    margin-bottom: 4px;
+    box-shadow: 0 4px 0 var(--btn-lip);
+    transform: translateY(0) translateZ(0);
+    transition:
+      transform 90ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      box-shadow 90ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      background-color 120ms ease,
+      border-color 120ms ease,
+      filter 120ms ease;
+  }
+
+  .btn-juicy--primary {
+    --btn-bg: var(--ac-primary);
+    --btn-lip: var(--ac-primary-lip);
+    --btn-fg: #ffffff;
+    --btn-border: transparent;
+  }
+
+  .btn-juicy--success {
+    --btn-bg: var(--ac-success);
+    --btn-lip: var(--ac-success-lip);
+    --btn-fg: #ffffff;
+    --btn-border: transparent;
+  }
+
+  .btn-juicy--danger {
+    --btn-bg: var(--ac-danger);
+    --btn-lip: var(--ac-danger-lip);
+    --btn-fg: #ffffff;
+    --btn-border: transparent;
+  }
+
+  .btn-juicy--gold {
+    --btn-bg: var(--ac-gold);
+    --btn-lip: var(--ac-gold-lip);
+    --btn-fg: #131f24;
+    --btn-border: transparent;
+  }
+
+  .btn-juicy--outline {
+    --btn-bg: var(--ac-surface-elevated);
+    --btn-lip: var(--ac-border);
+    --btn-fg: var(--ac-text);
+    --btn-border: var(--ac-border);
+  }
+
+  .btn-juicy--option {
+    --btn-bg: var(--ac-surface);
+    --btn-lip: var(--ac-border);
+    --btn-fg: var(--ac-text);
+    --btn-border: var(--ac-border);
+  }
+
+  .btn-juicy--option[data-selected='true'],
+  .btn-juicy--option[aria-pressed='true'] {
+    --btn-bg: color-mix(in srgb, var(--ac-primary) 14%, var(--ac-surface-elevated));
+    --btn-lip: var(--ac-primary-lip);
+    --btn-border: var(--ac-primary);
+    --btn-fg: var(--ac-text);
+  }
+
+  .btn-juicy:hover:not(:disabled) {
+    filter: brightness(1.04);
+  }
+
+  .btn-juicy:active:not(:disabled),
+  .btn-juicy[data-pressed='true']:not(:disabled) {
+    transform: translateY(4px) translateZ(0);
+    box-shadow: none;
+  }
+
+  .btn-juicy:focus-visible {
+    outline: 3px solid var(--ac-focus-ring);
+    outline-offset: 3px;
+  }
+
+  .btn-juicy:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+    box-shadow: 0 2px 0 var(--ac-border);
+    transform: translateY(2px) translateZ(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn-juicy {
+      transition-duration: 0ms;
+    }
+
+    .btn-juicy:active:not(:disabled),
+    .btn-juicy[data-pressed='true']:not(:disabled) {
+      transform: translateY(0) translateZ(0);
+      box-shadow: 0 2px 0 var(--btn-lip);
+      filter: brightness(0.95);
+    }
+  }
+}
