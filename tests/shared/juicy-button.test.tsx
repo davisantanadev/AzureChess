@@ -2,10 +2,6 @@ import { createRef } from 'react';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
-afterEach(() => {
-  cleanup();
-});
 import {
   BoardPreferencesProvider,
   useBoardPreferences,
@@ -15,6 +11,11 @@ import {
   type JuicyButtonSize,
   type JuicyButtonVariant,
 } from '@/shared/design-system/juicy-button';
+
+afterEach(() => {
+  cleanup();
+  vi.restoreAllMocks();
+});
 
 const VARIANTS: readonly JuicyButtonVariant[] = [
   'primary',
@@ -320,22 +321,26 @@ describe('BoardPreferencesProvider', () => {
 
     cleanup();
 
-    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+    const setItemSpy = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
       throw new Error('QuotaExceededError');
     });
 
-    render(
-      <BoardPreferencesProvider>
-        <PreferencesHarness />
-      </BoardPreferencesProvider>
-    );
+    try {
+      render(
+        <BoardPreferencesProvider>
+          <PreferencesHarness />
+        </BoardPreferencesProvider>
+      );
 
-    act(() => {
-      screen.getByRole('button', { name: 'Alternar tema' }).click();
-      screen.getByRole('button', { name: 'Alternar daltonismo' }).click();
-    });
+      act(() => {
+        screen.getByRole('button', { name: 'Alternar tema' }).click();
+        screen.getByRole('button', { name: 'Alternar daltonismo' }).click();
+      });
 
-    expect(document.documentElement.dataset.theme).toBe('dark');
-    expect(document.documentElement.dataset.colorblind).toBe('true');
+      expect(document.documentElement.dataset.theme).toBe('dark');
+      expect(document.documentElement.dataset.colorblind).toBe('true');
+    } finally {
+      setItemSpy.mockRestore();
+    }
   });
 });
