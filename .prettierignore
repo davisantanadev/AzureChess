@@ -1,0 +1,12 @@
+node_modules
+.next
+out
+build
+coverage
+.vitest
+package-lock.json
+graphify-out
+.superpowers
+.claude
+next-env.d.ts
+*.md

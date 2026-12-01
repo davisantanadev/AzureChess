@@ -1,0 +1,80 @@
+/** @type {import('dependency-cruiser').IConfiguration} */
+module.exports = {
+  forbidden: [
+    {
+      name: 'core-no-framework-or-dom',
+      comment:
+        'src/core/ deve permanecer domínio TypeScript puro, sem importar UI/infra nem react, next, react-chessboard ou lucide-react.',
+      severity: 'error',
+      from: {
+        path: '^src/core/',
+      },
+      to: {
+        path: [
+          '^src/(features|shared|adapters|app)/',
+          '(?:^|/)node_modules/(react|react-dom|next|react-chessboard|lucide-react)(?:/|$)',
+        ],
+      },
+    },
+    {
+      name: 'no-cross-feature',
+      comment: 'Fatias verticais em src/features/* não podem importar outras fatias.',
+      severity: 'error',
+      from: {
+        path: '^src/features/([^/]+)/',
+      },
+      to: {
+        path: '^src/features/([^/]+)/',
+        pathNot: '^src/features/$1/',
+      },
+    },
+    {
+      name: 'features-no-direct-adapters',
+      comment:
+        'src/features/ deve consumir portas de src/core ou src/contracts, nunca adapters diretamente.',
+      severity: 'error',
+      from: {
+        path: '^src/features/',
+      },
+      to: {
+        path: '^src/adapters/',
+      },
+    },
+    {
+      name: 'shared-no-features-or-adapters',
+      comment: 'src/shared/ não pode depender de features, adapters ou app.',
+      severity: 'error',
+      from: {
+        path: '^src/shared/',
+      },
+      to: {
+        path: '^src/(features|adapters|app)/',
+      },
+    },
+    {
+      name: 'no-circular',
+      comment: 'Dependências circulares em src/ são proibidas.',
+      severity: 'error',
+      from: {
+        path: '^src/',
+      },
+      to: {
+        circular: true,
+      },
+    },
+  ],
+  options: {
+    doNotFollow: {
+      path: 'node_modules',
+    },
+    tsPreCompilationDeps: true,
+    tsConfig: {
+      fileName: 'tsconfig.json',
+    },
+    enhancedResolveOptions: {
+      exportsFields: ['exports'],
+      conditionNames: ['import', 'require', 'node', 'default', 'types'],
+      mainFields: ['module', 'main', 'types', 'typings'],
+    },
+  },
+};
