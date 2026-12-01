@@ -1,0 +1,14 @@
+{
+  "name": "AzureChess",
+  "short_name": "AzureChess",
+  "description": "Plataforma educacional gamificada de xadrez do zero ao nível avançado em PT-BR.",
+  "lang": "pt-BR",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#131F24",
+  "theme_color": "#1CB0F6",
+  "categories": ["education", "games"],
+  "icons": []
+}

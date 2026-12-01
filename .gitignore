@@ -1,0 +1,37 @@
+# Dependências e builds
+node_modules/
+.next/
+out/
+build/
+coverage/
+.vitest/
+*.tsbuildinfo
+next-env.d.ts
+
+# Variáveis de ambiente
+.env
+.env.*
+!.env.example
+
+# Ferramentas locais e planejamento interno
+.superpowers/
+.claude/
+
+# Artefatos locais/efêmeros do Graphify (manter graph.json, GRAPH_REPORT.md, graph.html, manifest.json, cost.json e .graphify_labels.json)
+graphify-out/cache/
+graphify-out/.graphify_python
+graphify-out/.graphify_root
+graphify-out/.graphify_detect.json
+graphify-out/.graphify_extract.json
+graphify-out/.graphify_ast.json
+graphify-out/.graphify_semantic*.json
+graphify-out/.graphify_analysis.json
+graphify-out/.graphify_chunk_*.json
+graphify-out/.graphify_uncached.txt
+graphify-out/.graphify_partial.txt
+graphify-out/.needs_update
+
+# Sistema operacional e logs
+.DS_Store
+Thumbs.db
+npm-debug.log*

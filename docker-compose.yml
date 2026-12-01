@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: azurechess-postgres
+    restart: unless-stopped
+    ports:
+      - '5432:5432'
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-azurechess}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-azurechess_dev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-azurechess}
+    volumes:
+      - azurechess_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        ['CMD-SHELL', 'pg_isready -U ${POSTGRES_USER:-azurechess} -d ${POSTGRES_DB:-azurechess}']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  azurechess_pg_data:
