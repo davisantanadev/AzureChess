@@ -334,12 +334,14 @@ export function InteractiveChessboard({
   const positionState = loadedPosition.ok ? loadedPosition.state : null;
   const boardFen = loadedPosition.ok ? loadedPosition.state.fen : EMPTY_BOARD_FEN;
 
-  const selectedSquare = loadedPosition.ok && selection?.fen === fen ? selection.square : null;
-  const pendingPromotion = loadedPosition.ok && promotionDraft?.fen === fen ? promotionDraft : null;
-
   const isBoardInteractive = interactive && positionState !== null && !positionState.isGameOver;
   const canClickMove = isBoardInteractive && (inputMode === 'both' || inputMode === 'click');
   const canDragMove = isBoardInteractive && (inputMode === 'both' || inputMode === 'drag');
+
+  const selectedSquare =
+    canClickMove && loadedPosition.ok && selection?.fen === fen ? selection.square : null;
+  const pendingPromotion =
+    isBoardInteractive && loadedPosition.ok && promotionDraft?.fen === fen ? promotionDraft : null;
 
   const legalMovesFromSelected = React.useMemo(() => {
     const map = new Map<Square, LegalDestination>();
@@ -387,7 +389,7 @@ export function InteractiveChessboard({
   );
 
   const handleSquareClick = React.useCallback(
-    ({ piece, square }: SquareHandlerArgs) => {
+    ({ square }: SquareHandlerArgs) => {
       if (!canClickMove || !positionState || pendingPromotion) {
         return;
       }
@@ -395,9 +397,7 @@ export function InteractiveChessboard({
         return;
       }
 
-      const pieceColor =
-        getPieceColorAtSquareFromFen(boardFen, square) ??
-        (piece ? (piece.pieceType[0] as PieceColor) : null);
+      const pieceColor = getPieceColorAtSquareFromFen(boardFen, square);
       const isAlliedPiece = pieceColor === positionState.turn;
 
       if (selectedSquare === null) {
@@ -477,14 +477,14 @@ export function InteractiveChessboard({
   );
 
   const handleCanDragPiece = React.useCallback(
-    ({ piece, square }: PieceHandlerArgs): boolean => {
-      if (!canDragMove || !positionState || pendingPromotion) {
+    ({ isSparePiece, square }: PieceHandlerArgs): boolean => {
+      if (!canDragMove || !positionState || pendingPromotion || isSparePiece) {
         return false;
       }
-      const pieceColor =
-        square && isSquare(square)
-          ? (getPieceColorAtSquareFromFen(boardFen, square) ?? (piece.pieceType[0] as PieceColor))
-          : (piece.pieceType[0] as PieceColor);
+      if (!square || !isSquare(square)) {
+        return false;
+      }
+      const pieceColor = getPieceColorAtSquareFromFen(boardFen, square);
       return pieceColor === positionState.turn;
     },
     [boardFen, canDragMove, pendingPromotion, positionState]
@@ -492,7 +492,7 @@ export function InteractiveChessboard({
 
   const handleSelectPromotion = React.useCallback(
     (promotion: PromotionPiece) => {
-      if (!pendingPromotion) {
+      if (!isBoardInteractive || !pendingPromotion) {
         return;
       }
       const result = applyChessMove(pendingPromotion.fen, {
@@ -506,7 +506,7 @@ export function InteractiveChessboard({
         setPromotionDraft(null);
       }
     },
-    [commitMoveResult, pendingPromotion]
+    [commitMoveResult, isBoardInteractive, pendingPromotion]
   );
 
   const squareHighlightsMap = React.useMemo(() => {

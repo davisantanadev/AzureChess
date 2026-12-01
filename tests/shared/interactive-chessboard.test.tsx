@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { DEFAULT_START_FEN, type ApplyMoveSuccess, type BoardOrientation } from '@/core';
@@ -46,11 +46,87 @@ function PreferencesControls() {
       <button type="button" onClick={() => setInputMode('drag')}>
         Somente arrastar
       </button>
+      <button type="button" onClick={() => setInputMode('click')}>
+        Somente clique
+      </button>
+      <button type="button" onClick={() => setInputMode('both')}>
+        Modo híbrido
+      </button>
       <button type="button" onClick={() => setShowCoordinates(false)}>
         Ocultar coordenadas
       </button>
     </div>
   );
+}
+
+function getSquareCenter(square: string): { x: number; y: number } {
+  const col = square.charCodeAt(0) - 97;
+  const row = 8 - Number(square[1]);
+  return {
+    x: col * 50 + 25,
+    y: row * 50 + 25,
+  };
+}
+
+function mockSquareBoundingRects(): () => void {
+  const spy = vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (
+    this: HTMLElement
+  ) {
+    const squareNode = this.hasAttribute('data-square')
+      ? this
+      : this.querySelector<HTMLElement>(':scope > [data-square]');
+    const sq = squareNode?.getAttribute('data-square');
+    if (sq && /^[a-h][1-8]$/.test(sq)) {
+      const col = sq.charCodeAt(0) - 97;
+      const row = 8 - Number(sq[1]);
+      const left = col * 50;
+      const top = row * 50;
+      return {
+        x: left,
+        y: top,
+        left,
+        top,
+        right: left + 50,
+        bottom: top + 50,
+        width: 50,
+        height: 50,
+        toJSON: () => ({}),
+      } as DOMRect;
+    }
+    return {
+      x: 0,
+      y: 0,
+      left: 0,
+      top: 0,
+      right: 400,
+      bottom: 400,
+      width: 400,
+      height: 400,
+      toJSON: () => ({}),
+    } as DOMRect;
+  });
+
+  return () => spy.mockRestore();
+}
+
+function getDraggableOnSquare(container: HTMLElement, square: string): HTMLElement {
+  const el = container.querySelector<HTMLElement>(
+    `[data-square="${square}"] [aria-roledescription="draggable"]`
+  );
+  if (!el) {
+    throw new Error(`Elemento arrastável não encontrado na casa "${square}".`);
+  }
+  return el;
+}
+
+function dragSquareToSquare(container: HTMLElement, from: string, to: string): void {
+  const draggable = getDraggableOnSquare(container, from);
+  const start = getSquareCenter(from);
+  const end = getSquareCenter(to);
+
+  fireEvent.mouseDown(draggable, { button: 0, clientX: start.x, clientY: start.y });
+  fireEvent.mouseMove(document, { clientX: end.x, clientY: end.y });
+  fireEvent.mouseUp(document, { clientX: end.x, clientY: end.y });
 }
 
 beforeEach(() => {
@@ -447,5 +523,230 @@ describe('InteractiveChessboard', () => {
     );
 
     expect(screen.getByRole('alert')).toHaveTextContent(/FEN inválido/i);
+  });
+
+  it('ignora peça fantasma durante transição de FEN e limpa seleção/modal ao mudar interactive ou inputMode', async () => {
+    const user = userEvent.setup();
+    const promotionFen = '8/4P2k/8/8/8/8/8/4K3 w - - 0 1';
+    const emptyE2Fen = '8/8/8/8/8/8/8/4K2k w - - 0 1';
+
+    const { container, rerender } = render(
+      <BoardPreferencesProvider>
+        <PreferencesControls />
+        <InteractiveChessboard fen={DEFAULT_START_FEN} />
+      </BoardPreferencesProvider>
+    );
+
+    // Durante a janela de animação (180ms), react-chessboard ainda mantém o DOM anterior de e2,
+    // mas a consulta síncrona ao novo FEN deve impedir seleção da casa já vazia.
+    rerender(
+      <BoardPreferencesProvider>
+        <PreferencesControls />
+        <InteractiveChessboard fen={emptyE2Fen} />
+      </BoardPreferencesProvider>
+    );
+
+    await user.click(getSquareElement(container, 'e2'));
+    expect(
+      container.querySelector('[data-square="e2"] [data-selected="true"]')
+    ).not.toBeInTheDocument();
+
+    // Selecionar e2 e alternar inputMode para 'drag' limpa a seleção imediatamente
+    rerender(
+      <BoardPreferencesProvider>
+        <PreferencesControls />
+        <InteractiveChessboard fen={DEFAULT_START_FEN} />
+      </BoardPreferencesProvider>
+    );
+    await user.click(getSquareElement(container, 'e2'));
+    expect(
+      container.querySelector('[data-square="e2"] [data-selected="true"]')
+    ).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Somente arrastar' }));
+    expect(container.querySelector('[data-selected="true"]')).not.toBeInTheDocument();
+
+    // Restaurar modo híbrido, abrir modal de promoção e passar interactive={false} fecha o diálogo imediatamente
+    await user.click(screen.getByRole('button', { name: 'Modo híbrido' }));
+    rerender(
+      <BoardPreferencesProvider>
+        <PreferencesControls />
+        <InteractiveChessboard fen={promotionFen} interactive />
+      </BoardPreferencesProvider>
+    );
+    await user.click(getSquareElement(container, 'e7'));
+    await user.click(getSquareElement(container, 'e8'));
+    expect(screen.getByRole('dialog', { name: 'Escolha a peça de promoção' })).toBeInTheDocument();
+
+    rerender(
+      <BoardPreferencesProvider>
+        <PreferencesControls />
+        <InteractiveChessboard fen={promotionFen} interactive={false} />
+      </BoardPreferencesProvider>
+    );
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
+  it('suporta arrastar-e-soltar (onPieceDrop), respeita handleCanDragPiece, toca som "illegal" e abre promoção ao soltar em e8', async () => {
+    const user = userEvent.setup();
+    const restoreRects = mockSquareBoundingRects();
+    const audioPort = createMockAudioPort();
+    const handleMove = vi.fn<(result: ApplyMoveSuccess) => void>();
+
+    try {
+      const { container } = render(
+        <BoardPreferencesProvider>
+          <PreferencesControls />
+          <InteractiveChessboard
+            fen={DEFAULT_START_FEN}
+            audioPort={audioPort}
+            onMove={handleMove}
+          />
+        </BoardPreferencesProvider>
+      );
+
+      // Apenas peças do lado da vez (Brancas) podem ser arrastadas
+      expect(getDraggableOnSquare(container, 'e2')).toHaveAttribute('aria-disabled', 'false');
+      expect(getDraggableOnSquare(container, 'e7')).toHaveAttribute('aria-disabled', 'true');
+
+      // Soltar em casa ilegal (e2 -> e5) toca som 'illegal' e não dispara onMove
+      dragSquareToSquare(container, 'e2', 'e5');
+      expect(audioPort.play).toHaveBeenCalledWith('illegal');
+      expect(handleMove).not.toHaveBeenCalled();
+
+      // Soltar em casa legal (e2 -> e4) executa o lance e toca som 'move'
+      dragSquareToSquare(container, 'e2', 'e4');
+      expect(handleMove).toHaveBeenCalledTimes(1);
+      expect(handleMove).toHaveBeenLastCalledWith(
+        expect.objectContaining({
+          ok: true,
+          uci: 'e2e4',
+          sound: 'move',
+        })
+      );
+      expect(audioPort.play).toHaveBeenCalledWith('move');
+
+      // inputMode='click' desabilita arraste via canDragPiece / allowDragging
+      await user.click(screen.getByRole('button', { name: 'Somente clique' }));
+      expect(getDraggableOnSquare(container, 'e2')).toHaveAttribute('aria-disabled', 'true');
+
+      // Restaurar modo de entrada padrão em novo mount e testar drop de promoção (e7 -> e8)
+      cleanup();
+      window.localStorage.clear();
+      handleMove.mockClear();
+      audioPort.play.mockClear();
+
+      const promotionFen = '8/4P2k/8/8/8/8/8/4K3 w - - 0 1';
+      const { container: promoContainer, rerender: rerenderPromo } = render(
+        <BoardPreferencesProvider>
+          <InteractiveChessboard fen={promotionFen} audioPort={audioPort} onMove={handleMove} />
+        </BoardPreferencesProvider>
+      );
+
+      dragSquareToSquare(promoContainer, 'e7', 'e8');
+      expect(handleMove).not.toHaveBeenCalled();
+      expect(
+        screen.getByRole('dialog', { name: 'Escolha a peça de promoção' })
+      ).toBeInTheDocument();
+
+      // Aguardar remoção do bloqueador de click pós-drag de 50ms do @dnd-kit
+      await new Promise((resolve) => setTimeout(resolve, 60));
+
+      await user.click(screen.getByRole('button', { name: /Torre/i }));
+      expect(handleMove).toHaveBeenCalledWith(
+        expect.objectContaining({
+          ok: true,
+          uci: 'e7e8r',
+          promotion: 'r',
+          sound: 'promote',
+        })
+      );
+      expect(audioPort.play).toHaveBeenCalledWith('promote');
+
+      // Rerender não-interativo bloqueia arraste
+      rerenderPromo(
+        <BoardPreferencesProvider>
+          <InteractiveChessboard
+            fen={promotionFen}
+            interactive={false}
+            audioPort={audioPort}
+            onMove={handleMove}
+          />
+        </BoardPreferencesProvider>
+      );
+      expect(getDraggableOnSquare(promoContainer, 'e7')).toHaveAttribute('aria-disabled', 'true');
+    } finally {
+      restoreRects();
+    }
+  });
+
+  it('desativa animações (0ms) quando prefers-reduced-motion: reduce está ativo', () => {
+    vi.useFakeTimers();
+    let matchesReducedMotion = false;
+    const listeners = new Set<() => void>();
+
+    const originalMatchMedia = window.matchMedia;
+    window.matchMedia = vi.fn().mockImplementation((query: string) => ({
+      matches: query === '(prefers-reduced-motion: reduce)' ? matchesReducedMotion : false,
+      media: query,
+      onchange: null,
+      addEventListener: (_event: string, listener: () => void) => {
+        listeners.add(listener);
+      },
+      removeEventListener: (_event: string, listener: () => void) => {
+        listeners.delete(listener);
+      },
+      addListener: (listener: () => void) => {
+        listeners.add(listener);
+      },
+      removeListener: (listener: () => void) => {
+        listeners.delete(listener);
+      },
+      dispatchEvent: () => true,
+    }));
+
+    try {
+      const afterE4Fen = 'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1';
+      const afterD5Fen = 'rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2';
+
+      const { container, rerender } = render(
+        <BoardPreferencesProvider>
+          <InteractiveChessboard fen={DEFAULT_START_FEN} />
+        </BoardPreferencesProvider>
+      );
+
+      // Com prefers-reduced-motion=false, o deslocamento aguarda a animação de 180ms
+      rerender(
+        <BoardPreferencesProvider>
+          <InteractiveChessboard fen={afterE4Fen} />
+        </BoardPreferencesProvider>
+      );
+      expect(
+        container.querySelector('[data-square="e4"] [data-piece="wP"]')
+      ).not.toBeInTheDocument();
+
+      act(() => {
+        vi.advanceTimersByTime(180);
+      });
+      expect(container.querySelector('[data-square="e4"] [data-piece="wP"]')).toBeInTheDocument();
+
+      // Ao ativar prefers-reduced-motion: reduce, a posição atualiza imediatamente em 0ms
+      act(() => {
+        matchesReducedMotion = true;
+        for (const listener of listeners) {
+          listener();
+        }
+      });
+
+      rerender(
+        <BoardPreferencesProvider>
+          <InteractiveChessboard fen={afterD5Fen} />
+        </BoardPreferencesProvider>
+      );
+      expect(container.querySelector('[data-square="d5"] [data-piece="bP"]')).toBeInTheDocument();
+    } finally {
+      window.matchMedia = originalMatchMedia;
+      vi.useRealTimers();
+    }
   });
 });
