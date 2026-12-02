@@ -84,15 +84,15 @@
     "semantic_hash": ""
   },
   "src/app/design-system/page.tsx": {
-    "mtime": 1796177243.5630374,
-    "seen": 1796177288.1904097,
-    "ast_hash": "d202b0c083b014e5671cb7eec28c3243",
+    "mtime": 1796180975.2774165,
+    "seen": 1796181576.437507,
+    "ast_hash": "e044d9b08526a4f81083d8a6eedd2c14",
     "semantic_hash": ""
   },
   "src/app/globals.css": {
-    "mtime": 1796177224.2909832,
-    "seen": 1796177288.1904116,
-    "ast_hash": "2c706d6933c6aa15b145bbd9b708aefe",
+    "mtime": 1796181473.9020817,
+    "seen": 1796181576.4375083,
+    "ast_hash": "42559f1b96ba122266f9d7a301e8c66b",
     "semantic_hash": ""
   },
   "src/app/layout.tsx": {
@@ -156,9 +156,9 @@
     "semantic_hash": ""
   },
   "src/features/board-workbench/board-workbench.tsx": {
-    "mtime": 1796177224.230278,
-    "seen": 1796177288.1904316,
-    "ast_hash": "85f0f6c25f4f56b21e8128e689fb9728",
+    "mtime": 1796180975.3427055,
+    "seen": 1796181576.437541,
+    "ast_hash": "4fb463b67f7d42d1011a8c01b87b098e",
     "semantic_hash": ""
   },
   "src/features/board-workbench/preset-positions.ts": {
@@ -288,9 +288,9 @@
     "semantic_hash": ""
   },
   "DESIGN.md": {
-    "mtime": 1796177236.996129,
-    "seen": 1796177288.1904757,
-    "ast_hash": "5b025961f7409b8345fa66a1906308ec",
+    "mtime": 1796181399.4860313,
+    "seen": 1796181576.4376206,
+    "ast_hash": "4c23d11ff9270e56be17aa74794f28e9",
     "semantic_hash": ""
   },
   "PRODUCT.md": {
@@ -801,6 +801,54 @@
     "mtime": 1796180708.501889,
     "seen": 1796180854.6701674,
     "ast_hash": "9a792952d92ef0aa98baa9d39517f468",
+    "semantic_hash": ""
+  },
+  "src/app/aprender/_components/trail-root.tsx": {
+    "mtime": 1796180959.9646947,
+    "seen": 1796181576.4374964,
+    "ast_hash": "04e5c3979cd6660d86c468d5ec9e2a7b",
+    "semantic_hash": ""
+  },
+  "src/app/aprender/page.tsx": {
+    "mtime": 1796180973.7507403,
+    "seen": 1796181576.4375029,
+    "ast_hash": "24bd310b5534bac6a1a0ca9c464c7342",
+    "semantic_hash": ""
+  },
+  "src/features/trail/trail-types.ts": {
+    "mtime": 1796180884.1433957,
+    "seen": 1796181576.43755,
+    "ast_hash": "8d2f2d1017f8d17c586818be38253e5e",
+    "semantic_hash": ""
+  },
+  "src/features/trail/trail-view.tsx": {
+    "mtime": 1796181546.732563,
+    "seen": 1796181576.437552,
+    "ast_hash": "0adf90661d9d010989eaa9afbc7d3c48",
+    "semantic_hash": ""
+  },
+  "src/shared/design-system/app-nav.tsx": {
+    "mtime": 1796180952.9602656,
+    "seen": 1796181576.4375572,
+    "ast_hash": "7f3edaff261b99418cc9ffe65694b006",
+    "semantic_hash": ""
+  },
+  "tests/app/aprender-page.test.tsx": {
+    "mtime": 1796181083.3428955,
+    "seen": 1796181576.437572,
+    "ast_hash": "7d8b8c1783db13cab2cb6bfb7dd37280",
+    "semantic_hash": ""
+  },
+  "tests/features/trail-view.test.tsx": {
+    "mtime": 1796181419.8241234,
+    "seen": 1796181576.4375944,
+    "ast_hash": "99c789b1921966cfc0ae685394222ece",
+    "semantic_hash": ""
+  },
+  "tests/shared/app-nav.test.tsx": {
+    "mtime": 1796180975.355807,
+    "seen": 1796181576.4375958,
+    "ast_hash": "fb85563b94bb811ee7634b36d214297c",
     "semantic_hash": ""
   },
   "package-lock.json": {

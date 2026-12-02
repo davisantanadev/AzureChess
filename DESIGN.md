@@ -28,6 +28,21 @@ Identidade visual proprietária do **AzureChess**: alegre, tátil e legível em 
 | `--ac-streak` | Chama de ofensiva / Energia | `#FF9600` | `#FF9600` |
 | `--ac-streak-lip` | Lábio 3D ofensiva | `#E07E00` | `#C76F00` |
 
+### Tokens das 6 Seções (trilha)
+
+`--ac-section-N` (fundo) e `--ac-section-N-fg` (texto/ícone sobre o fundo) valem igualmente em Light e Dark; só o lábio (`-lip`) muda no Dark. Todo par fg/fundo cumpre AA para texto pequeno (>= 4,5:1), verificado por teste (`tests/features/trail-view.test.tsx`).
+
+| Seção | Fundo | `-fg` | Razão (antes → depois) |
+| --- | --- | --- | --- |
+| 1 | `#1CB0F6` | `#131F24` (era `#FFFFFF`) | 2,44:1 → 6,88:1 |
+| 2 | `#00A896` | `#131F24` (era `#FFFFFF`) | 2,98:1 → 5,64:1 |
+| 3 | `#FF9600` | `#131F24` | 7,70:1 (inalterado) |
+| 4 | `#8052F5` (era `#8B5CF6`) | `#FFFFFF` | 4,23:1 → 4,73:1 |
+| 5 | `#E11D48` | `#FFFFFF` | 4,70:1 (inalterado) |
+| 6 | `#FFC800` | `#131F24` | 10,82:1 (inalterado) |
+
+Justificativa: branco sobre azul/teal claros falhava AA; usa-se a tinta escura do sistema (`#131F24`), como as seções 3 e 6. A seção 4 teve ajuste mínimo de luminosidade na mesma família violeta para atingir 4,5:1 com texto branco. Nó concluído da trilha: ícone `#131F24` sobre `--ac-success` (`#58CC02`) = 8,05:1 (branco dava 2,09:1). Regra: nunca texto/ícone branco sobre `--ac-success`, `--ac-gold`, `--ac-streak` ou seções 1, 2, 3 e 6.
+
 ### Tokens do Tabuleiro ("Azure Slate")
 
 | Token CSS | Papel | Valor |
