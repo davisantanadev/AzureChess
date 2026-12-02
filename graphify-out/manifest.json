@@ -24,9 +24,9 @@
     "semantic_hash": "d1457e708fdf8834c183fc910b9f1c86"
   },
   ".dependency-cruiser.cjs": {
-    "mtime": 1796180541.541987,
-    "seen": 1796180854.6699529,
-    "ast_hash": "7d41eac4a6a72b0a8628ff1da4eded06",
+    "mtime": 1796207457.7055824,
+    "seen": 1796207589.1109092,
+    "ast_hash": "30900661280db2037d0cc75dce441c7d",
     "semantic_hash": ""
   },
   ".github/workflows/ci.yml": {
@@ -48,9 +48,9 @@
     "semantic_hash": ""
   },
   "eslint.config.mjs": {
-    "mtime": 1796123191.6473367,
-    "seen": 1796141579.282896,
-    "ast_hash": "25e7b3f7c5367ffaccdf9507b0719076",
+    "mtime": 1796207474.595463,
+    "seen": 1796207589.1110358,
+    "ast_hash": "4dd40439fe0c63568d2210650971f246",
     "semantic_hash": ""
   },
   "next.config.ts": {
@@ -120,9 +120,9 @@
     "semantic_hash": ""
   },
   "src/contracts/index.ts": {
-    "mtime": 1796180522.3721051,
-    "seen": 1796180854.670104,
-    "ast_hash": "7bdfd2d84676930a57e5066f348acf2d",
+    "mtime": 1796207424.8855,
+    "seen": 1796207589.1110835,
+    "ast_hash": "8b7f89bbaca79a56f6a0648b48f4eb8e",
     "semantic_hash": ""
   },
   "src/core/chess/chess-engine-rules.ts": {
@@ -144,9 +144,9 @@
     "semantic_hash": ""
   },
   "src/core/index.ts": {
-    "mtime": 1796179023.185192,
-    "seen": 1796179799.4122207,
-    "ast_hash": "b2f464da2deecdbe484764532c381ae9",
+    "mtime": 1796207424.9345186,
+    "seen": 1796207589.1111116,
+    "ast_hash": "11a4a02a78ee834acccfde4ad9bbb6b2",
     "semantic_hash": ""
   },
   "src/core/ports/audio-port.ts": {
@@ -849,6 +849,108 @@
     "mtime": 1796180975.355807,
     "seen": 1796181576.4375958,
     "ast_hash": "fb85563b94bb811ee7634b36d214297c",
+    "semantic_hash": ""
+  },
+  "src/contracts/clock-port.ts": {
+    "mtime": 1796206700.2814825,
+    "seen": 1796207589.1110759,
+    "ast_hash": "945cac680d6dfd3f7447447b7b8e4fcd",
+    "semantic_hash": ""
+  },
+  "src/contracts/gamification-repository-port.ts": {
+    "mtime": 1796207416.1460705,
+    "seen": 1796207589.1110797,
+    "ast_hash": "ee85dd5d64da96fe3728561874c400e1",
+    "semantic_hash": ""
+  },
+  "src/contracts/gamification-schema.ts": {
+    "mtime": 1796207424.8784611,
+    "seen": 1796207589.1110814,
+    "ast_hash": "833f86150e85a5bfa07b8dd179fb3968",
+    "semantic_hash": ""
+  },
+  "src/contracts/league-repository-port.ts": {
+    "mtime": 1796207401.05663,
+    "seen": 1796207589.1110854,
+    "ast_hash": "050294579100bb78a2e317191c7a57ab",
+    "semantic_hash": ""
+  },
+  "src/core/gamification/hearts-engine.ts": {
+    "mtime": 1796207346.0122073,
+    "seen": 1796207589.1111035,
+    "ast_hash": "8e98f1a4945b48d5e69953522976fa15",
+    "semantic_hash": ""
+  },
+  "src/core/gamification/league-engine.ts": {
+    "mtime": 1796207346.0936728,
+    "seen": 1796207589.111105,
+    "ast_hash": "5298d6e04db5917c65e54da9d6615a6a",
+    "semantic_hash": ""
+  },
+  "src/core/gamification/shop-engine.ts": {
+    "mtime": 1796207424.813555,
+    "seen": 1796207589.1111069,
+    "ast_hash": "cc0a1e86cbadd4529541358604ad6243",
+    "semantic_hash": ""
+  },
+  "src/core/gamification/streak-engine.ts": {
+    "mtime": 1796207346.0507188,
+    "seen": 1796207589.1111083,
+    "ast_hash": "48de7e89b3e1ef7638a0a0bf6b7c9a21",
+    "semantic_hash": ""
+  },
+  "src/core/gamification/xp-engine.ts": {
+    "mtime": 1796206939.7373457,
+    "seen": 1796207589.11111,
+    "ast_hash": "e400762ad057132a6951ce162b04117b",
+    "semantic_hash": ""
+  },
+  "tests/arch/ff01-depcruise-real.arch.test.ts": {
+    "mtime": 1796207482.2505064,
+    "seen": 1796207589.1111567,
+    "ast_hash": "609f56c4470862a1d62271846a539207",
+    "semantic_hash": ""
+  },
+  "tests/arch/ff01-infra-imports.arch.test.ts": {
+    "mtime": 1796206794.433588,
+    "seen": 1796207589.1111584,
+    "ast_hash": "6b17afca97a0bf345e6463e0dada9ef0",
+    "semantic_hash": ""
+  },
+  "tests/core/gamification/hearts-engine.test.ts": {
+    "mtime": 1796207346.138798,
+    "seen": 1796207589.1111693,
+    "ast_hash": "a52dac7ea535678e795332697f4df637",
+    "semantic_hash": ""
+  },
+  "tests/core/gamification/league-engine.test.ts": {
+    "mtime": 1796207362.7451801,
+    "seen": 1796207589.1111708,
+    "ast_hash": "5cddd3a9d700a968f16760e9291c2ed3",
+    "semantic_hash": ""
+  },
+  "tests/core/gamification/shop-engine.test.ts": {
+    "mtime": 1796207424.7755659,
+    "seen": 1796207589.1111724,
+    "ast_hash": "48c826bf54328d0e2692f0a5833078db",
+    "semantic_hash": ""
+  },
+  "tests/core/gamification/streak-engine.test.ts": {
+    "mtime": 1796207346.1907752,
+    "seen": 1796207589.1111739,
+    "ast_hash": "4983cf3a63a2fbc30a4710d27b40c416",
+    "semantic_hash": ""
+  },
+  "tests/core/gamification/xp-engine.test.ts": {
+    "mtime": 1796206939.7906928,
+    "seen": 1796207589.1111755,
+    "ast_hash": "3aa23177f7acd9e8b8d346feab9c393a",
+    "semantic_hash": ""
+  },
+  "docs/superpowers/plans/2026-12-02-fase-3-gamificacao-auth-banco-handoff-claude.md": {
+    "mtime": 1796206496.2239459,
+    "seen": 1796207589.1112216,
+    "ast_hash": "78c114da107cc6e526e25a4e7119afa8",
     "semantic_hash": ""
   },
   "package-lock.json": {

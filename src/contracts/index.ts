@@ -31,3 +31,57 @@ export type {
 export type { TrailProgressPort } from './trail-progress-port';
 export type { AlternativeMoveValidatorPort } from './alternative-move-validator-port';
 export type { LessonPlayerData, LessonPlayerTutor } from './lesson-player-data';
+
+export type { ClockPort } from './clock-port';
+export {
+  BOARD_THEME_IDS,
+  BoardThemeIdSchema,
+  COHORT_MAX_SIZE,
+  DEFAULT_BOARD_THEME,
+  DEFAULT_LEAGUE_TIER,
+  DEFAULT_STREAK_TIMEZONE,
+  GamificationProfileSchema,
+  IsoWeekKeySchema,
+  LEAGUE_TIERS,
+  LeagueCohortViewSchema,
+  LeagueStandingEntrySchema,
+  LeagueTierSchema,
+  LeagueZoneSchema,
+  LessonCompletionRewardSchema,
+  LocalDateKeySchema,
+  MAX_HEARTS,
+  MAX_STREAK_FREEZES,
+  SHOP_ITEM_IDS,
+  ShopItemCategorySchema,
+  ShopItemIdSchema,
+  ShopItemSchema,
+} from './gamification-schema';
+export type {
+  BoardThemeId,
+  GamificationProfile,
+  LeagueCohortView,
+  LeagueStandingEntry,
+  LeagueTier,
+  LeagueZone,
+  LessonCompletionReward,
+  ShopItem,
+  ShopItemCategory,
+  ShopItemId,
+} from './gamification-schema';
+export type {
+  EconomicEventInput,
+  EconomicEventResult,
+  EconomicMutation,
+  EconomicMutationFailure,
+  EconomicMutationSuccess,
+  EconomicState,
+  GamificationProfileDefaults,
+  GamificationRepositoryPort,
+  TrailProgressRepositoryPort,
+} from './gamification-repository-port';
+export type {
+  IsoWeekKey,
+  LeagueCohortEntry,
+  LeagueCohortRecord,
+  LeagueRepositoryPort,
+} from './league-repository-port';

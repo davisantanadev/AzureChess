@@ -13,6 +13,10 @@ module.exports = {
         path: [
           '^src/(features|shared|adapters|app)/',
           '(?:^|/)node_modules/(react|react-dom|next|react-chessboard|lucide-react)(?:/|$)',
+          // Infra de persistência/auth/cache: instalada (caminho em node_modules) ...
+          '(?:^|/)node_modules/(drizzle-orm|drizzle-kit|postgres|pg|better-auth|@better-auth/[^/]+|@types/(?:pg|better-auth)|@tanstack/react-query)(?:/|$)',
+          // ... ou ainda não instalada (couldNotResolve: o "path" é o nome do módulo como importado).
+          '^(drizzle-orm|drizzle-kit|postgres|pg|better-auth|@better-auth/[^/]+|@types/(?:pg|better-auth)|@tanstack/react-query)(?:/|$)',
         ],
       },
     },
