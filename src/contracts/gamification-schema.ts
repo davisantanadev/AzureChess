@@ -52,10 +52,22 @@ const nonNegativeInt = (field: string) =>
     .int(`${field} deve ser um número inteiro.`)
     .min(0, `${field} não pode ser negativo.`);
 
-/** Data civil local `YYYY-MM-DD` (no fuso IANA do usuário). */
+/** `true` se `YYYY-MM-DD` existe no calendário (rejeita 2026-13-45 e 2026-02-30). Determinístico. */
+function isRealCalendarDate(value: string): boolean {
+  const [year, month, day] = value.split('-').map(Number) as [number, number, number];
+  const date = new Date(Date.UTC(year, month - 1, day));
+  // `Date.UTC` mapeia anos 0-99 para 1900-1999: o ano é normalizado com setUTCFullYear.
+  date.setUTCFullYear(year);
+  return (
+    date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day
+  );
+}
+
+/** Data civil local `YYYY-MM-DD` (no fuso IANA do usuário); deve existir no calendário. */
 export const LocalDateKeySchema = z
   .string()
-  .regex(/^\d{4}-\d{2}-\d{2}$/, 'data deve estar no formato YYYY-MM-DD.');
+  .regex(/^\d{4}-\d{2}-\d{2}$/, 'data deve estar no formato YYYY-MM-DD.')
+  .refine(isRealCalendarDate, 'data inexistente no calendário.');
 
 export const GamificationProfileSchema = z.object({
   xpTotal: nonNegativeInt('xpTotal'),

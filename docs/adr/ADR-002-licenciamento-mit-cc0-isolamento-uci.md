@@ -41,6 +41,16 @@ Estabelecer uma política estrita de licenciamento limpo para todo código integ
 2. **Hospedar `Maia-3` (`AGPL-3.0`) como API:** a licença AGPLv3 exige disponibilização do código-fonte da aplicação servida pela rede.
 3. **Escrever engine própria de cálculo em TypeScript:** inviável atingir profundidade confiável (`depth >= 14`) para validação multi-solução e *Game Review* com baixo custo e alta precisão.
 
+## Emenda 1 (2026-12-02): Apache-2.0 e Unlicense na Stack Permissiva
+
+- **Decisor:** Davi Santana.
+- **Contexto:** a Fase 3 (persistência e autenticação) introduziu dependências com licenças permissivas fora da lista original do item 1. O projeto já usava `class-variance-authority` (`Apache-2.0`).
+- **Decisão:** a stack permissiva do item 1 passa a aceitar também:
+  - **`Apache-2.0`** (permissiva com concessão explícita de patentes; exige preservar o arquivo `NOTICE`, quando existir, nas redistribuições): `drizzle-orm`, `@electric-sql/pglite` (somente desenvolvimento/testes), `class-variance-authority`.
+  - **`Unlicense`** (dedicação ao domínio público): `postgres` (driver `postgres-js`).
+- **Continuam proibidas** as licenças copyleft (`GPL`, `LGPL`, `AGPL`, `MPL`, `EPL` e similares) no bundle e no backend, com a única exceção do isolamento do Stockfish via UCI descrito no item 2.
+- **Alternativa registrada:** se algum contrato ou setor jurídico recusar `Unlicense`, o driver `postgres` pode ser trocado por `pg` (`MIT`) sem mudança nas portas, pois os repositórios Drizzle dependem do tipo genérico `PgDatabase`.
+
 ## Consequências
 
 - **Positivas:** código-fonte do AzureChess protegido para uso comercial/SaaS; compatibilidade com navegadores sem `COOP`/`COEP`; substituição simples da engine atrás da porta `EnginePort`.
