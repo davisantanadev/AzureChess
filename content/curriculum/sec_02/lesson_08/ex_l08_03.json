@@ -1,0 +1,15 @@
+{
+  "exercise_id": "ex_l08_03",
+  "lesson_id": "lesson_08",
+  "type": "PLAY_MOVE",
+  "elo_rating": 620,
+  "fen": "3r2k1/5ppp/8/8/8/8/5PPP/6K1 b - - 0 1",
+  "orientation": "black",
+  "tutor_prompt": "Agora você joga de Pretas. O Rei branco também ficou sem janela: dê o mate!",
+  "solution_uci": ["d8d1"],
+  "arrows": [],
+  "hints": ["Olhe para a primeira fileira das Brancas."],
+  "feedback_success": "Mate do corredor de Pretas! O padrão funciona para os dois lados.",
+  "feedback_error": "Esse lance não é mate. Ataque a 1ª fileira com a Torre.",
+  "concept_tags": ["checkmate", "mateIn1", "backRankMate"]
+}

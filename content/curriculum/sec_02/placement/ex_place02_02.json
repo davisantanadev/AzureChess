@@ -1,0 +1,21 @@
+{
+  "exercise_id": "ex_place02_02",
+  "lesson_id": "placement_sec_02",
+  "type": "PLAY_MOVE",
+  "elo_rating": 450,
+  "fen": "k7/8/8/8/3Pp3/8/8/7K b - d3 0 1",
+  "orientation": "black",
+  "tutor_prompt": "O peão branco acabou de avançar duas casas. Aproveite a regra especial!",
+  "solution_uci": ["e4d3"],
+  "arrows": [
+    {
+      "from": "d2",
+      "to": "d4",
+      "color": "yellow"
+    }
+  ],
+  "hints": ["Seu peão pode capturar como se o branco tivesse parado em d3."],
+  "feedback_success": "En passant! Seu peão ficou livre e o Rei branco está longe.",
+  "feedback_error": "Era a hora do en passant: capture indo para d3.",
+  "concept_tags": ["enPassant", "pawnCapture"]
+}

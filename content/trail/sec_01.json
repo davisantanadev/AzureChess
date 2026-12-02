@@ -1,0 +1,120 @@
+{
+  "section_id": "sec_01",
+  "section_number": 1,
+  "title": "Primeiros Passos",
+  "elo_range": {
+    "min": 0,
+    "max": 400
+  },
+  "tutor_id": "pipo",
+  "units": [
+    {
+      "unit_id": "unit_01",
+      "section_id": "sec_01",
+      "order": 1,
+      "title": "Conhecendo o Tabuleiro e as Peças",
+      "description": "Como cada peça se movimenta e captura.",
+      "elo_range": {
+        "min": 0,
+        "max": 250
+      },
+      "tutor_id": "pipo",
+      "lessons": [
+        {
+          "lesson_id": "lesson_01",
+          "unit_id": "unit_01",
+          "section_id": "sec_01",
+          "order": 1,
+          "title": "Torre, Bispo e Dama",
+          "subtitle": "As peças de longo alcance",
+          "estimated_minutes": 4,
+          "tutor_id": "pipo",
+          "exercise_ids": ["ex_l01_01", "ex_l01_02", "ex_l01_03", "ex_l01_04"]
+        },
+        {
+          "lesson_id": "lesson_02",
+          "unit_id": "unit_01",
+          "section_id": "sec_01",
+          "order": 2,
+          "title": "Cavalo, Rei e Peão",
+          "subtitle": "O salto em L e os passos curtos",
+          "estimated_minutes": 4,
+          "tutor_id": "pipo",
+          "exercise_ids": ["ex_l02_01", "ex_l02_02", "ex_l02_03", "ex_l02_04"]
+        }
+      ]
+    },
+    {
+      "unit_id": "unit_02",
+      "section_id": "sec_01",
+      "order": 2,
+      "title": "Regras Especiais FIDE",
+      "description": "Roque, en passant e promoção sem mistério.",
+      "elo_range": {
+        "min": 200,
+        "max": 400
+      },
+      "tutor_id": "pipo",
+      "lessons": [
+        {
+          "lesson_id": "lesson_03",
+          "unit_id": "unit_02",
+          "section_id": "sec_01",
+          "order": 3,
+          "title": "Roque Pequeno e Roque Grande",
+          "subtitle": "Proteja o Rei e ative a Torre",
+          "estimated_minutes": 4,
+          "tutor_id": "pipo",
+          "exercise_ids": ["ex_l03_01", "ex_l03_02", "ex_l03_03", "ex_l03_04"]
+        },
+        {
+          "lesson_id": "lesson_04",
+          "unit_id": "unit_02",
+          "section_id": "sec_01",
+          "order": 4,
+          "title": "En Passant e Promoção",
+          "subtitle": "As regras especiais do peão",
+          "estimated_minutes": 5,
+          "tutor_id": "pipo",
+          "exercise_ids": ["ex_l04_01", "ex_l04_02", "ex_l04_03", "ex_l04_04"]
+        }
+      ]
+    },
+    {
+      "unit_id": "unit_03",
+      "section_id": "sec_01",
+      "order": 3,
+      "title": "Xeque, Xeque-Mate e Afogamento",
+      "description": "Defenda o seu Rei e saiba como a partida termina.",
+      "elo_range": {
+        "min": 300,
+        "max": 400
+      },
+      "tutor_id": "pipo",
+      "lessons": [
+        {
+          "lesson_id": "lesson_05",
+          "unit_id": "unit_03",
+          "section_id": "sec_01",
+          "order": 5,
+          "title": "Sair do Xeque",
+          "subtitle": "Fugir, bloquear ou capturar",
+          "estimated_minutes": 4,
+          "tutor_id": "pipo",
+          "exercise_ids": ["ex_l05_01", "ex_l05_02", "ex_l05_03", "ex_l05_04"]
+        },
+        {
+          "lesson_id": "lesson_06",
+          "unit_id": "unit_03",
+          "section_id": "sec_01",
+          "order": 6,
+          "title": "Xeque-Mate vs. Afogamento",
+          "subtitle": "Vença sem deixar empatar",
+          "estimated_minutes": 5,
+          "tutor_id": "pipo",
+          "exercise_ids": ["ex_l06_01", "ex_l06_02", "ex_l06_03", "ex_l06_04"]
+        }
+      ]
+    }
+  ]
+}

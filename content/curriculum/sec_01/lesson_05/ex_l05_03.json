@@ -1,0 +1,21 @@
+{
+  "exercise_id": "ex_l05_03",
+  "lesson_id": "lesson_05",
+  "type": "PLAY_MOVE",
+  "elo_rating": 350,
+  "fen": "4k3/8/8/8/8/3n4/2P5/4K3 w - - 0 1",
+  "orientation": "white",
+  "tutor_prompt": "O Cavalo preto dá xeque. A melhor saída é eliminar o atacante!",
+  "solution_uci": ["c2d3"],
+  "arrows": [
+    {
+      "from": "d3",
+      "to": "e1",
+      "color": "red"
+    }
+  ],
+  "hints": ["Xeque de Cavalo não pode ser bloqueado.", "Alguma peça sua pode capturar em d3?"],
+  "feedback_success": "Excelente! Você saiu do xeque e ainda ganhou um Cavalo.",
+  "feedback_error": "Fugir funciona, mas o seu peão pode capturar o Cavalo em d3.",
+  "concept_tags": ["escapeCheck", "captureChecker"]
+}

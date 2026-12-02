@@ -1,0 +1,22 @@
+{
+  "exercise_id": "ex_l04_02",
+  "lesson_id": "lesson_04",
+  "type": "PLAY_MOVE",
+  "elo_rating": 320,
+  "fen": "8/5p2/8/6P1/8/8/k7/4K3 b - - 0 1",
+  "orientation": "white",
+  "opponent_pre_move_uci": "f7f5",
+  "tutor_prompt": "O peão preto avançou duas casas para escapar do seu. Não deixe: capture en passant!",
+  "solution_uci": ["g5f6"],
+  "arrows": [
+    {
+      "from": "f7",
+      "to": "f5",
+      "color": "yellow"
+    }
+  ],
+  "hints": ["Seu peão em g5 pode capturar como se o peão preto estivesse em f6."],
+  "feedback_success": "Perfeito! Agora seu peão corre livre rumo à promoção.",
+  "feedback_error": "A chance do en passant some depois deste lance. Capture indo para f6.",
+  "concept_tags": ["enPassant", "pawnCapture"]
+}

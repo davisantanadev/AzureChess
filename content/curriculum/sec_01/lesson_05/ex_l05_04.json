@@ -1,0 +1,27 @@
+{
+  "exercise_id": "ex_l05_04",
+  "lesson_id": "lesson_05",
+  "type": "MULTIPLE_CHOICE",
+  "elo_rating": 320,
+  "fen": "4k3/8/8/8/8/3n4/2P5/4K3 w - - 0 1",
+  "orientation": "white",
+  "tutor_prompt": "Quando o seu Rei leva xeque, quais são as formas de se defender?",
+  "solution_uci": [],
+  "arrows": [
+    {
+      "from": "d3",
+      "to": "e1",
+      "color": "red"
+    }
+  ],
+  "hints": ["Pense no Rei, no caminho do ataque e na peça atacante."],
+  "feedback_success": "Isso! Fugir, bloquear ou capturar: sempre confira as três opções.",
+  "feedback_error": "Rocar nunca tira o Rei do xeque. As saídas são fugir, bloquear ou capturar.",
+  "concept_tags": ["escapeCheck", "blockCheck", "captureChecker"],
+  "choices": [
+    "Fugir, bloquear ou capturar a peça atacante",
+    "Rocar, promover ou capturar",
+    "Apenas fugir com o Rei"
+  ],
+  "correct_choice_index": 0
+}
