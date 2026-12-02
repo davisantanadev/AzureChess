@@ -318,3 +318,17 @@ describe('DesignSystemPage (/design-system)', () => {
     expect(screen.getAllByText('#E65100').length).toBeGreaterThan(0);
   });
 });
+
+describe('BoardWorkbench — semântica e contraste', () => {
+  it('expõe exatamente um h1 e não usa text-ac-danger (3:1) em texto', () => {
+    render(
+      <BoardPreferencesProvider>
+        <BoardWorkbench audioPort={createMockAudioPort()} />
+      </BoardPreferencesProvider>
+    );
+
+    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('AzureChess');
+    expect(document.querySelector('.text-ac-danger')).toBeNull();
+  });
+});

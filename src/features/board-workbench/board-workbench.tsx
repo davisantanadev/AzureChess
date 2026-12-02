@@ -254,9 +254,9 @@ export function BoardWorkbench({ audioPort }: BoardWorkbenchProps): React.JSX.El
               <Shield className="h-5 w-5" />
             </span>
             <div>
-              <span className="font-display text-xl font-bold tracking-tight text-ac-text">
+              <h1 className="inline font-display text-xl font-bold tracking-tight text-ac-text">
                 AzureChess
-              </span>
+              </h1>
               <span className="ml-2 hidden rounded-lg bg-ac-surface-elevated px-2 py-0.5 text-xs font-extrabold text-ac-text-muted sm:inline-block">
                 Bancada Fase 1
               </span>
@@ -286,7 +286,8 @@ export function BoardWorkbench({ audioPort }: BoardWorkbenchProps): React.JSX.El
                 'inline-flex items-center rounded-xl border-2 px-3 py-1 font-display text-xs font-bold sm:text-sm',
                 statusBadge.tone === 'mate' &&
                   'border-ac-gold bg-ac-gold/20 text-ac-text shadow-[0_2px_0_var(--ac-gold-lip)]',
-                statusBadge.tone === 'check' && 'border-ac-danger bg-ac-danger/15 text-ac-danger',
+                statusBadge.tone === 'check' &&
+                  'border-ac-danger bg-ac-danger/15 text-ac-danger-text',
                 statusBadge.tone === 'draw' &&
                   'border-ac-streak bg-ac-streak/15 text-ac-text-muted',
                 statusBadge.tone === 'neutral' &&
@@ -408,7 +409,7 @@ export function BoardWorkbench({ audioPort }: BoardWorkbenchProps): React.JSX.El
             {fenError ? (
               <div
                 role="alert"
-                className="flex items-start gap-2 rounded-xl border-2 border-ac-danger bg-ac-danger/10 px-3 py-2 text-xs font-bold text-ac-danger"
+                className="flex items-start gap-2 rounded-xl border-2 border-ac-danger bg-ac-danger/10 px-3 py-2 text-xs font-bold text-ac-danger-text"
               >
                 <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>{fenError}</span>

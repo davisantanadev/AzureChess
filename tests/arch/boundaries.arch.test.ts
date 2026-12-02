@@ -9,12 +9,29 @@ describe('Fitness Functions — Arquitetura e PWA (FF-01 / FF-04)', () => {
       process.cwd(),
       'node_modules/dependency-cruiser/bin/dependency-cruiser.mjs'
     );
-    const out = execFileSync(
-      process.execPath,
-      [depcruiseBin, 'src', '--config', '.dependency-cruiser.cjs'],
-      { encoding: 'utf-8' }
-    );
-    expect(out).not.toContain('error');
+    let out = '';
+    try {
+      out = execFileSync(
+        process.execPath,
+        [depcruiseBin, 'src', '--config', '.dependency-cruiser.cjs', '--output-type', 'json'],
+        { encoding: 'utf-8', maxBuffer: 64 * 1024 * 1024 }
+      );
+    } catch (error) {
+      // depcruise sai com código != 0 quando há violações; o JSON segue em stdout.
+      const stdout = (error as { stdout?: string | Buffer }).stdout;
+      if (!stdout) throw error;
+      out = stdout.toString();
+    }
+    const result = JSON.parse(out) as {
+      summary: {
+        error: number;
+        violations: Array<{ rule: { name: string }; from: string; to: string }>;
+      };
+    };
+    const detalhes = result.summary.violations
+      .map((v) => `${v.rule.name}: ${v.from} -> ${v.to}`)
+      .join('\n');
+    expect(result.summary.error, `Violações de fronteira:\n${detalhes}`).toBe(0);
   });
 
   it('publica manifest.webmanifest standalone compatível com PWA e MSIX edgePWA', () => {

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Fredoka, JetBrains_Mono, Nunito } from 'next/font/google';
 import type { ReactNode } from 'react';
 import { BoardPreferencesProvider } from '@/shared/design-system/board-preferences-context';
+import { getPreferencesBootstrapScript } from '@/shared/design-system/preferences-bootstrap';
 import './globals.css';
 
 const fredoka = Fredoka({
@@ -40,6 +41,9 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
       suppressHydrationWarning
       className={`${fredoka.variable} ${nunito.variable} ${jetbrainsMono.variable}`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: getPreferencesBootstrapScript() }} />
+      </head>
       <body className="min-h-dvh bg-ac-bg font-sans text-ac-text antialiased">
         <BoardPreferencesProvider>{children}</BoardPreferencesProvider>
       </body>

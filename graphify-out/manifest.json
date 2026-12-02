@@ -24,9 +24,9 @@
     "semantic_hash": "d1457e708fdf8834c183fc910b9f1c86"
   },
   ".dependency-cruiser.cjs": {
-    "mtime": 1796123258.2577875,
-    "seen": 1796141579.282881,
-    "ast_hash": "488412ba0eca24063c2254a9f98c317f",
+    "mtime": 1796177058.3728416,
+    "seen": 1796177288.19038,
+    "ast_hash": "311f608b21b85520f33f9a9e71564814",
     "semantic_hash": ""
   },
   ".github/workflows/ci.yml": {
@@ -84,21 +84,21 @@
     "semantic_hash": ""
   },
   "src/app/design-system/page.tsx": {
-    "mtime": 1796141490.599262,
-    "seen": 1796141579.282906,
-    "ast_hash": "385a52e9a7460114a418716edf78242a",
+    "mtime": 1796177243.5630374,
+    "seen": 1796177288.1904097,
+    "ast_hash": "d202b0c083b014e5671cb7eec28c3243",
     "semantic_hash": ""
   },
   "src/app/globals.css": {
-    "mtime": 1796125073.9032035,
-    "seen": 1796141579.2829077,
-    "ast_hash": "7c4ff904f17f703b1e579e520d37352c",
+    "mtime": 1796177224.2909832,
+    "seen": 1796177288.1904116,
+    "ast_hash": "2c706d6933c6aa15b145bbd9b708aefe",
     "semantic_hash": ""
   },
   "src/app/layout.tsx": {
-    "mtime": 1796125074.904509,
-    "seen": 1796141579.2829092,
-    "ast_hash": "b2abba2441487a43a811f956607254ba",
+    "mtime": 1796177095.0426135,
+    "seen": 1796177288.190413,
+    "ast_hash": "21a8812cfb8b0f7a8ffcaa677c6837a9",
     "semantic_hash": ""
   },
   "src/app/page.tsx": {
@@ -156,9 +156,9 @@
     "semantic_hash": ""
   },
   "src/features/board-workbench/board-workbench.tsx": {
-    "mtime": 1796141490.8328,
-    "seen": 1796141579.2829254,
-    "ast_hash": "67247d035994c45fe65a405666300a49",
+    "mtime": 1796177224.230278,
+    "seen": 1796177288.1904316,
+    "ast_hash": "85f0f6c25f4f56b21e8128e689fb9728",
     "semantic_hash": ""
   },
   "src/features/board-workbench/preset-positions.ts": {
@@ -174,21 +174,21 @@
     "semantic_hash": ""
   },
   "src/shared/board/interactive-chessboard.tsx": {
-    "mtime": 1796126819.536225,
-    "seen": 1796141579.2829301,
-    "ast_hash": "0f56cdbc45e4169fc093d3c62f9d0e58",
+    "mtime": 1796177710.5420713,
+    "seen": 1796177779.6661384,
+    "ast_hash": "5d450b7c432c34eb8ec143dd69904893",
     "semantic_hash": ""
   },
   "src/shared/design-system/board-preferences-context.tsx": {
-    "mtime": 1796125072.8990815,
-    "seen": 1796141579.282932,
-    "ast_hash": "f13be5f9b97e4948fc3e9a81b6f1a763",
+    "mtime": 1796177095.1147258,
+    "seen": 1796177288.1904385,
+    "ast_hash": "a6dbaf1e229896c3eee3bcbbd06755cd",
     "semantic_hash": ""
   },
   "src/shared/design-system/juicy-button.tsx": {
-    "mtime": 1796125071.9435706,
-    "seen": 1796141579.2829335,
-    "ast_hash": "5db533527e2a201b1bfb5b96f116c312",
+    "mtime": 1796177095.1487665,
+    "seen": 1796177288.1904402,
+    "ast_hash": "b6442d8b8d8a8196304b1326a103ec80",
     "semantic_hash": ""
   },
   "src/shared/lib/cn.ts": {
@@ -204,9 +204,9 @@
     "semantic_hash": ""
   },
   "tests/arch/boundaries.arch.test.ts": {
-    "mtime": 1796122982.7640843,
-    "seen": 1796141579.282938,
-    "ast_hash": "64c67af9d9bdf5e8f1518e018de2dcb8",
+    "mtime": 1796177058.590866,
+    "seen": 1796177288.1904473,
+    "ast_hash": "3b7b08f228557b7a915c58946d8cf443",
     "semantic_hash": ""
   },
   "tests/arch/curriculum-integrity.arch.test.ts": {
@@ -222,21 +222,21 @@
     "semantic_hash": ""
   },
   "tests/features/board-workbench.test.tsx": {
-    "mtime": 1796141491.0916066,
-    "seen": 1796141579.2829428,
-    "ast_hash": "aaf9a8e23f875ab8a19293081c4f6cea",
+    "mtime": 1796177198.7261033,
+    "seen": 1796177288.190453,
+    "ast_hash": "1d375a556be0d8ce75ed38b509bd8aec",
     "semantic_hash": ""
   },
   "tests/shared/interactive-chessboard.test.tsx": {
-    "mtime": 1796127006.9388826,
-    "seen": 1796141579.2829442,
-    "ast_hash": "966e1a34fb036a3ee8951fd7e9c912a8",
+    "mtime": 1796177648.1432617,
+    "seen": 1796177779.6661587,
+    "ast_hash": "fcde3d97e07b54b386363cea657729b7",
     "semantic_hash": ""
   },
   "tests/shared/juicy-button.test.tsx": {
-    "mtime": 1796125371.4068599,
-    "seen": 1796141579.2829459,
-    "ast_hash": "538e2809cbadc1642517f865b101e675",
+    "mtime": 1796177070.81082,
+    "seen": 1796177288.1904576,
+    "ast_hash": "9175be9817a9a3ba43924a09e15f581d",
     "semantic_hash": ""
   },
   "tsconfig.core.json": {
@@ -276,9 +276,9 @@
     "semantic_hash": ""
   },
   "AGENTS.md": {
-    "mtime": 1796122395.8749971,
-    "seen": 1796141579.2829568,
-    "ast_hash": "8b2892b4a75349b3eb9cd471181d1fd0",
+    "mtime": 1796175985.480527,
+    "seen": 1796177020.2921453,
+    "ast_hash": "4a1ccadf1d2f2dadd1d1188815e968db",
     "semantic_hash": ""
   },
   "CLAUDE.md": {
@@ -288,9 +288,9 @@
     "semantic_hash": ""
   },
   "DESIGN.md": {
-    "mtime": 1796122380.2181156,
-    "seen": 1796141579.28296,
-    "ast_hash": "fe77672c05c5ce7b6c25ab0f34a1d219",
+    "mtime": 1796177236.996129,
+    "seen": 1796177288.1904757,
+    "ast_hash": "5b025961f7409b8345fa66a1906308ec",
     "semantic_hash": ""
   },
   "PRODUCT.md": {
@@ -309,6 +309,30 @@
     "mtime": 1796122383.0652778,
     "seen": 1796141579.2829702,
     "ast_hash": "efd8efc6dff0bc3ea16a21a2ae66a9d2",
+    "semantic_hash": ""
+  },
+  "docs/superpowers/plans/2026-12-01-fase-2-motor-licoes-trilha-handoff-claude.md": {
+    "mtime": 1796176276.8456206,
+    "seen": 1796177020.292162,
+    "ast_hash": "cd1d685e406633e39afeb5271722caba",
+    "semantic_hash": ""
+  },
+  "src/shared/design-system/preferences-bootstrap.ts": {
+    "mtime": 1796177627.0921938,
+    "seen": 1796177779.6661446,
+    "ast_hash": "138cc56409b4066c82a7f28885a63cd1",
+    "semantic_hash": ""
+  },
+  "tests/shared/board-preferences-fallback.test.tsx": {
+    "mtime": 1796177611.872609,
+    "seen": 1796177779.666157,
+    "ast_hash": "97bef3e36f82722c4727ae29c1e80bcc",
+    "semantic_hash": ""
+  },
+  "tests/shared/preferences-bootstrap.test.ts": {
+    "mtime": 1796177628.3000681,
+    "seen": 1796177779.6661625,
+    "ast_hash": "c8e4585452b9841fd7638cf88560e6cd",
     "semantic_hash": ""
   },
   "package-lock.json": {

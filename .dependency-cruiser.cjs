@@ -4,10 +4,10 @@ module.exports = {
     {
       name: 'core-no-framework-or-dom',
       comment:
-        'src/core/ deve permanecer domínio TypeScript puro, sem importar UI/infra nem react, next, react-chessboard ou lucide-react.',
+        'src/core/ e src/contracts/ devem permanecer TypeScript puro, sem importar UI/infra nem react, next, react-chessboard ou lucide-react (contracts incluído para fechar o vazamento transitivo core -> contracts -> framework).',
       severity: 'error',
       from: {
-        path: '^src/core/',
+        path: '^src/(core|contracts)/',
       },
       to: {
         path: [

@@ -90,6 +90,9 @@ const DARK_NOTATION_STYLE: React.CSSProperties = {
   fontSize: '11px',
   lineHeight: 1,
 };
+const KEYBOARD_HINT_TEXT =
+  'Use as setas para mover entre as casas e Enter ou Espaço para selecionar.';
+const PIECE_WRAPPER_SELECTOR = '[data-square-overlay] [aria-roledescription="draggable"]';
 const BOARD_STYLE: React.CSSProperties = {
   width: '100%',
   height: '100%',
@@ -156,7 +159,7 @@ function formatMoveAnnouncement(result: ApplyMoveSuccess): string {
   return `${sideLabel} jogaram ${result.san} (${result.from} para ${result.to})${promotionText}${statusSuffix}`;
 }
 
-function getPieceColorAtSquareFromFen(fen: string, square: Square): PieceColor | null {
+function getPieceCharAtSquareFromFen(fen: string, square: Square): string | null {
   const boardPart = fen.trim().split(/\s+/)[0];
   if (!boardPart) return null;
   const ranks = boardPart.split('/');
@@ -177,12 +180,63 @@ function getPieceColorAtSquareFromFen(fen: string, square: Square): PieceColor |
       file += emptyCount;
     } else {
       if (file === targetFile) {
-        return ch === ch.toUpperCase() ? 'w' : 'b';
+        return ch;
       }
       file += 1;
     }
   }
   return null;
+}
+
+function getPieceColorAtSquareFromFen(fen: string, square: Square): PieceColor | null {
+  const ch = getPieceCharAtSquareFromFen(fen, square);
+  if (!ch) return null;
+  return ch === ch.toUpperCase() ? 'w' : 'b';
+}
+
+const PIECE_NAMES: Record<string, string> = {
+  p: 'peão',
+  n: 'cavalo',
+  b: 'bispo',
+  r: 'torre',
+  q: 'dama',
+  k: 'rei',
+};
+
+function describeSquare(fen: string, square: Square, selected: boolean, legal: boolean): string {
+  const ch = getPieceCharAtSquareFromFen(fen, square);
+  let label: string;
+  if (!ch) {
+    label = `${square}, vazia`;
+  } else {
+    const name = PIECE_NAMES[ch.toLowerCase()] ?? 'peça';
+    const feminine = name === 'torre' || name === 'dama';
+    const white = ch === ch.toUpperCase();
+    const color = white ? (feminine ? 'branca' : 'branco') : feminine ? 'preta' : 'preto';
+    label = `${square}, ${name} ${color}`;
+  }
+  if (selected) label += ', selecionada';
+  else if (legal) label += ', destino legal';
+  return label;
+}
+
+function moveSquareByArrow(
+  square: Square,
+  key: string,
+  orientation: BoardOrientation
+): Square | null {
+  const flip = orientation === 'black' ? -1 : 1;
+  let df = 0;
+  let dr = 0;
+  if (key === 'ArrowRight') df = flip;
+  else if (key === 'ArrowLeft') df = -flip;
+  else if (key === 'ArrowUp') dr = flip;
+  else if (key === 'ArrowDown') dr = -flip;
+  else return null;
+  const file = square.charCodeAt(0) - 97 + df;
+  const rank = Number(square[1]) + dr;
+  if (file < 0 || file > 7 || rank < 1 || rank > 8) return square;
+  return `${String.fromCharCode(97 + file)}${rank}` as Square;
 }
 
 function squareToSvgPoint(square: Square, orientation: BoardOrientation): { x: number; y: number } {
@@ -327,7 +381,15 @@ export function InteractiveChessboard({
 
   const [selection, setSelection] = React.useState<SelectionState | null>(null);
   const [promotionDraft, setPromotionDraft] = React.useState<PendingPromotionState | null>(null);
-  const [liveAnnouncement, setLiveAnnouncement] = React.useState<string>('');
+  const [liveAnnouncement, setLiveAnnouncement] = React.useState<{ id: number; text: string }>({
+    id: 0,
+    text: '',
+  });
+  const [focusSquare, setFocusSquare] = React.useState<Square | null>(null);
+  const rootRef = React.useRef<HTMLDivElement | null>(null);
+  const dialogRef = React.useRef<HTMLDivElement | null>(null);
+  const promotionFromRef = React.useRef<Square | null>(null);
+  const promotionToRef = React.useRef<Square | null>(null);
   const firstPromoButtonRef = React.useRef<HTMLButtonElement | null>(null);
 
   const loadedPosition = React.useMemo(() => loadChessPosition(fen), [fen]);
@@ -355,25 +417,117 @@ export function InteractiveChessboard({
     return map;
   }, [fen, loadedPosition.ok, selectedSquare]);
 
+  const isPromotionOpen = pendingPromotion !== null;
+  const promotionFrom = pendingPromotion?.from ?? null;
+  const promotionTo = pendingPromotion?.to ?? null;
+
   React.useEffect(() => {
-    if (!pendingPromotion) {
+    if (!isPromotionOpen) {
       return;
     }
 
+    promotionFromRef.current = promotionFrom;
+    promotionToRef.current = promotionTo;
+    const root = rootRef.current;
     firstPromoButtonRef.current?.focus();
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         event.preventDefault();
         setPromotionDraft(null);
+        return;
+      }
+      if (event.key !== 'Tab') {
+        return;
+      }
+      const dialog = dialogRef.current;
+      if (!dialog) {
+        return;
+      }
+      const focusables = Array.from(dialog.querySelectorAll<HTMLElement>('button:not([disabled])'));
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (!first || !last) {
+        return;
+      }
+      const current = document.activeElement;
+      if (!dialog.contains(current)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+      } else if (event.shiftKey && current === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && current === last) {
+        event.preventDefault();
+        first.focus();
       }
     };
 
     document.addEventListener('keydown', handleKeyDown);
     return () => {
       document.removeEventListener('keydown', handleKeyDown);
+      if (!root?.isConnected) {
+        return;
+      }
+      // Só restaura o foco se ele não foi para um controle externo (ex.: fen mudou por fora).
+      const active = document.activeElement;
+      if (active && active !== document.body && !root.contains(active)) {
+        return;
+      }
+      const findFocusable = (square: Square | null): HTMLElement | null => {
+        const el = square
+          ? root.querySelector<HTMLElement>(`[data-square-overlay="${square}"]`)
+          : null;
+        return el?.hasAttribute('tabindex') ? el : null;
+      };
+      // Destino é onde a jogada terminaria; se não estiver na ordem de roving, usa a origem.
+      const target =
+        findFocusable(promotionToRef.current) ?? findFocusable(promotionFromRef.current) ?? root;
+      target.focus();
     };
-  }, [pendingPromotion]);
+  }, [isPromotionOpen, promotionFrom, promotionTo]);
+
+  // react-chessboard envolve cada peça num Draggable (role=button, tabIndex=0) mesmo sem
+  // arraste. Com navegação por casas (roving tabIndex) as peças saem da ordem de Tab e da
+  // árvore de acessibilidade; o rótulo da casa já descreve a peça.
+  React.useLayoutEffect(() => {
+    const root = rootRef.current;
+    if (!root || !canClickMove) {
+      return;
+    }
+    const originals = new Map<HTMLElement, { tabindex: string | null; role: string | null }>();
+    const hidePieceWrappers = () => {
+      for (const el of root.querySelectorAll<HTMLElement>(PIECE_WRAPPER_SELECTOR)) {
+        if (!originals.has(el)) {
+          originals.set(el, {
+            tabindex: el.getAttribute('tabindex'),
+            role: el.getAttribute('role'),
+          });
+        }
+        if (el.getAttribute('tabindex') !== '-1') el.setAttribute('tabindex', '-1');
+        if (el.getAttribute('aria-hidden') !== 'true') el.setAttribute('aria-hidden', 'true');
+        if (el.hasAttribute('role')) el.removeAttribute('role');
+      }
+    };
+    hidePieceWrappers();
+    const observer = new MutationObserver(hidePieceWrappers);
+    observer.observe(root, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ['tabindex', 'role', 'aria-hidden'],
+    });
+    return () => {
+      observer.disconnect();
+      // Devolve ao dnd-kit o controle dos atributos (ex.: ao voltar para o modo 'drag').
+      for (const [el, original] of originals) {
+        el.removeAttribute('aria-hidden');
+        if (original.tabindex === null) el.removeAttribute('tabindex');
+        else el.setAttribute('tabindex', original.tabindex);
+        if (original.role !== null) el.setAttribute('role', original.role);
+      }
+    };
+  }, [canClickMove]);
 
   const commitMoveResult = React.useCallback(
     (result: ApplyMoveSuccess) => {
@@ -382,7 +536,7 @@ export function InteractiveChessboard({
       if (soundEnabled) {
         audioPort?.play(result.sound);
       }
-      setLiveAnnouncement(formatMoveAnnouncement(result));
+      setLiveAnnouncement((prev) => ({ id: prev.id + 1, text: formatMoveAnnouncement(result) }));
       onMove?.(result);
     },
     [audioPort, onMove, soundEnabled]
@@ -509,6 +663,30 @@ export function InteractiveChessboard({
     [commitMoveResult, isBoardInteractive, pendingPromotion]
   );
 
+  const tabbableSquare: Square =
+    focusSquare ?? selectedSquare ?? (orientation === 'black' ? 'e7' : 'e2');
+
+  const handleSquareKeyDown = React.useCallback(
+    (event: React.KeyboardEvent<HTMLDivElement>, square: Square) => {
+      if (event.target !== event.currentTarget) {
+        return;
+      }
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        handleSquareClick({ piece: null, square });
+        return;
+      }
+      const next = moveSquareByArrow(square, event.key, orientation);
+      if (next === null) {
+        return;
+      }
+      event.preventDefault();
+      setFocusSquare(next);
+      rootRef.current?.querySelector<HTMLElement>(`[data-square-overlay="${next}"]`)?.focus();
+    },
+    [handleSquareClick, orientation]
+  );
+
   const squareHighlightsMap = React.useMemo(() => {
     const map = new Map<Square, SquareHighlightFlags>();
 
@@ -574,10 +752,28 @@ export function InteractiveChessboard({
       const flags = isSquare(square) ? squareHighlightsMap.get(square) : undefined;
       const primaryTone = flags ? resolvePrimaryHighlightTone(flags) : undefined;
       const inlineHighlightStyle = squareStyles[square];
+      const keyboardSquare: Square | null =
+        canClickMove && !pendingPromotion && isSquare(square) ? square : null;
 
       return (
         <div
           data-square-overlay={square}
+          {...(keyboardSquare
+            ? {
+                role: 'button' as const,
+                tabIndex: keyboardSquare === tabbableSquare ? 0 : -1,
+                'aria-label': describeSquare(
+                  boardFen,
+                  keyboardSquare,
+                  flags?.selected === true,
+                  flags?.legal === true
+                ),
+                'aria-describedby': `${boardId}-kbd-hint`,
+                onFocus: () => setFocusSquare(keyboardSquare),
+                onKeyDown: (event: React.KeyboardEvent<HTMLDivElement>) =>
+                  handleSquareKeyDown(event, keyboardSquare),
+              }
+            : {})}
           data-square-highlight={primaryTone}
           data-selected={flags?.selected ? 'true' : undefined}
           data-legal-target={flags?.legal ? 'true' : undefined}
@@ -586,9 +782,9 @@ export function InteractiveChessboard({
           data-check={flags?.check ? 'true' : undefined}
           data-hint={flags?.hint ? 'true' : undefined}
           style={{
+            position: 'relative',
             width: '100%',
             height: '100%',
-            position: 'relative',
             ...inlineHighlightStyle,
           }}
         >
@@ -596,7 +792,16 @@ export function InteractiveChessboard({
         </div>
       );
     },
-    [squareHighlightsMap, squareStyles]
+    [
+      boardFen,
+      boardId,
+      canClickMove,
+      handleSquareKeyDown,
+      pendingPromotion,
+      squareHighlightsMap,
+      squareStyles,
+      tabbableSquare,
+    ]
   );
 
   const chessboardOptions = React.useMemo<ChessboardOptions>(
@@ -642,9 +847,11 @@ export function InteractiveChessboard({
 
   return (
     <div
+      ref={rootRef}
       data-testid="interactive-chessboard"
       data-orientation={orientation}
       data-colorblind={colorblindMode ? 'true' : 'false'}
+      tabIndex={-1}
       style={{ touchAction: 'none' }}
       className={cn(
         'relative mx-auto aspect-square w-full max-w-[min(100%,calc(100dvh-11rem))] select-none touch-none',
@@ -721,7 +928,7 @@ export function InteractiveChessboard({
             role="alert"
             className="absolute inset-0 z-30 flex items-center justify-center bg-ac-bg/85 p-4 text-center"
           >
-            <p className="rounded-xl border border-ac-danger bg-ac-surface-elevated px-4 py-3 text-sm font-bold text-ac-danger">
+            <p className="rounded-xl border border-ac-danger bg-ac-surface-elevated px-4 py-3 text-sm font-bold text-ac-danger-text">
               {loadedPosition.message}
             </p>
           </div>
@@ -733,6 +940,7 @@ export function InteractiveChessboard({
             onClick={() => setPromotionDraft(null)}
           >
             <div
+              ref={dialogRef}
               role="dialog"
               aria-modal="true"
               aria-label="Escolha a peça de promoção"
@@ -778,6 +986,12 @@ export function InteractiveChessboard({
         ) : null}
       </div>
 
+      {canClickMove ? (
+        <p id={`${boardId}-kbd-hint`} className="sr-only">
+          {KEYBOARD_HINT_TEXT}
+        </p>
+      ) : null}
+
       <div
         role="status"
         aria-live="polite"
@@ -786,7 +1000,7 @@ export function InteractiveChessboard({
         data-testid="board-move-announcement"
         className="sr-only"
       >
-        {liveAnnouncement}
+        <span key={liveAnnouncement.id}>{liveAnnouncement.text}</span>
       </div>
     </div>
   );
