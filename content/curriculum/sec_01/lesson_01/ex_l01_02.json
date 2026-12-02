@@ -24,6 +24,6 @@
     "Passe por d2, e3, f4 e g5 sem parar."
   ],
   "feedback_success": "Perfeito! O Bispo cruzou o tabuleiro pela diagonal escura.",
-  "feedback_error": "O Bispo não anda em linha reta. Use a diagonal que sai de c1 rumo a h6.",
+  "feedback_error": "Quase! A diagonal certa é a que leva a h6. Siga a seta a partir de c1.",
   "concept_tags": ["pieceMovement", "bishopMovement"]
 }

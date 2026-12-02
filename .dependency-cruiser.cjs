@@ -41,6 +41,17 @@ module.exports = {
       },
     },
     {
+      name: 'adapters-no-features',
+      comment: 'src/adapters/ implementa portas de src/contracts; nunca depende de fatias de UI.',
+      severity: 'error',
+      from: {
+        path: '^src/adapters/',
+      },
+      to: {
+        path: '^src/features/',
+      },
+    },
+    {
       name: 'shared-no-features-or-adapters',
       comment: 'src/shared/ não pode depender de features, adapters ou app.',
       severity: 'error',

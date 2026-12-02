@@ -24,9 +24,9 @@
     "semantic_hash": "d1457e708fdf8834c183fc910b9f1c86"
   },
   ".dependency-cruiser.cjs": {
-    "mtime": 1796177058.3728416,
-    "seen": 1796177288.19038,
-    "ast_hash": "311f608b21b85520f33f9a9e71564814",
+    "mtime": 1796180541.541987,
+    "seen": 1796180854.6699529,
+    "ast_hash": "7d41eac4a6a72b0a8628ff1da4eded06",
     "semantic_hash": ""
   },
   ".github/workflows/ci.yml": {
@@ -120,9 +120,9 @@
     "semantic_hash": ""
   },
   "src/contracts/index.ts": {
-    "mtime": 1796178774.0521934,
-    "seen": 1796179799.4122071,
-    "ast_hash": "0546ef997cd218a26cea957a73eeff32",
+    "mtime": 1796180522.3721051,
+    "seen": 1796180854.670104,
+    "ast_hash": "7bdfd2d84676930a57e5066f348acf2d",
     "semantic_hash": ""
   },
   "src/core/chess/chess-engine-rules.ts": {
@@ -336,15 +336,15 @@
     "semantic_hash": ""
   },
   "content/curriculum/sec_01/lesson_01/ex_l01_01.json": {
-    "mtime": 1796179521.862429,
-    "seen": 1796179799.4120948,
-    "ast_hash": "755a0696f8b82b65a1317ccfc470598d",
+    "mtime": 1796180522.2310252,
+    "seen": 1796180854.6699686,
+    "ast_hash": "6b56eec6bebe1cfda5e3bf700f8c0f52",
     "semantic_hash": ""
   },
   "content/curriculum/sec_01/lesson_01/ex_l01_02.json": {
-    "mtime": 1796179521.8678412,
-    "seen": 1796179799.4120967,
-    "ast_hash": "2601c9cbfb0101f87a6a9058feaee547",
+    "mtime": 1796180522.2767556,
+    "seen": 1796180854.6699712,
+    "ast_hash": "9f0124d890142a65bbc427e7b839e376",
     "semantic_hash": ""
   },
   "content/curriculum/sec_01/lesson_01/ex_l01_03.json": {
@@ -360,9 +360,9 @@
     "semantic_hash": ""
   },
   "content/curriculum/sec_01/lesson_02/ex_l02_01.json": {
-    "mtime": 1796179521.881148,
-    "seen": 1796179799.412102,
-    "ast_hash": "aaeb8577ac0ed8088a8257814f37ee2a",
+    "mtime": 1796180522.322217,
+    "seen": 1796180854.6699772,
+    "ast_hash": "41f3dda0a1a49c952e8a63369900632e",
     "semantic_hash": ""
   },
   "content/curriculum/sec_01/lesson_02/ex_l02_02.json": {
@@ -723,6 +723,84 @@
     "mtime": 1796179006.098025,
     "seen": 1796179799.4122531,
     "ast_hash": "2544f663139c7fe57381f272683c6c00",
+    "semantic_hash": ""
+  },
+  "src/adapters/content/fs-curriculum-repository.ts": {
+    "mtime": 1796180560.86728,
+    "seen": 1796180854.6700788,
+    "ast_hash": "08adf3cf4944436e6db1dbb6f5153a6e",
+    "semantic_hash": ""
+  },
+  "src/app/_client/trail-progress.ts": {
+    "mtime": 1796180532.441959,
+    "seen": 1796180854.6700823,
+    "ast_hash": "5de94b20ebd2e685a012824fa55f5d37",
+    "semantic_hash": ""
+  },
+  "src/app/aprender/_components/lesson-player-root.tsx": {
+    "mtime": 1796180541.2225876,
+    "seen": 1796180854.670084,
+    "ast_hash": "5fdd24b4eda62bcf08f5c1edc5486504",
+    "semantic_hash": ""
+  },
+  "src/app/aprender/licao/[lessonId]/page.tsx": {
+    "mtime": 1796180040.2806642,
+    "seen": 1796180854.6700857,
+    "ast_hash": "69530c19e5bb6e6debaff72c80a2a1fa",
+    "semantic_hash": ""
+  },
+  "src/app/aprender/nivelamento/[sectionId]/page.tsx": {
+    "mtime": 1796180040.3829217,
+    "seen": 1796180854.670087,
+    "ast_hash": "86a84aa8268ca9fa0c4c7b052ea05fa0",
+    "semantic_hash": ""
+  },
+  "src/contracts/lesson-player-data.ts": {
+    "mtime": 1796180522.3708327,
+    "seen": 1796180854.6701057,
+    "ast_hash": "7a86594b560b1ad3bea05520983aa28a",
+    "semantic_hash": ""
+  },
+  "src/features/lesson-player/lesson-complete-screen.tsx": {
+    "mtime": 1796180665.3573983,
+    "seen": 1796180854.670128,
+    "ast_hash": "fd4d6cbf666969e1b065677972438cb1",
+    "semantic_hash": ""
+  },
+  "src/features/lesson-player/lesson-player-types.ts": {
+    "mtime": 1796180541.5136416,
+    "seen": 1796180854.67013,
+    "ast_hash": "49eae6ebe9ad92c2225ee1b37512a7dd",
+    "semantic_hash": ""
+  },
+  "src/features/lesson-player/lesson-player.tsx": {
+    "mtime": 1796180665.4411793,
+    "seen": 1796180854.6701312,
+    "ast_hash": "fa9f0667bb45081fb311ce258ee0405f",
+    "semantic_hash": ""
+  },
+  "tests/adapters/fs-curriculum-repository.test.ts": {
+    "mtime": 1796180040.4887602,
+    "seen": 1796180854.6701443,
+    "ast_hash": "a850533f78682cd9ce5d5d34e9bdb12e",
+    "semantic_hash": ""
+  },
+  "tests/app/aprender-routes.test.tsx": {
+    "mtime": 1796180079.8956308,
+    "seen": 1796180854.6701496,
+    "ast_hash": "129e2e87f9468c64500b56549efb0813",
+    "semantic_hash": ""
+  },
+  "tests/app/trail-progress.test.ts": {
+    "mtime": 1796180539.9781477,
+    "seen": 1796180854.6701512,
+    "ast_hash": "81166841a649add57048913d5d5be6f8",
+    "semantic_hash": ""
+  },
+  "tests/features/lesson-player.test.tsx": {
+    "mtime": 1796180708.501889,
+    "seen": 1796180854.6701674,
+    "ast_hash": "9a792952d92ef0aa98baa9d39517f468",
     "semantic_hash": ""
   },
   "package-lock.json": {

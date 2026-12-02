@@ -34,6 +34,6 @@
     "A Torre pode andar várias casas de uma vez, até a borda."
   ],
   "feedback_success": "Isso! A Torre percorreu a coluna inteira em um só lance.",
-  "feedback_error": "A Torre só anda em linha reta. Suba pela coluna d até a casa d8.",
+  "feedback_error": "O objetivo é chegar em d8: suba com a Torre pela coluna d, sem parar no meio.",
   "concept_tags": ["pieceMovement", "rookMovement"]
 }
