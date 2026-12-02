@@ -60,3 +60,59 @@ export {
   computeLessonStatuses,
   createEmptyTrailProgress,
 } from './curriculum/trail-progress';
+
+export {
+  LESSON_BASE_XP,
+  LESSON_FIRST_COMPLETION_GEMS,
+  LESSON_GOOD_ACCURACY_BONUS_XP,
+  LESSON_GOOD_ACCURACY_THRESHOLD,
+  LESSON_PERFECT_BONUS_XP,
+  LESSON_PRACTICE_XP,
+  PLACEMENT_PASSED_GEMS,
+  PLACEMENT_PASSED_XP,
+  computeLessonReward,
+} from './gamification/xp-engine';
+export type { LessonReward, LessonRewardInput } from './gamification/xp-engine';
+
+export {
+  DEFAULT_HEART_REFILL_COST_GEMS,
+  HEART_REFILL_INTERVAL_MS,
+  awardPracticeHeart,
+  computeRegeneratedHearts,
+  consumeHeart,
+  refillHeartsByGems,
+} from './gamification/hearts-engine';
+export type {
+  ConsumeHeartResult,
+  HeartsState,
+  PracticeHeartResult,
+  RefillHeartsResult,
+  RegenerationResult,
+} from './gamification/hearts-engine';
+
+export {
+  applyDailyActivity,
+  getEffectiveStreak,
+  diffLocalDays,
+  isValidTimeZone,
+  toLocalDateKey,
+} from './gamification/streak-engine';
+export type {
+  DailyActivityResult,
+  EffectiveStreak,
+  StreakState,
+} from './gamification/streak-engine';
+
+export { SHOP_CATALOG, equipBoardTheme, purchaseShopItem } from './gamification/shop-engine';
+export type { EquipResult, PurchaseErrorCode, PurchaseResult } from './gamification/shop-engine';
+
+export {
+  DEMOTION_SLOTS,
+  PROMOTION_SLOTS,
+  getIsoWeekBounds,
+  getIsoWeekKey,
+  msUntilWeekEnd,
+  rankCohortMembers,
+  resolveWeeklyTierTransition,
+} from './gamification/league-engine';
+export type { CohortMemberInput } from './gamification/league-engine';
