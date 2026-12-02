@@ -12,7 +12,8 @@ import { runSchemaAndConcurrencyTests } from '../db/schema-and-concurrency';
 let shared: TestDb;
 
 beforeAll(async () => {
-  shared = await createMigratedPglite();
+  // FKs user_id -> users.id (0001): o harness garante o usuário dono de cada id usado.
+  shared = await createMigratedPglite({ autoProvisionUsers: true });
 }, 60_000);
 
 afterAll(async () => {

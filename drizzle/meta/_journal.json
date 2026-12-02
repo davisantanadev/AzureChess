@@ -8,6 +8,13 @@
       "when": 1796207984919,
       "tag": "0000_initial_gamification_schema",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796209456657,
+      "tag": "0001_better_auth_users_and_fks",
+      "breakpoints": true
     }
   ]
 }

@@ -7,7 +7,7 @@ import { afterAll, beforeAll } from 'vitest';
 import { createDrizzleRepositories, type Db } from '@/adapters/db-drizzle-postgres';
 import * as schema from '@/adapters/db-drizzle-postgres/schema';
 import { runRepositoryContract } from '../contracts/repository-contract';
-import { MIGRATIONS_FOLDER, TABLES } from './pglite-db';
+import { AUTO_PROVISION_USERS_SQL, MIGRATIONS_FOLDER, TRUNCATE_ALL_SQL } from './pglite-db';
 import { runSchemaAndConcurrencyTests } from './schema-and-concurrency';
 
 /**
@@ -36,6 +36,8 @@ beforeAll(async () => {
   client = postgres(testUrl.toString(), { max: 10 });
   const raw = drizzle(client, { schema });
   await migrate(raw, { migrationsFolder: MIGRATIONS_FOLDER });
+  // FKs user_id -> users.id (0001): o harness garante o usuário dono de cada id usado.
+  await client.unsafe(AUTO_PROVISION_USERS_SQL);
   db = raw as unknown as Db;
 }, 60_000);
 
@@ -46,7 +48,7 @@ afterAll(async () => {
 });
 
 async function reset(): Promise<void> {
-  await client.unsafe(`truncate ${TABLES.join(', ')} cascade`);
+  await client.unsafe(TRUNCATE_ALL_SQL);
 }
 
 runRepositoryContract('drizzle-postgres-real', async () => {

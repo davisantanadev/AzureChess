@@ -136,6 +136,8 @@ export type LeagueCohortView = z.infer<typeof LeagueCohortViewSchema>;
 export const LessonCompletionRewardSchema = z.object({
   xpAwarded: nonNegativeInt('xpAwarded'),
   gemsAwarded: nonNegativeInt('gemsAwarded'),
+  /** Corações concedidos por sessão de PRÁTICA com XP (RN04): 0 ou 1. */
+  heartsAwarded: nonNegativeInt('heartsAwarded').max(1, 'heartsAwarded não pode passar de 1.'),
   streak: z.object({
     count: nonNegativeInt('streak.count'),
     extended: z.boolean(),
