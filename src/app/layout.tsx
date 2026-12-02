@@ -1,6 +1,29 @@
 import type { Metadata } from 'next';
+import { Fredoka, JetBrains_Mono, Nunito } from 'next/font/google';
 import type { ReactNode } from 'react';
+import { BoardPreferencesProvider } from '@/shared/design-system/board-preferences-context';
 import './globals.css';
+
+const fredoka = Fredoka({
+  subsets: ['latin'],
+  weight: ['600', '700'],
+  variable: '--font-fredoka',
+  display: 'swap',
+});
+
+const nunito = Nunito({
+  subsets: ['latin'],
+  weight: ['500', '700', '800'],
+  variable: '--font-nunito',
+  display: 'swap',
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  weight: ['500', '700'],
+  variable: '--font-jetbrains-mono',
+  display: 'swap',
+});
 
 export const metadata: Metadata = {
   title: 'AzureChess',
@@ -10,8 +33,16 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="pt-BR">
-      <body className="min-h-dvh antialiased">{children}</body>
+    <html
+      lang="pt-BR"
+      data-theme="light"
+      data-colorblind="false"
+      suppressHydrationWarning
+      className={`${fredoka.variable} ${nunito.variable} ${jetbrainsMono.variable}`}
+    >
+      <body className="min-h-dvh bg-ac-bg font-sans text-ac-text antialiased">
+        <BoardPreferencesProvider>{children}</BoardPreferencesProvider>
+      </body>
     </html>
   );
 }
