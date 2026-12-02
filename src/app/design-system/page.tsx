@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { AlertTriangle, ArrowLeft, CheckCircle2, Flame, Sparkles, Trophy } from 'lucide-react';
 import type { ArrowRole } from '@/core';
 import { resolveArrowVisual, type ArrowVisualSpec } from '@/shared/board/arrow-palette';
+import { AppNav } from '@/shared/design-system/app-nav';
 import {
   JuicyButton,
   type JuicyButtonSize,
@@ -237,6 +238,9 @@ function ArrowPreviewSvg({ idPrefix, spec }: { idPrefix: string; spec: ArrowVisu
 export default function DesignSystemPage() {
   return (
     <div className="min-h-dvh bg-ac-bg text-ac-text">
+      <div className="border-b-2 border-ac-border bg-ac-bg">
+        <AppNav className="mx-auto max-w-6xl px-4 py-2 sm:px-6" />
+      </div>
       <header className="sticky top-0 z-20 border-b-2 border-ac-border bg-ac-surface/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
           <div className="flex items-center gap-3">
