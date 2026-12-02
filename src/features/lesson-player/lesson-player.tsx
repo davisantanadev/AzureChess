@@ -3,6 +3,7 @@
 import * as React from 'react';
 import Link from 'next/link';
 import { Check, TriangleAlert, X } from 'lucide-react';
+import type { LessonCompletionReward } from '@/contracts';
 import type { ApplyMoveSuccess } from '@/core';
 import {
   applyPlacementTestResult,
@@ -20,8 +21,15 @@ import {
 import { InteractiveChessboard } from '@/shared/board/interactive-chessboard';
 import { JuicyButton } from '@/shared/design-system/juicy-button';
 import { cn } from '@/shared/lib/cn';
-import { LessonCompleteScreen } from './lesson-complete-screen';
-import type { LessonPlayerProps } from './lesson-player-types';
+import { LessonCompleteScreen, type LessonRewardState } from './lesson-complete-screen';
+import type {
+  LessonGamificationResult,
+  LessonHeartsState,
+  LessonPlayerProps,
+} from './lesson-player-types';
+
+/** `hud` não está em `LessonPlayerProps` (contrato fixo): a prop é aceita aqui, no componente. */
+export type LessonPlayerComponentProps = LessonPlayerProps & { hud?: React.ReactNode };
 
 /** Janela em que o Continuar é ignorado após abrir o feedback (evita avanço acidental). */
 const CONTINUE_GUARD_MS = 300;
@@ -30,6 +38,18 @@ type AnswerPosition = {
   fen: string;
   lastMove: { from: ApplyMoveSuccess['from']; to: ApplyMoveSuccess['to'] };
 };
+
+/** UUID v4; sem `randomUUID` (contexto inseguro, ex.: http://IP da LAN) usa `getRandomValues`. */
+function defaultIdempotencyKey(): string {
+  if (typeof crypto.randomUUID === 'function') return crypto.randomUUID();
+  const b = crypto.getRandomValues(new Uint8Array(16));
+  b[6] = ((b[6] ?? 0) & 0x0f) | 0x40;
+  b[8] = ((b[8] ?? 0) & 0x3f) | 0x80;
+  const h = Array.from(b, (x) => x.toString(16).padStart(2, '0'));
+  return `${h.slice(0, 4).join('')}-${h.slice(4, 6).join('')}-${h.slice(6, 8).join('')}-${h
+    .slice(8, 10)
+    .join('')}-${h.slice(10).join('')}`;
+}
 
 const INTERACTIVE_TARGET = 'button, a, input, select, textarea, dialog, [role="button"]';
 
@@ -65,6 +85,127 @@ function ExitDialog({
           className="btn-juicy btn-juicy--outline min-h-[44px] flex-1 rounded-2xl px-5 text-base"
         >
           Sair
+        </Link>
+      </div>
+    </dialog>
+  );
+}
+
+const FOCUSABLE = 'a[href], button:not([disabled])';
+
+function refillErrorText(result: Exclude<LessonGamificationResult<unknown>, { ok: true }>): string {
+  if (result.kind === 'unavailable') return 'Sem conexão. Tente recarregar novamente em instantes.';
+  if (result.code === 'INSUFFICIENT_GEMS') {
+    return 'Você não tem gemas suficientes para recarregar os corações.';
+  }
+  return 'Não foi possível recarregar os corações agora.';
+}
+
+/**
+ * Modal de corações esgotados. Escape NÃO fecha: com 0 corações a lição não continua, então as
+ * únicas saídas são recarregar (gemas), praticar ou voltar à Trilha. Foco inicial na recarga,
+ * Tab preso no diálogo e foco devolvido ao elemento anterior ao desmontar.
+ */
+function OutOfHeartsDialog({
+  exitHref,
+  practiceHref,
+  refilling,
+  error,
+  onRefill,
+}: {
+  exitHref: string;
+  practiceHref: string | null | undefined;
+  refilling: boolean;
+  error: string | null;
+  onRefill: () => void;
+}): React.JSX.Element {
+  const dialogRef = React.useRef<HTMLDialogElement | null>(null);
+  const refillRef = React.useRef<HTMLButtonElement | null>(null);
+
+  // Esc duplo pode fechar o <dialog> (CloseWatcher): enquanto bloqueado, reabre.
+  const reopen = (): void => {
+    const dialog = dialogRef.current;
+    if (!dialog || dialog.open) return;
+    if (typeof dialog.showModal === 'function') dialog.showModal();
+    else dialog.setAttribute('open', '');
+  };
+
+  React.useEffect(() => {
+    const dialog = dialogRef.current;
+    const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    if (dialog) {
+      if (typeof dialog.showModal === 'function') {
+        if (!dialog.open) dialog.showModal();
+      } else dialog.setAttribute('open', '');
+    }
+    refillRef.current?.focus();
+    return () => {
+      if (previous?.isConnected) previous.focus();
+    };
+  }, []);
+
+  const onKeyDown = (event: React.KeyboardEvent<HTMLDialogElement>): void => {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      return;
+    }
+    if (event.key !== 'Tab') return;
+    const items = Array.from(event.currentTarget.querySelectorAll<HTMLElement>(FOCUSABLE));
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (!first || !last) return;
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  };
+
+  return (
+    <dialog
+      ref={dialogRef}
+      aria-labelledby="lesson-hearts-title"
+      onCancel={(event) => event.preventDefault()}
+      onClose={reopen}
+      onKeyDown={onKeyDown}
+      className="m-auto w-[min(92vw,24rem)] rounded-2xl border-2 border-ac-border bg-ac-surface-elevated p-5 text-ac-text shadow-xl backdrop:bg-slate-950/55"
+    >
+      <h2 id="lesson-hearts-title" className="font-display text-xl font-bold">
+        Seus corações acabaram!
+      </h2>
+      <p className="mt-1 text-sm font-semibold text-ac-text-muted">
+        Recarregue para continuar esta lição.
+      </p>
+      {error ? (
+        <p role="alert" className="mt-2 text-sm font-bold text-ac-danger-text">
+          {error}
+        </p>
+      ) : null}
+      <div className="mt-4 flex flex-col gap-2">
+        <JuicyButton
+          ref={refillRef}
+          variant="primary"
+          disabled={refilling}
+          aria-busy={refilling}
+          onClick={onRefill}
+        >
+          Recarregar com Gemas
+        </JuicyButton>
+        {practiceHref ? (
+          <Link
+            href={practiceHref}
+            className="btn-juicy btn-juicy--gold min-h-[44px] rounded-2xl px-5 text-base"
+          >
+            Praticar para ganhar +1 coração
+          </Link>
+        ) : null}
+        <Link
+          href={exitHref}
+          className="btn-juicy btn-juicy--outline min-h-[44px] rounded-2xl px-5 text-base"
+        >
+          Voltar para a Trilha
         </Link>
       </div>
     </dialog>
@@ -122,7 +263,11 @@ export function LessonPlayer({
   audioPort,
   progressPort,
   moveValidator,
-}: LessonPlayerProps): React.JSX.Element {
+  gamification,
+  createIdempotencyKey,
+  hud,
+  practiceMode = false,
+}: LessonPlayerComponentProps): React.JSX.Element {
   const [session, setSession] = React.useState(() =>
     createLessonSession(exercises, {
       mode,
@@ -134,6 +279,10 @@ export function LessonPlayer({
   const [answerPosition, setAnswerPosition] = React.useState<AnswerPosition | null>(null);
   const [pending, setPending] = React.useState(false);
   const [advanceSeq, setAdvanceSeq] = React.useState(0);
+  const [heartsBlocked, setHeartsBlocked] = React.useState(false);
+  const [refilling, setRefilling] = React.useState(false);
+  const [refillError, setRefillError] = React.useState<string | null>(null);
+  const [rewards, setRewards] = React.useState<LessonRewardState | undefined>(undefined);
 
   const dialogRef = React.useRef<HTMLDialogElement | null>(null);
   const continueRef = React.useRef<HTMLButtonElement | null>(null);
@@ -142,12 +291,112 @@ export function LessonPlayer({
   const persistedRef = React.useRef(false);
   const tutorRef = React.useRef<HTMLDivElement | null>(null);
   const continueArmedRef = React.useRef(true);
+  const reportedMistakesRef = React.useRef(0);
+  const heartsLoadedRef = React.useRef(false);
+  const sessionKeyRef = React.useRef<string | null>(null);
+  const heartsSeqRef = React.useRef(0);
+  const heartsAppliedSeqRef = React.useRef(0);
+  const accuracyRef = React.useRef(0);
+  const keyFactoryRef = React.useRef<() => string>(defaultIdempotencyKey);
+  React.useEffect(() => {
+    keyFactoryRef.current = createIdempotencyKey ?? defaultIdempotencyKey;
+  }, [createIdempotencyKey]);
 
   const card = getCurrentCard(session);
   const progress = getLessonProgress(session);
   const summary = getLessonSummary(session);
   const answered = card !== null && card.status !== 'awaiting';
   const isChoice = card?.exercise.type === 'MULTIPLE_CHOICE';
+
+  // Corações: só em modo `lesson`, fora da prática e com porta. `unavailable` nunca bloqueia
+  // (offline gracioso). Cada requisição leva um número de sequência: respostas mais antigas que
+  // a última já aplicada são ignoradas (uma resposta atrasada não desbloqueia o que um resultado
+  // mais novo bloqueou). Só a recarga com gemas (sucesso) desbloqueia explicitamente.
+  const trackHearts = React.useCallback(
+    (request: Promise<LessonGamificationResult<LessonHeartsState>>): void => {
+      const seq = ++heartsSeqRef.current;
+      request.then(
+        (result) => {
+          if (seq < heartsAppliedSeqRef.current) return;
+          if (result.ok) {
+            heartsAppliedSeqRef.current = seq;
+            setHeartsBlocked(!result.data.isPremium && result.data.hearts <= 0);
+          } else if (result.kind === 'rule' && result.code === 'NO_HEARTS') {
+            heartsAppliedSeqRef.current = seq;
+            setHeartsBlocked(true);
+          }
+        },
+        () => undefined
+      );
+    },
+    []
+  );
+
+  const heartsActive = gamification !== undefined && mode === 'lesson' && !practiceMode;
+
+  // Estado inicial: sem corações, o modal aparece antes do primeiro card.
+  React.useEffect(() => {
+    if (!gamification || !heartsActive || heartsLoadedRef.current) return;
+    heartsLoadedRef.current = true;
+    trackHearts(gamification.getHearts());
+  }, [gamification, heartsActive, trackHearts]);
+
+  // Um recordMistake por erro: o contador de erros da sessão só cresce e a ref evita repetir
+  // em re-render/StrictMode; a chave é gerada uma vez por erro. Em prática, nenhum erro é reportado.
+  React.useEffect(() => {
+    if (!gamification || !heartsActive) return;
+    while (reportedMistakesRef.current < session.mistakesCount) {
+      reportedMistakesRef.current += 1;
+      const idempotencyKey = keyFactoryRef.current();
+      trackHearts(gamification.recordMistake({ idempotencyKey }));
+    }
+  }, [gamification, heartsActive, session.mistakesCount, trackHearts]);
+
+  const handleRefill = (): void => {
+    if (!gamification || refilling) return;
+    setRefilling(true);
+    setRefillError(null);
+    const seq = ++heartsSeqRef.current;
+    gamification.refillHeartsWithGems({ idempotencyKey: keyFactoryRef.current() }).then(
+      (result) => {
+        setRefilling(false);
+        if (result.ok) {
+          if (result.data.isPremium || result.data.hearts > 0) {
+            heartsAppliedSeqRef.current = Math.max(heartsAppliedSeqRef.current, seq);
+            setHeartsBlocked(false);
+          } else setRefillError('Não foi possível recarregar os corações agora.');
+        } else setRefillError(refillErrorText(result));
+      },
+      () => {
+        setRefilling(false);
+        setRefillError('Sem conexão. Tente recarregar novamente em instantes.');
+      }
+    );
+  };
+
+  const reportCompletion = (accuracyPercent: number): void => {
+    if (!gamification) return;
+    accuracyRef.current = accuracyPercent;
+    sessionKeyRef.current ??= keyFactoryRef.current();
+    setRewards({ status: 'loading' });
+    const settle = (result: LessonGamificationResult<LessonCompletionReward>): void => {
+      if (result.ok) setRewards({ status: 'ready', reward: result.data });
+      else if (result.kind === 'rule') setRewards({ status: 'rule', code: result.code });
+      else setRewards({ status: 'unavailable' });
+    };
+    gamification
+      .completeLesson({
+        idempotencyKey: sessionKeyRef.current,
+        lessonId: activityId,
+        mode,
+        accuracyPercent,
+        ...(mode === 'placement' ? { sectionId } : {}),
+      })
+      .then(settle, () => setRewards({ status: 'unavailable' }));
+  };
+
+  // Retry da conclusão: mesma idempotencyKey (idempotente no servidor).
+  const retryRewards = (): void => reportCompletion(accuracyRef.current);
 
   // Som do feedback: uma vez por resposta avaliada (feedbackSeq).
   React.useEffect(() => {
@@ -203,6 +452,7 @@ export function LessonPlayer({
     } catch {
       setPersistError(true);
     }
+    reportCompletion(result.accuracyPercent);
   };
 
   const handleContinueRef = React.useRef(handleContinue);
@@ -260,6 +510,7 @@ export function LessonPlayer({
 
   return (
     <div className="flex h-[100dvh] flex-col overflow-hidden bg-ac-bg text-ac-text">
+      {hud ? <div className="mx-auto w-full max-w-3xl shrink-0 px-4 pt-2">{hud}</div> : null}
       <header className="mx-auto flex w-full max-w-3xl shrink-0 items-center gap-3 px-4 pt-3 pb-2">
         <JuicyButton
           variant="outline"
@@ -294,6 +545,7 @@ export function LessonPlayer({
           minAccuracyPercent={session.minAccuracyPercent}
           exitHref={exitHref}
           persistError={persistError}
+          {...(rewards ? { rewards, onRetryRewards: retryRewards } : {})}
         />
       ) : (
         <>
@@ -451,6 +703,15 @@ export function LessonPlayer({
       )}
 
       <ExitDialog dialogRef={dialogRef} exitHref={exitHref} />
+      {heartsBlocked && gamification && card !== null ? (
+        <OutOfHeartsDialog
+          exitHref={exitHref}
+          practiceHref={gamification.practiceHref}
+          refilling={refilling}
+          error={refillError}
+          onRefill={handleRefill}
+        />
+      ) : null}
     </div>
   );
 }

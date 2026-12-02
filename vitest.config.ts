@@ -13,6 +13,8 @@ export default defineConfig({
     environment: 'jsdom',
     setupFiles: ['./vitest.setup.ts'],
     include: ['tests/**/*.test.{ts,tsx}'],
+    // Os testes de arquitetura rodam dependency-cruiser/varredura de arquivos e estouravam 5s sob carga.
+    testTimeout: 20_000,
     clearMocks: true,
     restoreMocks: true,
   },

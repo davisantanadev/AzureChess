@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Fredoka, JetBrains_Mono, Nunito } from 'next/font/google';
 import type { ReactNode } from 'react';
+import { QueryProvider } from './query-provider';
 import { BoardPreferencesProvider } from '@/shared/design-system/board-preferences-context';
 import { getPreferencesBootstrapScript } from '@/shared/design-system/preferences-bootstrap';
 import './globals.css';
@@ -45,7 +46,9 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         <script dangerouslySetInnerHTML={{ __html: getPreferencesBootstrapScript() }} />
       </head>
       <body className="min-h-dvh bg-ac-bg font-sans text-ac-text antialiased">
-        <BoardPreferencesProvider>{children}</BoardPreferencesProvider>
+        <QueryProvider>
+          <BoardPreferencesProvider>{children}</BoardPreferencesProvider>
+        </QueryProvider>
       </body>
     </html>
   );
