@@ -344,3 +344,15 @@ describe('BoardPreferencesProvider', () => {
     }
   });
 });
+
+describe('JuicyButton: disabled durante pressed', () => {
+  it('limpa o estado pressed quando disabled passa a true e não reafunda ao reabilitar', () => {
+    const { rerender } = render(<JuicyButton>Ok</JuicyButton>);
+    const button = screen.getByRole('button');
+    fireEvent.pointerDown(button, { button: 0 });
+    expect(button).toHaveAttribute('data-pressed', 'true');
+    rerender(<JuicyButton disabled>Ok</JuicyButton>);
+    rerender(<JuicyButton>Ok</JuicyButton>);
+    expect(screen.getByRole('button')).toHaveAttribute('data-pressed', 'false');
+  });
+});

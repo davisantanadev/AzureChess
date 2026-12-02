@@ -2,6 +2,7 @@
 
 import * as React from 'react';
 import { z } from 'zod';
+import { PREFERENCES_STORAGE_KEY } from './preferences-bootstrap';
 
 export type ThemeMode = 'light' | 'dark';
 export type BoardInputMode = 'both' | 'click' | 'drag';
@@ -27,8 +28,6 @@ interface BoardPreferencesState {
   soundEnabled: boolean;
   inputMode: BoardInputMode;
 }
-
-const PREFERENCES_STORAGE_KEY = 'azurechess:preferences';
 
 const ThemeModeSchema = z.enum(['light', 'dark']);
 const BoardInputModeSchema = z.enum(['both', 'click', 'drag']);
@@ -160,6 +159,8 @@ export function BoardPreferencesProvider({
 
   const [memoryFallback, setMemoryFallback] = React.useState<BoardPreferencesState | null>(null);
 
+  const memoryFallbackRef = React.useRef<BoardPreferencesState | null>(null);
+
   const preferences = React.useMemo(
     () => memoryFallback ?? parseStoredPreferences(rawStored, defaultTheme),
     [memoryFallback, rawStored, defaultTheme]
@@ -175,14 +176,13 @@ export function BoardPreferencesProvider({
 
   const updatePreferences = React.useCallback(
     (updater: (prev: BoardPreferencesState) => BoardPreferencesState) => {
-      const current = parseStoredPreferences(readRawPreferences(), defaultTheme);
+      const current =
+        memoryFallbackRef.current ?? parseStoredPreferences(readRawPreferences(), defaultTheme);
       const next = updater(current);
       const persisted = writePreferencesToStorage(next);
-      if (persisted) {
-        setMemoryFallback(null);
-      } else {
-        setMemoryFallback((prev) => updater(prev ?? current));
-      }
+      const fallback = persisted ? null : next;
+      memoryFallbackRef.current = fallback;
+      setMemoryFallback(fallback);
     },
     [defaultTheme]
   );

@@ -75,6 +75,13 @@ const COLOR_TOKENS: readonly ColorTokenItem[] = [
     previewStyle: 'var(--ac-danger)',
   },
   {
+    token: '--ac-danger-text',
+    role: 'Texto de erro / xeque (contraste AA)',
+    lightHex: '#B71C1C',
+    darkHex: '#FF8A8A',
+    previewStyle: 'var(--ac-danger-text)',
+  },
+  {
     token: '--ac-gold',
     role: 'Ouro Mestre / XP / Baús',
     lightHex: '#FFC800',
@@ -538,7 +545,9 @@ export default function DesignSystemPage() {
                 aria-hidden="true"
               />
               <div>
-                <p className="font-display text-sm font-bold text-ac-danger">Rei em Xeque / Erro</p>
+                <p className="font-display text-sm font-bold text-ac-danger-text">
+                  Rei em Xeque / Erro
+                </p>
                 <p className="text-xs font-semibold text-ac-text-muted">
                   Proteja seu Rei ou bloqueie a diagonal atacada.
                 </p>

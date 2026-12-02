@@ -65,6 +65,12 @@ export const JuicyButton = React.forwardRef<HTMLButtonElement, JuicyButtonProps>
   ) => {
     const [pressed, setPressed] = React.useState(false);
 
+    React.useEffect(() => {
+      if (disabled) {
+        setPressed(false);
+      }
+    }, [disabled]);
+
     const isPressed = !disabled && pressed;
     const resolvedAriaPressed =
       ariaPressedProp ??

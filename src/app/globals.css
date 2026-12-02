@@ -21,6 +21,7 @@
   --ac-success-lip: #46a302;
   --ac-danger: #ff4b4b;
   --ac-danger-lip: #ea2b2b;
+  --ac-danger-text: #b71c1c;
   --ac-gold: #ffc800;
   --ac-gold-lip: #e5a400;
   --ac-streak: #ff9600;
@@ -87,6 +88,7 @@
   --ac-success-lip: #3d8f02;
   --ac-danger: #ff4b4b;
   --ac-danger-lip: #cc2424;
+  --ac-danger-text: #ff8a8a;
   --ac-gold: #ffc800;
   --ac-gold-lip: #cc9200;
   --ac-streak: #ff9600;
@@ -162,6 +164,7 @@
   --color-ac-success-lip: var(--ac-success-lip);
   --color-ac-danger: var(--ac-danger);
   --color-ac-danger-lip: var(--ac-danger-lip);
+  --color-ac-danger-text: var(--ac-danger-text);
   --color-ac-gold: var(--ac-gold);
   --color-ac-gold-lip: var(--ac-gold-lip);
   --color-ac-streak: var(--ac-streak);

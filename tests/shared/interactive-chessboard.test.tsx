@@ -750,3 +750,230 @@ describe('InteractiveChessboard', () => {
     }
   });
 });
+
+describe('InteractiveChessboard — acessibilidade de teclado e foco', () => {
+  const promotionFen = '8/4P2k/8/8/8/8/8/4K3 w - - 0 1';
+
+  async function openPromotion(container: HTMLElement, user: ReturnType<typeof userEvent.setup>) {
+    await user.click(container.querySelector<HTMLElement>('[data-square-overlay="e7"]')!);
+    await user.click(container.querySelector<HTMLElement>('[data-square-overlay="e8"]')!);
+    return screen.getByRole('dialog', { name: 'Escolha a peça de promoção' });
+  }
+
+  it('prende Tab e Shift+Tab dentro do diálogo de promoção', async () => {
+    const user = userEvent.setup();
+    const { container } = render(
+      <BoardPreferencesProvider>
+        <InteractiveChessboard fen={promotionFen} />
+      </BoardPreferencesProvider>
+    );
+    const dialog = await openPromotion(container, user);
+    const buttons = Array.from(dialog.querySelectorAll<HTMLElement>('button'));
+    const first = buttons[0]!;
+    const last = buttons[buttons.length - 1]!;
+    expect(first).toHaveFocus();
+
+    last.focus();
+    await user.tab();
+    expect(first).toHaveFocus();
+
+    await user.tab({ shift: true });
+    expect(last).toHaveFocus();
+
+    for (let i = 0; i < 12; i += 1) {
+      await user.tab();
+      expect(dialog.contains(document.activeElement)).toBe(true);
+    }
+  });
+
+  it('devolve o foco à casa de destino (onde a jogada terminaria) ao fechar a promoção com Escape ou Cancelar', async () => {
+    const user = userEvent.setup();
+    const { container } = render(
+      <BoardPreferencesProvider>
+        <InteractiveChessboard fen={promotionFen} />
+      </BoardPreferencesProvider>
+    );
+
+    await openPromotion(container, user);
+    await user.keyboard('{Escape}');
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(container.querySelector('[data-square-overlay="e8"]')).toHaveFocus();
+
+    await openPromotion(container, user);
+    await user.click(screen.getByRole('button', { name: 'Cancelar' }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(container.querySelector('[data-square-overlay="e8"]')).toHaveFocus();
+  });
+
+  it('permite navegar e jogar só pelo teclado em inputMode click com tabIndex móvel e rótulos por casa', async () => {
+    const user = userEvent.setup();
+    const handleMove = vi.fn<(result: ApplyMoveSuccess) => void>();
+    const { container } = render(
+      <BoardPreferencesProvider>
+        <PreferencesControls />
+        <InteractiveChessboard fen={DEFAULT_START_FEN} onMove={handleMove} />
+      </BoardPreferencesProvider>
+    );
+    await user.click(screen.getByRole('button', { name: 'Somente clique' }));
+
+    const tabbable = container.querySelectorAll('[data-square-overlay][tabindex="0"]');
+    expect(tabbable).toHaveLength(1);
+
+    const e2 = container.querySelector<HTMLElement>('[data-square-overlay="e2"]')!;
+    expect(e2).toHaveAttribute('aria-label', expect.stringMatching(/^e2, peão branco/));
+    expect(container.querySelector('[data-square-overlay="e4"]')).toHaveAttribute(
+      'aria-label',
+      expect.stringMatching(/^e4, vazia/)
+    );
+
+    e2.focus();
+    await user.keyboard('{ArrowRight}');
+    expect(container.querySelector('[data-square-overlay="f2"]')).toHaveFocus();
+    expect(container.querySelectorAll('[data-square-overlay][tabindex="0"]')).toHaveLength(1);
+    await user.keyboard('{ArrowLeft}{ArrowUp}');
+    expect(container.querySelector('[data-square-overlay="e3"]')).toHaveFocus();
+    await user.keyboard('{ArrowDown}');
+    expect(container.querySelector('[data-square-overlay="e2"]')).toHaveFocus();
+
+    await user.keyboard('{Enter}');
+    expect(
+      container.querySelector('[data-square="e2"] [data-selected="true"]')
+    ).toBeInTheDocument();
+    await user.keyboard('{ArrowUp}{ArrowUp}');
+    expect(container.querySelector('[data-square-overlay="e4"]')).toHaveFocus();
+    await user.keyboard(' ');
+    expect(handleMove).toHaveBeenCalledWith(expect.objectContaining({ uci: 'e2e4' }));
+  });
+
+  it.each(['click', 'both'] as const)(
+    'no modo %s há uma única parada de Tab e nenhum controle interativo aninhado nas casas',
+    async (mode) => {
+      const user = userEvent.setup();
+      const { container } = render(
+        <BoardPreferencesProvider>
+          <PreferencesControls />
+          <InteractiveChessboard fen={DEFAULT_START_FEN} />
+        </BoardPreferencesProvider>
+      );
+      await user.click(
+        screen.getByRole('button', { name: mode === 'click' ? 'Somente clique' : 'Modo híbrido' })
+      );
+      const board = screen.getByTestId('interactive-chessboard');
+      expect(board.querySelectorAll('[tabindex="0"]')).toHaveLength(1);
+      const nested = Array.from(
+        container.querySelectorAll<HTMLElement>(
+          '[data-square-overlay] :is(button, [role="button"], [tabindex])'
+        )
+      ).filter((el) => el.getAttribute('aria-hidden') !== 'true' || el.tabIndex >= 0);
+      expect(nested).toHaveLength(0);
+      expect(container.querySelectorAll('[data-square-overlay] [data-piece]').length).toBe(32);
+    }
+  );
+
+  it('no modo drag mantém o comportamento do dnd-kit nas peças', async () => {
+    const user = userEvent.setup();
+    const { container } = render(
+      <BoardPreferencesProvider>
+        <PreferencesControls />
+        <InteractiveChessboard fen={DEFAULT_START_FEN} />
+      </BoardPreferencesProvider>
+    );
+    await user.click(screen.getByRole('button', { name: 'Somente arrastar' }));
+    expect(getDraggableOnSquare(container, 'e2')).toHaveAttribute('tabindex', '0');
+    expect(getDraggableOnSquare(container, 'e2')).not.toHaveAttribute('aria-hidden');
+  });
+
+  it('não rouba o foco de um controle externo quando o fen muda e fecha a promoção', async () => {
+    const user = userEvent.setup();
+    function Harness({ fen }: { fen: string }) {
+      return (
+        <BoardPreferencesProvider>
+          <button type="button">Externo</button>
+          <InteractiveChessboard fen={fen} />
+        </BoardPreferencesProvider>
+      );
+    }
+    const { container, rerender } = render(<Harness fen={promotionFen} />);
+    await openPromotion(container, user);
+    const external = screen.getByRole('button', { name: 'Externo' });
+    external.focus();
+    rerender(<Harness fen={DEFAULT_START_FEN} />);
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(external).toHaveFocus();
+  });
+
+  it('foca o contêiner do tabuleiro quando a casa de destino não é focável (modo drag)', async () => {
+    const user = userEvent.setup();
+    const restoreRects = mockSquareBoundingRects();
+    try {
+      const { container } = render(
+        <BoardPreferencesProvider>
+          <PreferencesControls />
+          <InteractiveChessboard fen={promotionFen} />
+        </BoardPreferencesProvider>
+      );
+      await user.click(screen.getByRole('button', { name: 'Somente arrastar' }));
+      dragSquareToSquare(container, 'e7', 'e8');
+      screen.getByRole('dialog', { name: 'Escolha a peça de promoção' });
+      await user.keyboard('{Escape}');
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+      const board = screen.getByTestId('interactive-chessboard');
+      expect(board).toHaveAttribute('tabindex', '-1');
+      expect(board).toHaveFocus();
+    } finally {
+      restoreRects();
+    }
+  });
+
+  it('não usa aria-pressed nas casas e as descreve com instrução de teclado em pt-BR', async () => {
+    const user = userEvent.setup();
+    const { container } = render(
+      <BoardPreferencesProvider>
+        <InteractiveChessboard fen={DEFAULT_START_FEN} />
+      </BoardPreferencesProvider>
+    );
+    const e2 = container.querySelector<HTMLElement>('[data-square-overlay="e2"]')!;
+    expect(e2).not.toHaveAttribute('aria-pressed');
+    const describedBy = e2.getAttribute('aria-describedby');
+    expect(describedBy).toBeTruthy();
+    const hint = document.getElementById(describedBy!);
+    expect(hint).toHaveTextContent(
+      'Use as setas para mover entre as casas e Enter ou Espaço para selecionar.'
+    );
+    expect(hint).toHaveClass('sr-only');
+    await user.click(e2);
+    expect(e2).toHaveAttribute('aria-label', expect.stringMatching(/, selecionada$/));
+    expect(e2).not.toHaveAttribute('aria-pressed');
+  });
+
+  it('reanuncia o mesmo lance repetido após reiniciar a posição', async () => {
+    const user = userEvent.setup();
+    function Resettable() {
+      const [fen, setFen] = React.useState(DEFAULT_START_FEN);
+      return (
+        <BoardPreferencesProvider>
+          <button type="button" onClick={() => setFen(DEFAULT_START_FEN)}>
+            Reiniciar
+          </button>
+          <InteractiveChessboard fen={fen} onMove={(result) => setFen(result.fen)} />
+        </BoardPreferencesProvider>
+      );
+    }
+    const { container } = render(<Resettable />);
+    const region = screen.getByRole('status', { name: 'Anúncio do lance' });
+
+    await user.click(getSquareElement(container, 'e2'));
+    await user.click(getSquareElement(container, 'e4'));
+    const firstText = region.textContent;
+    const firstNode = region.firstElementChild;
+    expect(firstText).toMatch(/e4/);
+    expect(firstNode).not.toBeNull();
+
+    await user.click(screen.getByRole('button', { name: 'Reiniciar' }));
+    await user.click(getSquareElement(container, 'e2'));
+    await user.click(getSquareElement(container, 'e4'));
+
+    expect(region.textContent).toBe(firstText);
+    expect(firstNode!.isConnected).toBe(false);
+  });
+});

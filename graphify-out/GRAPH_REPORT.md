@@ -1,17 +1,17 @@
 # Graph Report - AzureChess  (2026-12-01)
 
 ## Corpus Check
-- 52 files · ~30,933 words
+- 56 files · ~36,221 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 9 file(s) not represented in the graph (top: (none) 7, .example 1, .webmanifest 1)
 
 ## Summary
-- 476 nodes · 870 edges · 28 communities (20 shown, 8 thin omitted)
-- Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 31 edges (avg confidence: 0.87)
+- 517 nodes · 935 edges · 31 communities (24 shown, 7 thin omitted)
+- Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 46 edges (avg confidence: 0.9)
 - Token cost: 10,200 input · 4,100 output
 
 ## Graph Freshness
-- Built from commit: `acba7aa7`
+- Built from commit: `0ef0f9cc`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -22,7 +22,7 @@
 - core/index.ts
 - board-preferences-context.tsx
 - AGENTS.md — AzureChess
-- board-workbench.tsx
+- interactive-chessboard.tsx
 - ci.yml
 - curriculum-schema.ts
 - compilerOptions
@@ -35,38 +35,42 @@
 - scripts
 - eslint
 - Engine UCI Isolada & Game Review Determinístico
-- next
-- @testing-library/jest-dom
+- layout.tsx
+- interactive-chessboard.test.tsx
 - CLAUDE.md
-- @tailwindcss/postcss@^4.3.5
-- @testing-library/react
-- @testing-library/user-event
-- @types/react-dom@^19.3.0
+- 3. Escopo Completo da Fase 2
+- vitest
+- @types/react@^19.3.3
+- BoardPreferencesProvider
 - postcss.config.mjs
+- BoardPreferencesContextValue
+- zod
+- tailwindcss@^4.3.5
+- @types/node@^24.19.4
 
 ## God Nodes (most connected - your core abstractions)
-1. `InteractiveChessboard()` - 21 edges
+1. `InteractiveChessboard()` - 27 edges
 2. `compilerOptions` - 20 edges
 3. `BoardWorkbench()` - 17 edges
 4. `compilerOptions` - 17 edges
-5. `AudioSfxPort` - 15 edges
-6. `applyChessMove()` - 14 edges
-7. `AzureChess` - 14 edges
-8. `loadChessPosition()` - 13 edges
-9. `JuicyButton` - 13 edges
-10. `react` - 12 edges
+5. `AudioSfxPort` - 16 edges
+6. `BoardPreferencesProvider()` - 16 edges
+7. `applyChessMove()` - 15 edges
+8. `useBoardPreferences()` - 14 edges
+9. `AzureChess` - 14 edges
+10. `JuicyButton` - 13 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Arquitetura (Núcleo Hexagonal + Fatias Verticais)` --references--> `AudioSfxPort`  [INFERRED]
   AGENTS.md → src/core/ports/audio-port.ts
-- `1. Domínio Puro (`src/core/chess/` — `chess.js@^1.4.0`, `BSD-2-Clause`)` --references--> `ChessSoundEvent`  [INFERRED]
-  .agents/skills/chess-core-board/SKILL.md → src/core/ports/audio-port.ts
-- `Decisão` --references--> `AudioSfxPort`  [INFERRED]
-  docs/adr/ADR-001-arquitetura-web-pwa-core-hexagonal.md → src/core/ports/audio-port.ts
-- `2. Tabuleiro Interativo (`src/shared/board/` — `react-chessboard@^5.12.4`, `MIT`)` --references--> `useBoardPreferences()`  [INFERRED]
-  .agents/skills/chess-core-board/SKILL.md → src/shared/design-system/board-preferences-context.tsx
-- `Modelo Duolingo versão Xadrez` --semantically_similar_to--> `Especificação Original Duolingo de Xadrez (0 a 2000+ Elo)`  [INFERRED] [semantically similar]
-  README.md → docs/superpowers/specs/2026-11-30-especificacao-original.md
+- `Bloco 3 — Feature `lesson-player` (`src/features/lesson-player/`) (PR 2.4)` --references--> `createWebAudioSfxAdapter()`  [INFERRED]
+  docs/superpowers/plans/2026-12-01-fase-2-motor-licoes-trilha-handoff-claude.md → src/adapters/audio-sfx/web-audio-sfx-adapter.ts
+- `2. Invariantes Arquiteturais Inegociáveis` --references--> `validateExerciseIntegrity()`  [INFERRED]
+  docs/superpowers/plans/2026-12-01-fase-2-motor-licoes-trilha-handoff-claude.md → src/core/curriculum/validate-exercise.ts
+- `Bloco 0 — Polimentos de Acessibilidade & Hardening da Fase 1 (PR 2.1)` --references--> `InteractiveChessboard()`  [INFERRED]
+  docs/superpowers/plans/2026-12-01-fase-2-motor-licoes-trilha-handoff-claude.md → src/shared/board/interactive-chessboard.tsx
+- `O que já está pronto e testado (Fase 1 — 65/65 testes passando)` --references--> `InteractiveChessboard()`  [INFERRED]
+  docs/superpowers/plans/2026-12-01-fase-2-motor-licoes-trilha-handoff-claude.md → src/shared/board/interactive-chessboard.tsx
 
 ## Import Cycles
 - None detected.
@@ -78,43 +82,43 @@
 - **Ciclo de Retenção, Gamificação e Revisão Estilo Duolingo** — docs_superpowers_specs_2026_11_30_especificacao_original_snake_path, docs_superpowers_specs_2026_11_30_especificacao_original_coracoes_energia, docs_superpowers_specs_2026_11_30_especificacao_original_ofensiva_streaks, docs_superpowers_specs_2026_11_30_especificacao_original_ligas_xp, docs_superpowers_specs_2026_11_30_especificacao_original_gemas_loja_missoes, docs_superpowers_specs_2026_11_30_especificacao_original_revisao_inteligente_srs [EXTRACTED 1.00]
 - **Phase 1 Interactive Board Vertical Slice (Core, Design System, Audio, Board & Workbench)** — docs_superpowers_plans_2026_11_30_incremento_0_e_fase_1_core_tabuleiro_task_3_chess_core, docs_superpowers_plans_2026_11_30_incremento_0_e_fase_1_core_tabuleiro_task_5_juicy_design_system, docs_superpowers_plans_2026_11_30_incremento_0_e_fase_1_core_tabuleiro_task_6_web_audio_sfx, docs_superpowers_plans_2026_11_30_incremento_0_e_fase_1_core_tabuleiro_task_7_interactive_chessboard, docs_superpowers_plans_2026_11_30_incremento_0_e_fase_1_core_tabuleiro_task_8_board_workbench [EXTRACTED 1.00]
 
-## Communities (28 total, 8 thin omitted)
+## Communities (31 total, 7 thin omitted)
 
 ### Community 0 - "AzureChess"
 Cohesion: 0.18
 Nodes (21): Implementation Plan 1: Increment 0 (Rails + Graphify) & Phase 1 Board, Task 1: Canonical Docs (AGENTS/CLAUDE/PRODUCT/DESIGN), ADRs & Local Skills, Task 2: Next.js 15 PWA Bootstrap, Docker Postgres, Fitness Functions & Graphify Hook, Task 3: Pure FIDE Chess Core (src/core/chess & AudioSfxPort), Task 4: Zod ExerciseSchema & FF-03 Curriculum Integrity Validator, Task 5: Azure Royal CSS Tokens, BoardPreferencesProvider & JuicyButton, Task 6: Zero-Latency Web Audio SFX Adapter (web-audio-sfx-adapter), Task 7: Accessible InteractiveChessboard, SVG Arrow Palette & Promotion Dialog (+13 more)
 
 ### Community 1 - "interactive-chessboard.tsx"
-Cohesion: 0.07
-Nodes (50): lucide-react@^1.85.0, lucide-react, react, DesignSystemToolbar(), ARROW_ROLES, ArrowPreviewSvg(), BUTTON_SIZES, BUTTON_VARIANTS (+42 more)
+Cohesion: 0.06
+Nodes (38): lucide-react, react, @testing-library/react, @testing-library/user-event, DesignSystemToolbar(), ARROW_ROLES, ArrowPreviewSvg(), BUTTON_SIZES (+30 more)
 
 ### Community 2 - "Motor de Micro-Lições e Exercícios Interativos"
 Cohesion: 0.17
 Nodes (16): chess.js (Validação de Regras, FEN e PGN), chessground (Interface de Tabuleiro Interativo), Currículo Pedagógico em 6 Seções (0–2000+ Elo), Elenco de Bots Escalonados (250–2400+ Elo) e Tutores, Schema JSON de Exercício (FEN, UCI, Setas e Dicas), Revisão Pós-Partida Automática (Game Review), Economia de Gemas, Loja e Missões Diárias, Ligas Semanais de Xadrez e XP (+8 more)
 
 ### Community 3 - "core/index.ts"
-Cohesion: 0.11
-Nodes (39): 1. Domínio Puro (`src/core/chess/` — `chess.js@^1.4.0`, `BSD-2-Clause`), 2. Tabuleiro Interativo (`src/shared/board/` — `react-chessboard@^5.12.4`, `MIT`), Chess Core & Board (`chess.js` + `react-chessboard`), applyChessMove(), applyCoordinateMove(), buildMoveSuccess(), classifyMoveSound(), compareSquares() (+31 more)
+Cohesion: 0.09
+Nodes (48): 1. Domínio Puro (`src/core/chess/` — `chess.js@^1.4.0`, `BSD-2-Clause`), 2. Tabuleiro Interativo (`src/shared/board/` — `react-chessboard@^5.12.4`, `MIT`), Chess Core & Board (`chess.js` + `react-chessboard`), O que já está pronto e testado (Fase 1 — 65/65 testes passando), applyChessMove(), applyCoordinateMove(), buildMoveSuccess(), classifyMoveSound() (+40 more)
 
 ### Community 4 - "board-preferences-context.tsx"
-Cohesion: 0.06
-Nodes (28): fredoka, jetbrainsMono, metadata, nunito, RootLayout(), BoardInputMode, BoardInputModeSchema, BoardPreferencesContext (+20 more)
+Cohesion: 0.15
+Nodes (13): BoardInputMode, BoardInputModeSchema, BoardPreferencesContext, BoardPreferencesState, emitStorageChange(), FALLBACK_PREFERENCES, getDefaultState(), parseStoredPreferences() (+5 more)
 
 ### Community 5 - "AGENTS.md — AzureChess"
 Cohesion: 0.05
-Nodes (32): AGENTS.md — AzureChess, Arquitetura (Núcleo Hexagonal + Fatias Verticais), Comandos, graphify, Nunca, Referências Externas, Skills por Fase, 1. Tokens Semânticos (Light Mode & Dark Mode) (+24 more)
+Nodes (33): AGENTS.md — AzureChess, Arquitetura (Núcleo Hexagonal + Fatias Verticais), Comandos, graphify, Nunca, Referências Externas, Skills por Fase, This is NOT the Next.js you know (+25 more)
 
-### Community 6 - "board-workbench.tsx"
+### Community 6 - "interactive-chessboard.tsx"
 Cohesion: 0.10
-Nodes (20): BoardArrow, BoardOrientation, PieceColor, SquareHighlight, AudioSfxPort, BoardWorkbench(), handleLoadFenSubmit(), BoardWorkbenchProps (+12 more)
+Nodes (29): Square, ARROW_VISUAL_MAP, ArrowVisualSpec, BOARD_STYLE, buildArrowPathD(), buildSquareHighlightStyle(), DARK_NOTATION_STYLE, DARK_SQUARE_STYLE (+21 more)
 
 ### Community 7 - "ci.yml"
 Cohesion: 0.09
 Nodes (22): concurrency, cancel-in-progress, group, jobs, verify, name, on, pull_request (+14 more)
 
 ### Community 8 - "curriculum-schema.ts"
-Cohesion: 0.13
-Nodes (14): vitest@^5.1.2, vitest, ARROW_COLOR_TO_ROLE, ArrowColorSchema, ArrowRoleSchema, Exercise, EXERCISE_TYPES, ExerciseArrowInputSchema (+6 more)
+Cohesion: 0.15
+Nodes (12): ARROW_COLOR_TO_ROLE, ArrowColorSchema, ArrowRoleSchema, Exercise, EXERCISE_TYPES, ExerciseArrowInputSchema, ExerciseInput, ExerciseSchema (+4 more)
 
 ### Community 9 - "compilerOptions"
 Cohesion: 0.09
@@ -133,16 +137,16 @@ Cohesion: 0.11
 Nodes (18): POSTGRES_DB, POSTGRES_PASSWORD, POSTGRES_USER, interval, retries, test, timeout, container_name (+10 more)
 
 ### Community 13 - "dependencies"
-Cohesion: 0.12
-Nodes (16): dependencies, chess.js@^1.4.0, class-variance-authority@^0.7.1, clsx@^2.1.1, react@^19.3.1, react-chessboard@^5.12.4, react-dom@^19.3.1, tailwind-merge@^3.7.2 (+8 more)
+Cohesion: 0.11
+Nodes (18): nextConfig, dependencies, chess.js@^1.4.0, class-variance-authority@^0.7.1, clsx@^2.1.1, lucide-react@^1.85.0, next@^16.4.6, react@^19.3.1 (+10 more)
 
 ### Community 14 - "devDependencies"
-Cohesion: 0.13
-Nodes (15): devDependencies, dependency-cruiser@^18.9.0, jsdom@^31.0.1, prettier@^3.10.1, tailwindcss@^4.3.5, @types/react@^19.3.3, vite@^8.4.0, @vitejs/plugin-react@^6.3.0 (+7 more)
+Cohesion: 0.12
+Nodes (15): devDependencies, dependency-cruiser@^18.9.0, prettier@^3.10.1, @testing-library/jest-dom@^8.0.0, @testing-library/react@^16.3.3, @testing-library/user-event@^14.6.13, @types/react-dom@^19.3.0, typescript@^5.9.3 (+7 more)
 
 ### Community 15 - "package.json"
 Cohesion: 0.18
-Nodes (10): @types/node@^24.19.4, typescript@^5.9.3, engines, node, name, private, type, version (+2 more)
+Nodes (10): jsdom@^31.0.1, @tailwindcss/postcss@^4.3.5, engines, node, name, private, type, version (+2 more)
 
 ### Community 16 - "scripts"
 Cohesion: 0.18
@@ -156,29 +160,45 @@ Nodes (4): eslint@^9.39.5, eslint-config-next@^16.4.6, eslint, eslint-config-nex
 Cohesion: 0.50
 Nodes (3): 1. Isolamento GPLv3 & Protocolo UCI (`ADR-002`), 2. Curva Lichess `Win%` & Classificação de Lances (`RN09`–`RN10`), Engine UCI Isolada & Game Review Determinístico
 
-### Community 19 - "next"
-Cohesion: 0.50
-Nodes (3): nextConfig, next@^16.4.6, next
+### Community 19 - "layout.tsx"
+Cohesion: 0.18
+Nodes (10): fredoka, jetbrainsMono, metadata, nunito, RootLayout(), BOOLEAN_FIELDS, ENUM_FIELDS, getPreferencesBootstrapScript() (+2 more)
+
+### Community 20 - "interactive-chessboard.test.tsx"
+Cohesion: 0.19
+Nodes (5): dragSquareToSquare(), getDraggableOnSquare(), getSquareCenter(), OrientationHarness(), PreferencesControls()
+
+### Community 22 - "3. Escopo Completo da Fase 2"
+Cohesion: 0.14
+Nodes (13): 1.1 Contratos em `src/contracts/`, 1.2 Máquina de Estados da Sessão de Lição (`src/core/curriculum/lesson-session.ts`), 1.3 Motor da Trilha Linear & Placement Test (`src/core/curriculum/trail-progress.ts`), 1. Pré-requisitos & Contexto Atual do Repositório, 2. Invariantes Arquiteturais Inegociáveis, 3. Escopo Completo da Fase 2, 4. Plano de PRs Graduais Recomendado (5 PRs Pequenas), 5. Gate Obrigatório de Verificação Antes de Cada PR (+5 more)
+
+### Community 23 - "vitest"
+Cohesion: 0.40
+Nodes (4): @vitejs/plugin-react@^6.3.0, vitest@^5.1.2, @vitejs/plugin-react, vitest
+
+### Community 25 - "BoardPreferencesProvider"
+Cohesion: 0.29
+Nodes (7): Bloco 0 — Polimentos de Acessibilidade & Hardening da Fase 1 (PR 2.1), BoardPreferencesProvider(), readRawPreferences(), subscribeToPreferencesStorage(), ControlledBoard(), Harness(), Resettable()
 
 ## Knowledge Gaps
 - **2 isolated node(s):** `Maia Chess (Modelos Neurais Humanizados)`, `Backend (Node.js/FastAPI) com PostgreSQL e Redis`
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 193 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **8 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 214 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **7 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `AudioSfxPort` connect `board-workbench.tsx` to `interactive-chessboard.tsx`, `core/index.ts`, `board-preferences-context.tsx`, `AGENTS.md — AzureChess`, `web-audio-sfx-adapter.ts`?**
-  _High betweenness centrality (0.110) - this node is a cross-community bridge._
+- **Why does `AudioSfxPort` connect `core/index.ts` to `interactive-chessboard.tsx`, `AGENTS.md — AzureChess`, `interactive-chessboard.tsx`, `web-audio-sfx-adapter.ts`, `interactive-chessboard.test.tsx`?**
+  _High betweenness centrality (0.111) - this node is a cross-community bridge._
+- **Are the 2 inferred relationships involving `InteractiveChessboard()` (e.g. with `Bloco 0 — Polimentos de Acessibilidade & Hardening da Fase 1 (PR 2.1)` and `O que já está pronto e testado (Fase 1 — 65/65 testes passando)`) actually correct?**
+  _`InteractiveChessboard()` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `Maia Chess (Modelos Neurais Humanizados)`, `Backend (Node.js/FastAPI) com PostgreSQL e Redis` to the rest of the system?**
   _2 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `interactive-chessboard.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.06641604010025062 - nodes in this community are weakly interconnected._
-- **Why does `Arquitetura (Núcleo Hexagonal + Fatias Verticais)` connect `AGENTS.md — AzureChess` to `board-workbench.tsx`?**
+  _Cohesion score 0.061581920903954805 - nodes in this community are weakly interconnected._
+- **Why does `Arquitetura (Núcleo Hexagonal + Fatias Verticais)` connect `AGENTS.md — AzureChess` to `core/index.ts`?**
   _High betweenness centrality (0.077) - this node is a cross-community bridge._
 - **Should `core/index.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.10714285714285714 - nodes in this community are weakly interconnected._
-- **Should `board-preferences-context.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.06201550387596899 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.08633879781420765 - nodes in this community are weakly interconnected._
 - **Should `AGENTS.md — AzureChess` be split into smaller, more focused modules?**
-  _Cohesion score 0.05405405405405406 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.05263157894736842 - nodes in this community are weakly interconnected._

@@ -22,6 +22,7 @@ Identidade visual proprietária do **AzureChess**: alegre, tátil e legível em 
 | `--ac-success-lip` | Lábio 3D de sucesso | `#46A302` | `#3D8F02` |
 | `--ac-danger` | Erro / Xeque / Alerta crítico | `#FF4B4B` | `#FF4B4B` |
 | `--ac-danger-lip` | Lábio 3D de perigo | `#EA2B2B` | `#CC2424` |
+| `--ac-danger-text` | Texto de erro/xeque (AA). Use no lugar de `--ac-danger` em texto; `--ac-danger` fica para borda, ícone e fundo | `#B71C1C` | `#FF8A8A` |
 | `--ac-gold` | Ouro Mestre / XP / Baús | `#FFC800` | `#FFC800` |
 | `--ac-gold-lip` | Lábio 3D ouro | `#E5A400` | `#CC9200` |
 | `--ac-streak` | Chama de ofensiva / Energia | `#FF9600` | `#FF9600` |
