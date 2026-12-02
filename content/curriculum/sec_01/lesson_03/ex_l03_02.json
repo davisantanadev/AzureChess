@@ -1,0 +1,26 @@
+{
+  "exercise_id": "ex_l03_02",
+  "lesson_id": "lesson_03",
+  "type": "GUIDED_THEORY",
+  "elo_rating": 240,
+  "fen": "4k3/8/8/8/8/8/PPPPPPPP/R3K2R w KQ - 0 1",
+  "orientation": "white",
+  "tutor_prompt": "No roque grande, o Rei anda duas casas em direção à Torre de a1. Agora faça o roque grande!",
+  "solution_uci": ["e1c1"],
+  "arrows": [
+    {
+      "from": "e1",
+      "to": "c1",
+      "color": "yellow"
+    },
+    {
+      "from": "a1",
+      "to": "d1",
+      "color": "yellow"
+    }
+  ],
+  "hints": ["Mova o Rei de e1 para c1; a Torre vai para d1."],
+  "feedback_success": "Excelente! No roque grande, a Torre já chega na coluna central d.",
+  "feedback_error": "O Rei também anda só duas casas no roque grande: de e1 para c1.",
+  "concept_tags": ["castling", "queensideCastling"]
+}

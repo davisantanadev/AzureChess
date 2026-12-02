@@ -1,0 +1,31 @@
+{
+  "exercise_id": "ex_l09_03",
+  "lesson_id": "lesson_09",
+  "type": "GUIDED_THEORY",
+  "elo_rating": 650,
+  "fen": "6k1/5ppp/2n1r3/8/3P4/4P3/5PPP/6K1 w - - 0 1",
+  "orientation": "white",
+  "tutor_prompt": "O peão também pode dar garfo, atacando duas casas na diagonal. Avance o peão para d5!",
+  "solution_uci": ["d4d5"],
+  "arrows": [
+    {
+      "from": "d4",
+      "to": "d5",
+      "color": "green"
+    },
+    {
+      "from": "d5",
+      "to": "c6",
+      "color": "yellow"
+    },
+    {
+      "from": "d5",
+      "to": "e6",
+      "color": "yellow"
+    }
+  ],
+  "hints": ["De d5, o peão ataca c6 e e6."],
+  "feedback_success": "Garfo de peão! Uma das duas peças pretas vai cair.",
+  "feedback_error": "Avance o peão de d4 para d5 para atacar o Cavalo e a Torre.",
+  "concept_tags": ["fork", "pawnFork"]
+}

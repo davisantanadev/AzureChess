@@ -1,0 +1,15 @@
+{
+  "exercise_id": "ex_place02_05",
+  "lesson_id": "placement_sec_02",
+  "type": "PLAY_MOVE",
+  "elo_rating": 500,
+  "fen": "3q3k/6pp/8/4N3/8/8/5PPP/6K1 w - - 0 1",
+  "orientation": "white",
+  "tutor_prompt": "Seu Cavalo pode atacar duas peças de uma vez. Encontre o garfo!",
+  "solution_uci": ["e5f7"],
+  "arrows": [],
+  "hints": ["Procure uma casa onde o Cavalo ataque o Rei e a Dama."],
+  "feedback_success": "Garfo! O Rei precisa fugir e a Dama cai no próximo lance.",
+  "feedback_error": "Procure o salto que dá xeque e ataca a Dama ao mesmo tempo.",
+  "concept_tags": ["knightFork", "fork"]
+}

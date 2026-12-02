@@ -1,0 +1,23 @@
+{
+  "exercise_id": "ex_l03_04",
+  "lesson_id": "lesson_03",
+  "type": "MULTIPLE_CHOICE",
+  "elo_rating": 280,
+  "fen": "4r1k1/8/8/8/8/8/8/4K2R w K - 0 1",
+  "orientation": "white",
+  "tutor_prompt": "As Brancas ainda têm direito ao roque pequeno. Por que não podem rocar agora?",
+  "solution_uci": [],
+  "arrows": [
+    {
+      "from": "e8",
+      "to": "e1",
+      "color": "red"
+    }
+  ],
+  "hints": ["Olhe para a Torre preta na coluna e."],
+  "feedback_success": "Correto! Nunca é permitido rocar para escapar de um xeque.",
+  "feedback_error": "O caminho está livre e a Torre não se moveu. O problema é o xeque da Torre preta.",
+  "concept_tags": ["castling", "escapeCheck"],
+  "choices": ["O Rei está em xeque", "A Torre de h1 já se moveu", "Há peças entre o Rei e a Torre"],
+  "correct_choice_index": 0
+}

@@ -1,0 +1,131 @@
+{
+  "section_id": "sec_02",
+  "section_number": 2,
+  "title": "Fundamentos Táticos e Sobrevivência",
+  "elo_range": {
+    "min": 400,
+    "max": 800
+  },
+  "tutor_id": "mina",
+  "placement_test": {
+    "test_id": "placement_sec_02",
+    "min_accuracy_percent": 80,
+    "exercise_ids": [
+      "ex_place02_01",
+      "ex_place02_02",
+      "ex_place02_03",
+      "ex_place02_04",
+      "ex_place02_05"
+    ]
+  },
+  "units": [
+    {
+      "unit_id": "unit_04",
+      "section_id": "sec_02",
+      "order": 4,
+      "title": "Caça a Peças Penduradas e Mate em 1",
+      "description": "Ganhe material de graça e reconheça os mates clássicos.",
+      "elo_range": {
+        "min": 400,
+        "max": 650
+      },
+      "tutor_id": "mina",
+      "lessons": [
+        {
+          "lesson_id": "lesson_07",
+          "unit_id": "unit_04",
+          "section_id": "sec_02",
+          "order": 7,
+          "title": "Peças Desprotegidas",
+          "subtitle": "Caça às peças penduradas",
+          "estimated_minutes": 4,
+          "tutor_id": "mina",
+          "exercise_ids": ["ex_l07_01", "ex_l07_02", "ex_l07_03", "ex_l07_04"]
+        },
+        {
+          "lesson_id": "lesson_08",
+          "unit_id": "unit_04",
+          "section_id": "sec_02",
+          "order": 8,
+          "title": "Mates em 1 Clássicos",
+          "subtitle": "Corredor, ponto f7 e mate apoiado",
+          "estimated_minutes": 4,
+          "tutor_id": "mina",
+          "exercise_ids": ["ex_l08_01", "ex_tactic_mate_f7_001", "ex_l08_02", "ex_l08_03"]
+        }
+      ]
+    },
+    {
+      "unit_id": "unit_05",
+      "section_id": "sec_02",
+      "order": 5,
+      "title": "Temas Táticos Essenciais",
+      "description": "Garfo, cravada e espeto para ganhar material.",
+      "elo_range": {
+        "min": 600,
+        "max": 750
+      },
+      "tutor_id": "mina",
+      "lessons": [
+        {
+          "lesson_id": "lesson_09",
+          "unit_id": "unit_05",
+          "section_id": "sec_02",
+          "order": 9,
+          "title": "Garfo",
+          "subtitle": "Cavalo e peão atacando duas peças",
+          "estimated_minutes": 5,
+          "tutor_id": "mina",
+          "exercise_ids": ["ex_l09_01", "ex_l09_02", "ex_l09_03", "ex_l09_04"]
+        },
+        {
+          "lesson_id": "lesson_10",
+          "unit_id": "unit_05",
+          "section_id": "sec_02",
+          "order": 10,
+          "title": "Cravada e Espeto",
+          "subtitle": "Peças presas na mesma linha",
+          "estimated_minutes": 5,
+          "tutor_id": "mina",
+          "exercise_ids": ["ex_l10_01", "ex_l10_02", "ex_l10_03", "ex_l10_04"]
+        }
+      ]
+    },
+    {
+      "unit_id": "unit_06",
+      "section_id": "sec_02",
+      "order": 6,
+      "title": "Ataque Descoberto e Finais Elementares",
+      "description": "Ameaças duplas e as técnicas básicas de final.",
+      "elo_range": {
+        "min": 700,
+        "max": 800
+      },
+      "tutor_id": "mina",
+      "lessons": [
+        {
+          "lesson_id": "lesson_11",
+          "unit_id": "unit_06",
+          "section_id": "sec_02",
+          "order": 11,
+          "title": "Ataque Descoberto e Xeque Duplo",
+          "subtitle": "Duas ameaças em um só lance",
+          "estimated_minutes": 5,
+          "tutor_id": "mina",
+          "exercise_ids": ["ex_l11_01", "ex_l11_02", "ex_l11_03", "ex_l11_04"]
+        },
+        {
+          "lesson_id": "lesson_12",
+          "unit_id": "unit_06",
+          "section_id": "sec_02",
+          "order": 12,
+          "title": "Finais de Dama e Torre",
+          "subtitle": "Escadinha e oposição básica",
+          "estimated_minutes": 5,
+          "tutor_id": "mina",
+          "exercise_ids": ["ex_l12_01", "ex_l12_02", "ex_l12_03", "ex_l12_04"]
+        }
+      ]
+    }
+  ]
+}

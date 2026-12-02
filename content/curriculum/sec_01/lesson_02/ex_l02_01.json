@@ -1,0 +1,29 @@
+{
+  "exercise_id": "ex_l02_01",
+  "lesson_id": "lesson_02",
+  "type": "GUIDED_THEORY",
+  "elo_rating": 120,
+  "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "orientation": "white",
+  "tutor_prompt": "O Cavalo anda em L e é a única peça que pula as outras. Salte de g1 para f3.",
+  "solution_uci": ["g1f3"],
+  "arrows": [
+    {
+      "from": "g1",
+      "to": "f3",
+      "color": "yellow"
+    },
+    {
+      "from": "g1",
+      "to": "h3",
+      "color": "yellow"
+    }
+  ],
+  "hints": [
+    "O L tem duas casas para frente e uma para o lado.",
+    "O peão em g2 não atrapalha: o Cavalo pula por cima."
+  ],
+  "feedback_success": "Boa! O Cavalo pulou os peões e já ajuda a controlar o centro.",
+  "feedback_error": "O Cavalo não anda reto. Faça o L de g1 até f3.",
+  "concept_tags": ["pieceMovement", "knightMovement"]
+}

@@ -1,0 +1,24 @@
+{
+  "exercise_id": "ex_l06_03",
+  "lesson_id": "lesson_06",
+  "type": "PLAY_MOVE",
+  "elo_rating": 380,
+  "fen": "7k/5K2/8/6Q1/8/8/8/8 w - - 0 1",
+  "orientation": "white",
+  "tutor_prompt": "Agora é para vencer: dê xeque-mate e fuja do afogamento!",
+  "solution_uci": ["g5g7", "g5g8", "g5h6", "g5h5", "g5h4"],
+  "arrows": [
+    {
+      "from": "g5",
+      "to": "g6",
+      "color": "red"
+    }
+  ],
+  "hints": [
+    "Lembre: o Rei preto precisa estar em xeque.",
+    "Seu Rei em f7 protege g7 e g8; a Dama pode atacar o Rei por lá ou pela coluna h."
+  ],
+  "feedback_success": "Xeque-mate! Você venceu sem cair na armadilha do afogamento.",
+  "feedback_error": "Esse lance não dá mate. Procure um xeque que deixe o Rei preto sem casas.",
+  "concept_tags": ["checkmate", "stalemate", "mateIn1"]
+}

@@ -1,0 +1,39 @@
+{
+  "exercise_id": "ex_l01_01",
+  "lesson_id": "lesson_01",
+  "type": "GUIDED_THEORY",
+  "elo_rating": 100,
+  "fen": "8/8/8/7k/3R4/8/8/K7 w - - 0 1",
+  "orientation": "white",
+  "tutor_prompt": "A Torre anda em linha reta, para cima, para baixo e para os lados. Leve a Torre até a casa d8.",
+  "solution_uci": ["d4d8"],
+  "arrows": [
+    {
+      "from": "d4",
+      "to": "d8",
+      "color": "yellow"
+    },
+    {
+      "from": "d4",
+      "to": "h4",
+      "color": "yellow"
+    },
+    {
+      "from": "d4",
+      "to": "a4",
+      "color": "yellow"
+    },
+    {
+      "from": "d4",
+      "to": "d1",
+      "color": "yellow"
+    }
+  ],
+  "hints": [
+    "Siga a seta para cima pela coluna d.",
+    "A Torre pode andar várias casas de uma vez, até a borda."
+  ],
+  "feedback_success": "Isso! A Torre percorreu a coluna inteira em um só lance.",
+  "feedback_error": "A Torre só anda em linha reta. Suba pela coluna d até a casa d8.",
+  "concept_tags": ["pieceMovement", "rookMovement"]
+}

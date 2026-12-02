@@ -1,0 +1,29 @@
+{
+  "exercise_id": "ex_l04_01",
+  "lesson_id": "lesson_04",
+  "type": "GUIDED_THEORY",
+  "elo_rating": 280,
+  "fen": "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 2",
+  "orientation": "white",
+  "tutor_prompt": "O peão preto acabou de andar duas casas e parou ao lado do seu. Capture-o en passant, indo para d6!",
+  "solution_uci": ["e5d6"],
+  "arrows": [
+    {
+      "from": "d7",
+      "to": "d5",
+      "color": "yellow"
+    },
+    {
+      "from": "e5",
+      "to": "d6",
+      "color": "green"
+    }
+  ],
+  "hints": [
+    "O en passant só vale no lance logo depois do avanço duplo.",
+    "Seu peão vai para d6, a casa que o peão preto pulou."
+  ],
+  "feedback_success": "En passant! Você capturou o peão como se ele tivesse andado só uma casa.",
+  "feedback_error": "Capture na diagonal para d6, a casa que o peão preto pulou.",
+  "concept_tags": ["enPassant", "pawnCapture"]
+}
