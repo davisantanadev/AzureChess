@@ -116,3 +116,30 @@ export {
   resolveWeeklyTierTransition,
 } from './gamification/league-engine';
 export type { CohortMemberInput } from './gamification/league-engine';
+
+/**
+ * Casos de uso de gamificação (portas injetadas). `completeLesson` da trilha (função pura) já ocupa
+ * esse nome neste índice; o caso de uso transacional sai como `completeLessonSession`.
+ */
+export {
+  completeLesson as completeLessonSession,
+  equip,
+  getCurrentLeague,
+  getProfileView,
+  importLocalTrailSnapshot,
+  migrateGuestProgress,
+  purchase,
+  recordMistake,
+} from './gamification/use-cases';
+export type {
+  CompleteLessonInput,
+  EquipOutcome,
+  GamificationUseCaseDeps,
+  HeartsStatus,
+  IdempotentInput,
+  MigrateGuestInput,
+  MigrationOutcome,
+  ProfileView,
+  PurchaseOutcome,
+  UseCaseResult,
+} from './gamification/use-cases';

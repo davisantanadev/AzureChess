@@ -97,6 +97,9 @@ function mergeTrail(
   };
 }
 
+/** Rótulo exibido na liga por este adapter (não há nomes de usuário em memória). */
+export const IN_MEMORY_DISPLAY_NAME = 'Convidado';
+
 export interface InMemoryRepositories {
   gamification: GamificationRepositoryPort;
   trail: TrailProgressRepositoryPort;
@@ -257,10 +260,11 @@ export function createInMemoryRepositories(): InMemoryRepositories {
           cohorts.push(target);
           members.set(target.cohortId, new Map());
         }
-        // `displayName` ainda não existe no modelo de usuário: usa o id como rótulo provisório.
+        // O repositório em memória não conhece a tabela de usuários (nomes ficam no Better Auth):
+        // todo membro aparece como "Convidado". NUNCA expor o userId como nome a terceiros.
         members.get(target.cohortId)!.set(userId, {
           userId,
-          displayName: userId,
+          displayName: IN_MEMORY_DISPLAY_NAME,
           weeklyXp: 0,
           updatedAtMs: nowMs,
         });

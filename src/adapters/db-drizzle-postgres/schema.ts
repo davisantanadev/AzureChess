@@ -26,9 +26,9 @@ import {
 /**
  * Schema PostgreSQL 16 de gamificação, trilha e ligas (PR 3.2).
  *
- * `user_id` é `text` SEM chave estrangeira: as tabelas do Better Auth só chegam no PR 3.3
- * (geradas pela CLI do better-auth), que adicionará as FKs `user_id -> user.id ON DELETE CASCADE`
- * em uma migração nova (expand/contract). Até lá a integridade do dono é responsabilidade do handler.
+ * Usuários (PR 3.3): as tabelas do Better Auth (`users`, `sessions`, `accounts`, `verifications`)
+ * ficam neste mesmo arquivo. Todo `user_id` das tabelas de gamificação/trilha/liga é FK
+ * `-> users.id ON DELETE CASCADE` (migração 0001, aditiva sobre a 0000).
  *
  * Tempo:
  * - `hearts_updated_at_ms` é `bigint` (modo `number`): guarda exatamente o `heartsUpdatedAtMs` do
@@ -47,10 +47,98 @@ const inList = (column: string, values: readonly string[]) =>
 const createdAt = () =>
   timestamp('created_at', { withTimezone: true, mode: 'date' }).defaultNow().notNull();
 
+const updatedAt = () =>
+  timestamp('updated_at', { withTimezone: true, mode: 'date' })
+    .defaultNow()
+    .$onUpdate(() => new Date())
+    .notNull();
+
+/*
+ * Tabelas do Better Auth (better-auth 1.7.x + plugin `anonymous`).
+ *
+ * O adapter Drizzle endereça cada tabela pela CHAVE exportada e cada coluna pela PROPRIEDADE TS
+ * (nomes de campo do Better Auth em camelCase); o nome SQL é livre (snake_case aqui).
+ * Chaves no plural (`users`, `sessions`, ...) => o adapter é criado com `usePlural: true`.
+ * Campos conferidos contra `getAuthTables`/`getExpectedSchema` da versão instalada
+ * (teste `tests/adapters/auth-schema.test.ts`); mudar plugins exige revisar este bloco.
+ */
+export const users = pgTable('users', {
+  id: text('id').primaryKey(),
+  name: text('name').notNull(),
+  email: text('email').notNull().unique(),
+  emailVerified: boolean('email_verified').notNull().default(false),
+  image: text('image'),
+  createdAt: createdAt(),
+  updatedAt: updatedAt(),
+  /** Plugin `anonymous`: sessão de convidado criada sem formulário. */
+  isAnonymous: boolean('is_anonymous').notNull().default(false),
+});
+
+export const sessions = pgTable(
+  'sessions',
+  {
+    id: text('id').primaryKey(),
+    expiresAt: timestamp('expires_at', { withTimezone: true, mode: 'date' }).notNull(),
+    token: text('token').notNull().unique(),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+    ipAddress: text('ip_address'),
+    userAgent: text('user_agent'),
+    userId: text('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+  },
+  (t) => [index('sessions_user_id_idx').on(t.userId)]
+);
+
+export const accounts = pgTable(
+  'accounts',
+  {
+    id: text('id').primaryKey(),
+    accountId: text('account_id').notNull(),
+    providerId: text('provider_id').notNull(),
+    userId: text('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    accessToken: text('access_token'),
+    refreshToken: text('refresh_token'),
+    idToken: text('id_token'),
+    accessTokenExpiresAt: timestamp('access_token_expires_at', {
+      withTimezone: true,
+      mode: 'date',
+    }),
+    refreshTokenExpiresAt: timestamp('refresh_token_expires_at', {
+      withTimezone: true,
+      mode: 'date',
+    }),
+    scope: text('scope'),
+    /** Hash (nunca a senha) gerado pelo Better Auth. Nunca selecionar fora do adapter. */
+    password: text('password'),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [index('accounts_user_id_idx').on(t.userId)]
+);
+
+export const verifications = pgTable(
+  'verifications',
+  {
+    id: text('id').primaryKey(),
+    identifier: text('identifier').notNull(),
+    value: text('value').notNull(),
+    expiresAt: timestamp('expires_at', { withTimezone: true, mode: 'date' }).notNull(),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [index('verifications_identifier_idx').on(t.identifier)]
+);
+
 export const userGamificationProfiles = pgTable(
   'user_gamification_profiles',
   {
-    userId: text('user_id').primaryKey(),
+    userId: text('user_id')
+      .primaryKey()
+      .references(() => users.id, { onDelete: 'cascade' }),
     xpTotal: integer('xp_total').notNull().default(0),
     gems: integer('gems').notNull().default(0),
     hearts: integer('hearts').notNull().default(MAX_HEARTS),
@@ -92,7 +180,9 @@ export const userGamificationProfiles = pgTable(
 export const userTrailProgress = pgTable(
   'user_trail_progress',
   {
-    userId: text('user_id').notNull(),
+    userId: text('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
     lessonId: text('lesson_id').notNull(),
     bestAccuracy: integer('best_accuracy'),
     completedAt: timestamp('completed_at', { withTimezone: true, mode: 'date' }),
@@ -110,7 +200,9 @@ export const userTrailProgress = pgTable(
 export const userSkippedUnits = pgTable(
   'user_skipped_units',
   {
-    userId: text('user_id').notNull(),
+    userId: text('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
     unitId: text('unit_id').notNull(),
     skippedAt: timestamp('skipped_at', { withTimezone: true, mode: 'date' }).defaultNow().notNull(),
   },
@@ -119,14 +211,18 @@ export const userSkippedUnits = pgTable(
 
 /** Dica de UI do snapshot (`lastPlayedLessonId`): uma linha por usuário. */
 export const userTrailState = pgTable('user_trail_state', {
-  userId: text('user_id').primaryKey(),
+  userId: text('user_id')
+    .primaryKey()
+    .references(() => users.id, { onDelete: 'cascade' }),
   lastPlayedLessonId: text('last_played_lesson_id'),
 });
 
 export const userInventoryItems = pgTable(
   'user_inventory_items',
   {
-    userId: text('user_id').notNull(),
+    userId: text('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
     itemId: text('item_id').notNull(),
     acquiredAt: timestamp('acquired_at', { withTimezone: true, mode: 'date' })
       .defaultNow()
@@ -145,7 +241,9 @@ export const userInventoryItems = pgTable(
 export const gamificationEvents = pgTable(
   'gamification_events',
   {
-    userId: text('user_id').notNull(),
+    userId: text('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
     idempotencyKey: text('idempotency_key').notNull(),
     eventType: text('event_type').notNull(),
     payloadHash: text('payload_hash').notNull(),
@@ -185,7 +283,9 @@ export const leagueMemberships = pgTable(
   'league_memberships',
   {
     cohortId: uuid('cohort_id').notNull(),
-    userId: text('user_id').notNull(),
+    userId: text('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
     weekKey: text('week_key').notNull(),
     weeklyXp: integer('weekly_xp').notNull().default(0),
     joinedAt: timestamp('joined_at', { withTimezone: true, mode: 'date' }).defaultNow().notNull(),
@@ -208,7 +308,9 @@ export const leagueMemberships = pgTable(
 export const leagueXpEvents = pgTable(
   'league_xp_events',
   {
-    userId: text('user_id').notNull(),
+    userId: text('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
     idempotencyKey: text('idempotency_key').notNull(),
     cohortId: uuid('cohort_id').notNull(),
     delta: integer('delta').notNull(),

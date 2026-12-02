@@ -10,7 +10,7 @@ import {
   type LeagueTier,
 } from '@/contracts';
 import type { Db } from './client';
-import { leagueCohorts, leagueMemberships, leagueXpEvents } from './schema';
+import { leagueCohorts, leagueMemberships, leagueXpEvents, users } from './schema';
 
 const UNIQUE_VIOLATION = '23505';
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -24,6 +24,19 @@ export function isUniqueViolation(error: unknown): boolean {
     current = (current as { cause?: unknown }).cause;
   }
   return false;
+}
+
+/** Rótulo público de quem não tem nome próprio (convidado, nome vazio ou usuário ausente). */
+export const GUEST_DISPLAY_NAME = 'Convidado';
+
+/**
+ * Nome exibido no ranking. Privacidade: NUNCA devolve o `userId` (nem e-mail); convidados
+ * (`isAnonymous`) e nomes vazios viram "Convidado".
+ */
+export function toDisplayName(name: string | null, isAnonymous: boolean | null): string {
+  const trimmed = name?.trim() ?? '';
+  if (isAnonymous !== false || trimmed === '') return GUEST_DISPLAY_NAME;
+  return trimmed;
 }
 
 function toRecord(row: { id: string; weekKey: string; tier: string }): LeagueCohortRecord {
@@ -168,15 +181,21 @@ export class DrizzleLeagueRepository implements LeagueRepositoryPort {
   async listCohortEntries(cohortId: string): Promise<LeagueCohortEntry[]> {
     if (!UUID_RE.test(cohortId)) return [];
     const rows = await this.db
-      .select()
+      .select({
+        userId: leagueMemberships.userId,
+        weeklyXp: leagueMemberships.weeklyXp,
+        updatedAt: leagueMemberships.updatedAt,
+        name: users.name,
+        isAnonymous: users.isAnonymous,
+      })
       .from(leagueMemberships)
+      .leftJoin(users, eq(users.id, leagueMemberships.userId))
       .where(eq(leagueMemberships.cohortId, cohortId))
       .orderBy(asc(leagueMemberships.userId))
       .limit(COHORT_MAX_SIZE);
     return rows.map((r) => ({
       userId: r.userId,
-      // TODO(PR 3.3): ainda não há tabela de usuários; trocar por `users.name` (join) quando existir.
-      displayName: r.userId,
+      displayName: toDisplayName(r.name, r.isAnonymous),
       weeklyXp: r.weeklyXp,
       updatedAtMs: r.updatedAt.getTime(),
     }));

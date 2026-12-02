@@ -56,6 +56,18 @@ module.exports = {
       },
     },
     {
+      name: 'adapters-no-app',
+      comment:
+        'src/adapters/ implementa portas e é injetado pelo Composition Root (src/app); nunca importa src/app (inversão de dependência, evita ciclos adapter -> container -> adapter).',
+      severity: 'error',
+      from: {
+        path: '^src/adapters/',
+      },
+      to: {
+        path: '^src/app/',
+      },
+    },
+    {
       name: 'shared-no-features-or-adapters',
       comment: 'src/shared/ não pode depender de features, adapters ou app.',
       severity: 'error',
