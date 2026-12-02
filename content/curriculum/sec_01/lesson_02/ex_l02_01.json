@@ -24,6 +24,6 @@
     "O peão em g2 não atrapalha: o Cavalo pula por cima."
   ],
   "feedback_success": "Boa! O Cavalo pulou os peões e já ajuda a controlar o centro.",
-  "feedback_error": "O Cavalo não anda reto. Faça o L de g1 até f3.",
+  "feedback_error": "Nesta lição o destino é f3. Faça o L de g1 até f3.",
   "concept_tags": ["pieceMovement", "knightMovement"]
 }

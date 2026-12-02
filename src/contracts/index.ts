@@ -30,3 +30,4 @@ export type {
 } from './trail-schema';
 export type { TrailProgressPort } from './trail-progress-port';
 export type { AlternativeMoveValidatorPort } from './alternative-move-validator-port';
+export type { LessonPlayerData, LessonPlayerTutor } from './lesson-player-data';

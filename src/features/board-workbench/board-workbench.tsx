@@ -1,13 +1,11 @@
 'use client';
 
 import * as React from 'react';
-import Link from 'next/link';
 import {
   AlertTriangle,
   Eye,
   Hash,
   Moon,
-  Palette,
   RefreshCw,
   RotateCcw,
   Shield,
@@ -29,6 +27,7 @@ import {
   useBoardPreferences,
   type BoardInputMode,
 } from '@/shared/design-system/board-preferences-context';
+import { AppNav } from '@/shared/design-system/app-nav';
 import { JuicyButton } from '@/shared/design-system/juicy-button';
 import { cn } from '@/shared/lib/cn';
 import {
@@ -243,7 +242,7 @@ export function BoardWorkbench({ audioPort }: BoardWorkbenchProps): React.JSX.El
 
   return (
     <div className="flex min-h-dvh flex-col bg-ac-bg text-ac-text lg:h-dvh lg:overflow-hidden">
-      {/* Barra superior com marca, balão do Pipo, selo de status e link para /design-system */}
+      {/* Barra superior com marca, balão do Pipo, selo de status e navegação global */}
       <header className="shrink-0 border-b-2 border-ac-border bg-ac-surface/90 px-3 py-2.5 lg:px-5">
         <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-2.5">
           <div className="flex items-center gap-2.5">
@@ -297,13 +296,7 @@ export function BoardWorkbench({ audioPort }: BoardWorkbenchProps): React.JSX.El
               {statusBadge.label}
             </span>
 
-            <Link
-              href="/design-system"
-              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-xl border-2 border-ac-border bg-ac-surface-elevated px-3 text-xs font-extrabold text-ac-text shadow-[0_3px_0_var(--ac-border)] transition hover:brightness-103 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[var(--ac-focus-ring)] sm:text-sm"
-            >
-              <Palette className="h-4 w-4 text-ac-primary" aria-hidden="true" />
-              <span>Design System</span>
-            </Link>
+            <AppNav />
           </div>
         </div>
       </header>
