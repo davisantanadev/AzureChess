@@ -10,3 +10,6 @@ graphify-out
 .claude
 next-env.d.ts
 *.md
+
+# Gerado pelo drizzle-kit (npm run db:generate); não formatar à mão.
+drizzle/meta/

@@ -35,7 +35,12 @@ export interface EconomicMutationSuccess<TResult = unknown> {
    * devolve em `ownedItemIds`); o adapter grava a diferença. Omitir = não alterar.
    */
   ownedItemIds?: ShopItemId[];
-  /** Trilha a persistir na MESMA transação (ex.: lição concluída). Omitir = não alterar. */
+  /**
+   * Trilha a persistir na MESMA transação (ex.: lição concluída). Omitir = não alterar.
+   * Informada, é SEMPRE MESCLADA ao estado atual (nunca substitui): união de `completedLessonIds`
+   * e `skippedUnitIds` (nunca remove), `lessonBestAccuracy` = máximo por lição e
+   * `lastPlayedLessonId` = o que chega, se presente, senão o atual.
+   */
   trail?: TrailProgressSnapshot;
   /**
    * Resultado de domínio JSON-serializável (ex.: recompensa da lição). O adapter o grava no
@@ -128,7 +133,10 @@ export interface GamificationRepositoryPort {
     defaults: GamificationProfileDefaults
   ): Promise<GamificationProfile>;
 
-  /** Itens de compra única possuídos (temas). Somente leitura. */
+  /**
+   * Itens de compra única possuídos (temas), ORDENADOS por id (ordem determinística, igual em
+   * todos os adapters). Somente leitura.
+   */
   listOwnedItems(userId: string): Promise<ShopItemId[]>;
 
   /**
@@ -150,12 +158,17 @@ export interface GamificationRepositoryPort {
    *    Duas requisições concorrentes com a mesma chave resultam em exatamente um `'applied'`.
    * 4. Antes de gravar, valida o perfil novo com `GamificationProfileSchema` e deriva
    *    `xpDelta`/`gemsDelta` por diferença (perfil depois - antes); perfil inválido rejeita a Promise.
-   * 5. Se o perfil não existir, é tratado como erro de programação (rejeita a Promise);
+   * 5. `idempotencyKey` vazia e `ownedItemIds` com id fora de `ShopItemIdSchema` rejeitam a Promise
+   *    (nada gravado, chave não consumida); mensagens de erro não incluem o `userId`.
+   *    `state.ownedItemIds` e as listas da trilha em `state.trail` saem ORDENADOS por id.
+   * 6. Se o perfil não existir, é tratado como erro de programação (rejeita a Promise);
    *    chame `createProfileIfMissing` antes.
    *
    * Liga: o XP semanal (`LeagueRepositoryPort.addWeeklyXp`) é uma segunda transação. No caminho
    * `'duplicate'` da conclusão de lição o handler DEVE reexecutar `addWeeklyXp` com a mesma
-   * chave (idempotente), cobrindo uma queda entre as duas transações.
+   * chave (idempotente), cobrindo uma queda entre as duas transações. Como o escopo da
+   * idempotência é `(userId, chave)` GLOBAL, a chave do XP semanal deve embutir a semana
+   * (ex.: `${idempotencyKey}:league:${weekKey}`) para não colidir entre semanas.
    */
   applyEconomicEvent<TError = unknown, TResult = unknown>(
     userId: string,
@@ -165,13 +178,18 @@ export interface GamificationRepositoryPort {
 
 /** Progresso da trilha por usuário (`user_trail_progress` + `user_skipped_units`). */
 export interface TrailProgressRepositoryPort {
-  /** Snapshot atual (vazio, `version: 1`, se o usuário nunca jogou). Somente leitura. */
+  /**
+   * Snapshot atual (vazio, `version: 1`, se o usuário nunca jogou). Somente leitura.
+   * `completedLessonIds` e `skippedUnitIds` saem ORDENADOS por id (ordem determinística).
+   */
   getSnapshot(userId: string): Promise<TrailProgressSnapshot>;
 
   /**
    * Mescla um snapshot (ex.: do `localStorage` do convidado) ao progresso do usuário:
-   * união de `completedLessonIds` e `skippedUnitIds`, `Math.max` por lição em
-   * `lessonBestAccuracy`. Idempotente e comutativo: reaplicar o mesmo snapshot não muda nada.
+   * união de `completedLessonIds` e `skippedUnitIds` (nunca remove), `Math.max` por lição em
+   * `lessonBestAccuracy` e `lastPlayedLessonId` = o do snapshot recebido se presente, senão o
+   * atual (mesma regra de mescla da trilha em `applyEconomicEvent`). Idempotente: reaplicar o
+   * mesmo snapshot não muda nada.
    * Devolve o snapshot resultante.
    */
   mergeSnapshot(userId: string, snapshot: TrailProgressSnapshot): Promise<TrailProgressSnapshot>;

@@ -30,9 +30,9 @@
     "semantic_hash": ""
   },
   ".github/workflows/ci.yml": {
-    "mtime": 1796123218.76285,
-    "seen": 1796141579.2828884,
-    "ast_hash": "886e8545c6c1ed32d82d0850ce9c3227",
+    "mtime": 1796208122.6256301,
+    "seen": 1796208784.0496552,
+    "ast_hash": "85863d1acc94cbe7d57ec99138fb5fe2",
     "semantic_hash": ""
   },
   "content/curriculum/samples/ex_tactic_mate_f7_001.json": {
@@ -60,9 +60,9 @@
     "semantic_hash": ""
   },
   "package.json": {
-    "mtime": 1796123244.3668299,
-    "seen": 1796141579.2828994,
-    "ast_hash": "a816d2e7f5b3a89829338417c06aae7c",
+    "mtime": 1796208122.6246302,
+    "seen": 1796208784.0584545,
+    "ast_hash": "f4effcd8f8e74b957542e573dfe1fe68",
     "semantic_hash": ""
   },
   "postcss.config.mjs": {
@@ -858,21 +858,21 @@
     "semantic_hash": ""
   },
   "src/contracts/gamification-repository-port.ts": {
-    "mtime": 1796207416.1460705,
-    "seen": 1796207589.1110797,
-    "ast_hash": "ee85dd5d64da96fe3728561874c400e1",
+    "mtime": 1796208652.0062978,
+    "seen": 1796208784.0612984,
+    "ast_hash": "1a812d4293ff8f7a74e2a02de172eb1f",
     "semantic_hash": ""
   },
   "src/contracts/gamification-schema.ts": {
-    "mtime": 1796207424.8784611,
-    "seen": 1796207589.1110814,
-    "ast_hash": "833f86150e85a5bfa07b8dd179fb3968",
+    "mtime": 1796208621.4197285,
+    "seen": 1796208784.0613008,
+    "ast_hash": "334f466dc498279bf076dcb145f08f58",
     "semantic_hash": ""
   },
   "src/contracts/league-repository-port.ts": {
-    "mtime": 1796207401.05663,
-    "seen": 1796207589.1110854,
-    "ast_hash": "050294579100bb78a2e317191c7a57ab",
+    "mtime": 1796208652.0180428,
+    "seen": 1796208784.061447,
+    "ast_hash": "3103813a0e48afba27222ee105754f08",
     "semantic_hash": ""
   },
   "src/core/gamification/hearts-engine.ts": {
@@ -953,10 +953,118 @@
     "ast_hash": "78c114da107cc6e526e25a4e7119afa8",
     "semantic_hash": ""
   },
+  "drizzle.config.ts": {
+    "mtime": 1796208633.8533275,
+    "seen": 1796208784.0581646,
+    "ast_hash": "933de3fad297fbd33c949f62db0404fa",
+    "semantic_hash": ""
+  },
+  "drizzle/meta/0000_snapshot.json": {
+    "mtime": 1796207984.9192915,
+    "seen": 1796208784.0581675,
+    "ast_hash": "3100f672f9f5f6691765c153fa7a99ff",
+    "semantic_hash": ""
+  },
+  "drizzle/meta/_journal.json": {
+    "mtime": 1796207984.9192915,
+    "seen": 1796208784.0581696,
+    "ast_hash": "d5da8264f02354d564be7fd7e355bf05",
+    "semantic_hash": ""
+  },
+  "src/adapters/db-drizzle-postgres/client.ts": {
+    "mtime": 1796208013.5773997,
+    "seen": 1796208784.0589097,
+    "ast_hash": "61fee5d44d8c7946054ef710b04b53a6",
+    "semantic_hash": ""
+  },
+  "src/adapters/db-drizzle-postgres/drizzle-gamification-repository.ts": {
+    "mtime": 1796208664.540234,
+    "seen": 1796208784.0589125,
+    "ast_hash": "0cb05ae9a1add9953a46b9b4d42c11d3",
+    "semantic_hash": ""
+  },
+  "src/adapters/db-drizzle-postgres/drizzle-league-repository.ts": {
+    "mtime": 1796208633.787261,
+    "seen": 1796208784.0589144,
+    "ast_hash": "45b072a7f7551df235d72f2d7883091c",
+    "semantic_hash": ""
+  },
+  "src/adapters/db-drizzle-postgres/drizzle-trail-repository.ts": {
+    "mtime": 1796208633.8113613,
+    "seen": 1796208784.0589163,
+    "ast_hash": "a8328c54f26886640c31c1cd84183c4b",
+    "semantic_hash": ""
+  },
+  "src/adapters/db-drizzle-postgres/index.ts": {
+    "mtime": 1796208090.537562,
+    "seen": 1796208784.058918,
+    "ast_hash": "fc6665e2cb0b2b021080560fff455d01",
+    "semantic_hash": ""
+  },
+  "src/adapters/db-drizzle-postgres/schema.ts": {
+    "mtime": 1796208132.3526206,
+    "seen": 1796208784.0589197,
+    "ast_hash": "5bebe2c9b453ba82d7407898c82ead46",
+    "semantic_hash": ""
+  },
+  "src/adapters/db-memory/in-memory-gamification-repository.ts": {
+    "mtime": 1796208689.9737341,
+    "seen": 1796208784.0589216,
+    "ast_hash": "d9d6761aa04f011804a848bb454785ac",
+    "semantic_hash": ""
+  },
+  "tests/adapters/drizzle-pglite.test.ts": {
+    "mtime": 1796208090.854241,
+    "seen": 1796208784.06576,
+    "ast_hash": "242c2fda5c5bf3bf14d30c5f06251bed",
+    "semantic_hash": ""
+  },
+  "tests/adapters/in-memory-repositories.test.ts": {
+    "mtime": 1796207919.346261,
+    "seen": 1796208784.0659142,
+    "ast_hash": "b3321c3ac2e8f9e24c4d749ed6aed50b",
+    "semantic_hash": ""
+  },
+  "tests/contracts/gamification-schema.test.ts": {
+    "mtime": 1796208612.8492625,
+    "seen": 1796208784.0673752,
+    "ast_hash": "5a1e14182635571a30d975657d648048",
+    "semantic_hash": ""
+  },
+  "tests/contracts/repository-contract.ts": {
+    "mtime": 1796208652.133203,
+    "seen": 1796208784.067377,
+    "ast_hash": "4d801cf7dd8c5be6a5a5a62949a735dc",
+    "semantic_hash": ""
+  },
+  "tests/db/drizzle-postgres.pg.ts": {
+    "mtime": 1796208132.3666472,
+    "seen": 1796208784.0686927,
+    "ast_hash": "078950ef540e709855b1e93695498d21",
+    "semantic_hash": ""
+  },
+  "tests/db/pglite-db.ts": {
+    "mtime": 1796208090.6616356,
+    "seen": 1796208784.068695,
+    "ast_hash": "b1e4885b128c4682d0b38b84b3385e26",
+    "semantic_hash": ""
+  },
+  "tests/db/schema-and-concurrency.ts": {
+    "mtime": 1796208633.9272926,
+    "seen": 1796208784.068697,
+    "ast_hash": "28f27aedb9e0e78edde8821638132848",
+    "semantic_hash": ""
+  },
+  "vitest.db.config.ts": {
+    "mtime": 1796208121.9316545,
+    "seen": 1796208784.0702796,
+    "ast_hash": "e6e29b57ae3af52438785136e101b04d",
+    "semantic_hash": ""
+  },
   "package-lock.json": {
-    "mtime": 1796123107.162797,
-    "seen": 1796141579.2829797,
-    "ast_hash": "e05255d48aeb1818d8c4916b2d5a1024",
+    "mtime": 1796207804.308334,
+    "seen": 1796208784.0725312,
+    "ast_hash": "83c126b888558f021b0359e60f3b7a5f",
     "semantic_hash": ""
   }
 }

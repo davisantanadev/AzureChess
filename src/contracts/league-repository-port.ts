@@ -29,11 +29,16 @@ export interface LeagueRepositoryPort {
    * - Senão, entra em uma coorte da mesma `weekKey`/`tier` com menos de `COHORT_MAX_SIZE`
    *   membros, ou cria uma nova. O teto de 30 NUNCA pode ser excedido, nem sob concorrência
    *   (Drizzle: trava/contagem na mesma transação; in-memory: seção crítica).
+   *
+   * `nowMs` (relógio injetado pelo chamador, nunca o do banco) vira `joined_at` e o
+   * `updatedAtMs` inicial do membro novo, base do desempate do ranking. Membro já existente
+   * não tem `updatedAtMs` alterado.
    */
   findOrCreateOpenCohort(
     weekKey: IsoWeekKey,
     tier: LeagueTier,
-    userId: string
+    userId: string,
+    nowMs: number
   ): Promise<LeagueCohortRecord>;
 
   /**
@@ -51,6 +56,13 @@ export interface LeagueRepositoryPort {
    * não soma de novo (resolve sem efeito). Como a soma roda em transação separada da econômica,
    * no caminho `'duplicate'` da conclusão de lição o handler DEVE chamar `addWeeklyXp` de novo com
    * a mesma chave, cobrindo queda entre as duas transações.
+   *
+   * O escopo `(userId, idempotencyKey)` é GLOBAL (não por semana/coorte): o handler do PR 3.3 deve
+   * usar chave com a semana embutida (ex.: `${idempotencyKey}:league:${weekKey}`).
+   *
+   * Ordem de validação: 1) entrada (`delta` inteiro >= 0 e `idempotencyKey` não vazia; rejeita sem
+   * consumir a chave), 2) idempotência (chave já aplicada resolve sem efeito), 3) associação
+   * (rejeita se o usuário não for membro da coorte). Erros não incluem o `userId`.
    */
   addWeeklyXp(
     cohortId: string,

@@ -50,3 +50,41 @@ jobs:
 
       - name: Build de produção standalone
         run: npm run build
+
+  db:
+    name: Banco (Postgres 16, migrations e repositórios)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: azurechess
+          POSTGRES_PASSWORD: azurechess_ci_password
+          POSTGRES_DB: azurechess
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U azurechess -d azurechess"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://azurechess:azurechess_ci_password@localhost:5432/azurechess
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 24 LTS
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Aplicar migrations
+        run: npm run db:migrate
+
+      - name: Rodar suíte contra Postgres real
+        run: npm run test:db
