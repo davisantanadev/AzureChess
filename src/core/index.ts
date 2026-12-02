@@ -30,3 +30,33 @@ export {
 
 export { validateExerciseIntegrity } from './curriculum/validate-exercise';
 export type { ExerciseIntegrityResult } from './curriculum/validate-exercise';
+
+export {
+  continueLesson,
+  createLessonSession,
+  evaluateMoveAnswer,
+  getCurrentCard,
+  getLessonProgress,
+  getLessonSummary,
+  requestHint,
+  submitChoice,
+  submitMove,
+} from './curriculum/lesson-session';
+export type {
+  LessonCard,
+  LessonCardStatus,
+  LessonFeedbackSound,
+  LessonProgress,
+  LessonRetry,
+  LessonSessionMode,
+  LessonSessionOptions,
+  LessonSessionState,
+  LessonSummary,
+} from './curriculum/lesson-session';
+
+export {
+  applyPlacementTestResult,
+  completeLesson,
+  computeLessonStatuses,
+  createEmptyTrailProgress,
+} from './curriculum/trail-progress';
