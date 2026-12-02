@@ -1,0 +1,26 @@
+{
+  "exercise_id": "ex_l03_01",
+  "lesson_id": "lesson_03",
+  "type": "GUIDED_THEORY",
+  "elo_rating": 220,
+  "fen": "4k3/8/8/8/8/8/PPPPPPPP/R3K2R w KQ - 0 1",
+  "orientation": "white",
+  "tutor_prompt": "No roque pequeno, o Rei anda duas casas em direção à Torre de h1. Faça o roque pequeno!",
+  "solution_uci": ["e1g1"],
+  "arrows": [
+    {
+      "from": "e1",
+      "to": "g1",
+      "color": "yellow"
+    },
+    {
+      "from": "h1",
+      "to": "f1",
+      "color": "yellow"
+    }
+  ],
+  "hints": ["Mova o Rei de e1 para g1; a Torre pula para f1 sozinha."],
+  "feedback_success": "Roque feito! O Rei ficou protegido e a Torre entrou no jogo.",
+  "feedback_error": "Para rocar, arraste o Rei duas casas para a direita, até g1.",
+  "concept_tags": ["castling", "kingsideCastling"]
+}

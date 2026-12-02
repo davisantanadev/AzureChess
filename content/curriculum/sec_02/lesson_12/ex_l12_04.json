@@ -1,0 +1,18 @@
+{
+  "exercise_id": "ex_l12_04",
+  "lesson_id": "lesson_12",
+  "type": "PLAY_MOVE",
+  "elo_rating": 800,
+  "fen": "8/4k3/8/3K4/4P3/8/8/8 w - - 0 1",
+  "orientation": "white",
+  "tutor_prompt": "Só um lance de Rei vence este final. Use a oposição para abrir caminho ao peão!",
+  "solution_uci": ["d5e5"],
+  "arrows": [],
+  "hints": [
+    "Coloque seu Rei à frente do peão e de frente para o Rei preto.",
+    "Com os Reis frente a frente e as Pretas a jogar, o Rei preto precisa ceder."
+  ],
+  "feedback_success": "Oposição! O Rei preto terá de dar passagem e o seu Rei abre caminho ao peão.",
+  "feedback_error": "Esse lance deixa o Rei preto segurar o empate. Tome a oposição com Re5.",
+  "concept_tags": ["opposition", "kingPawnEnding"]
+}

@@ -1,0 +1,22 @@
+{
+  "exercise_id": "ex_l07_02",
+  "lesson_id": "lesson_07",
+  "type": "BLUNDER_CHECK",
+  "elo_rating": 450,
+  "fen": "3q2k1/5ppp/8/8/8/5N2/5PPP/6K1 b - - 0 1",
+  "orientation": "white",
+  "opponent_pre_move_uci": "d8g5",
+  "tutor_prompt": "A Dama preta foi para g5 sem olhar seu Cavalo. Puna o erro!",
+  "solution_uci": ["f3g5"],
+  "arrows": [
+    {
+      "from": "d8",
+      "to": "g5",
+      "color": "yellow"
+    }
+  ],
+  "hints": ["Quais casas o Cavalo em f3 ataca?"],
+  "feedback_success": "Dama capturada! Antes de mover, sempre veja o que as peças inimigas atacam.",
+  "feedback_error": "A Dama preta está numa casa atacada pelo seu Cavalo. Capture-a!",
+  "concept_tags": ["hangingPiece", "punishBlunder"]
+}

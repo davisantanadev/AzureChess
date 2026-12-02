@@ -1,0 +1,15 @@
+{
+  "exercise_id": "ex_place02_01",
+  "lesson_id": "placement_sec_02",
+  "type": "PLAY_MOVE",
+  "elo_rating": 420,
+  "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQK2R b KQkq - 0 5",
+  "orientation": "black",
+  "tutor_prompt": "Seu Rei ainda está no centro. Coloque-o em segurança com o roque pequeno!",
+  "solution_uci": ["e8g8"],
+  "arrows": [],
+  "hints": ["O Rei anda duas casas em direção à Torre de h8."],
+  "feedback_success": "Rei seguro! Esse é o lance mais natural da posição.",
+  "feedback_error": "Para rocar pequeno, mova o Rei de e8 para g8.",
+  "concept_tags": ["castling", "kingsideCastling"]
+}

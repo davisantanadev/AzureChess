@@ -1,0 +1,34 @@
+{
+  "exercise_id": "ex_l04_04",
+  "lesson_id": "lesson_04",
+  "type": "PLAY_MOVE",
+  "elo_rating": 380,
+  "fen": "8/2q1P3/5k2/8/8/8/6PP/6K1 w - - 0 1",
+  "orientation": "white",
+  "tutor_prompt": "Nem toda promoção pede Dama! Promova em e8 escolhendo a peça que dá xeque e ataca a Dama preta.",
+  "solution_uci": ["e7e8n"],
+  "arrows": [
+    {
+      "from": "e7",
+      "to": "e8",
+      "color": "yellow"
+    },
+    {
+      "from": "e8",
+      "to": "f6",
+      "color": "yellow"
+    },
+    {
+      "from": "e8",
+      "to": "c7",
+      "color": "yellow"
+    }
+  ],
+  "hints": [
+    "Do e8, que peça atacaria f6 e c7 ao mesmo tempo?",
+    "O Cavalo em e8 dá xeque e ataca a Dama: é um garfo!"
+  ],
+  "feedback_success": "Subpromoção genial! O Cavalo dá xeque e, no próximo lance, captura a Dama.",
+  "feedback_error": "Uma Dama em e8 não dá xeque e as Pretas continuam com a Dama. Pense no Cavalo.",
+  "concept_tags": ["promotion", "underpromotion", "knightFork"]
+}

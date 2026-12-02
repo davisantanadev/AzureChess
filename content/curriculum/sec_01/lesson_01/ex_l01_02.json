@@ -1,0 +1,29 @@
+{
+  "exercise_id": "ex_l01_02",
+  "lesson_id": "lesson_01",
+  "type": "GUIDED_THEORY",
+  "elo_rating": 120,
+  "fen": "8/p7/8/k7/8/8/8/2B4K w - - 0 1",
+  "orientation": "white",
+  "tutor_prompt": "O Bispo anda só na diagonal e nunca muda a cor da casa. Leve o Bispo até h6.",
+  "solution_uci": ["c1h6"],
+  "arrows": [
+    {
+      "from": "c1",
+      "to": "h6",
+      "color": "yellow"
+    },
+    {
+      "from": "c1",
+      "to": "a3",
+      "color": "yellow"
+    }
+  ],
+  "hints": [
+    "Siga a diagonal das casas escuras a partir de c1.",
+    "Passe por d2, e3, f4 e g5 sem parar."
+  ],
+  "feedback_success": "Perfeito! O Bispo cruzou o tabuleiro pela diagonal escura.",
+  "feedback_error": "O Bispo não anda em linha reta. Use a diagonal que sai de c1 rumo a h6.",
+  "concept_tags": ["pieceMovement", "bishopMovement"]
+}

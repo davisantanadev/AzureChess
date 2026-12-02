@@ -1,0 +1,21 @@
+{
+  "exercise_id": "ex_l12_02",
+  "lesson_id": "lesson_12",
+  "type": "PLAY_MOVE",
+  "elo_rating": 740,
+  "fen": "8/8/4k3/Q7/8/8/8/1R5K w - - 0 1",
+  "orientation": "white",
+  "tutor_prompt": "A Dama fecha a 5ª fileira. Suba a escadinha: empurre o Rei preto para a 7ª fileira com xeque!",
+  "solution_uci": ["b1b6"],
+  "arrows": [
+    {
+      "from": "a5",
+      "to": "h5",
+      "color": "yellow"
+    }
+  ],
+  "hints": ["A Dama deve continuar cortando a 5ª fileira.", "Dê xeque com a Torre na 6ª fileira."],
+  "feedback_success": "Mais um degrau! O Rei preto é empurrado para a 7ª fileira.",
+  "feedback_error": "Mantenha a Dama na 5ª fileira e dê xeque com a Torre na 6ª.",
+  "concept_tags": ["ladderMate", "queenAndRook"]
+}
