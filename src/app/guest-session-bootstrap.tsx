@@ -22,6 +22,15 @@ export function isGuestBootstrapRunning(): boolean {
   return started !== null;
 }
 
+/**
+ * O bootstrap já terminou (com sucesso ou falha) nesta aba e não há execução em andamento: sem
+ * sessão, a UI não deve mais esperar (mostra "indisponível"/erro com "Tentar de novo"). Falso em
+ * rotas sem `GuestSessionBootstrap` (nunca rodou), onde nada é criado nem se espera.
+ */
+export function hasGuestBootstrapFinished(): boolean {
+  return started === null && (completed || failedAttempts > 0);
+}
+
 /** O bootstrap ainda pode ser (re)tentado: não concluiu e não esgotou o teto de tentativas. */
 export function canRetryGuestBootstrap(): boolean {
   return !completed && started === null && failedAttempts < MAX_BOOTSTRAP_ATTEMPTS;

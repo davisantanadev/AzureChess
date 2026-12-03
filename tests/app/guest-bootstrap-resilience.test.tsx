@@ -82,10 +82,18 @@ describe('bootstrap resiliente (I3)', () => {
     expect(authMock.getSession).toHaveBeenCalledTimes(MAX_BOOTSTRAP_ATTEMPTS);
   });
 
-  it('HUD sem sessão dispara o bootstrap e vira "unavailable" após falha', async () => {
+  it('HUD com o bootstrap do layout, sem sessão, vira "unavailable" após falha', async () => {
     authMock.getSession.mockResolvedValue(noSession);
     authMock.signIn.anonymous.mockResolvedValue({ data: null, error: { status: 500 } });
-    render(wrap(new QueryClient(), <GamificationHudSlot />));
+    render(
+      wrap(
+        new QueryClient(),
+        <>
+          <GuestSessionBootstrap />
+          <GamificationHudSlot />
+        </>
+      )
+    );
     await waitFor(() => expect(authMock.signIn.anonymous).toHaveBeenCalled());
     await waitFor(() => expect(screen.getByTestId('hud')).toHaveTextContent('unavailable'));
   });

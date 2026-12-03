@@ -8,6 +8,7 @@ import {
   ShopItemSchema,
   TrailProgressSnapshotSchema,
   type LeagueCohortView,
+  type BoardThemeId,
   type LessonCompletionReward,
   type ShopItemId,
   type TrailProgressSnapshot,
@@ -91,6 +92,9 @@ export const PurchaseResponseSchema = z.object({
   ownedItemIds: z.array(ShopItemIdSchema),
 });
 export type PurchaseResponse = z.infer<typeof PurchaseResponseSchema>;
+
+export const EquipResponseSchema = z.object({ equippedBoardTheme: BoardThemeIdSchema });
+export type EquipResponse = z.infer<typeof EquipResponseSchema>;
 
 const ErrorBodySchema = z.object({
   error: z.object({ code: z.string(), message: z.string() }),
@@ -224,6 +228,16 @@ export function createGamificationHttpClient(options: GamificationHttpClientOpti
       call('/api/shop/purchase', PurchaseResponseSchema, {
         method: 'POST',
         body: { itemId: input.itemId },
+        idempotencyKey: input.idempotencyKey,
+      }),
+
+    equip: (input: {
+      idempotencyKey: string;
+      themeId: BoardThemeId;
+    }): Promise<GamificationHttpResult<EquipResponse>> =>
+      call('/api/shop/equip', EquipResponseSchema, {
+        method: 'POST',
+        body: { themeId: input.themeId },
         idempotencyKey: input.idempotencyKey,
       }),
 

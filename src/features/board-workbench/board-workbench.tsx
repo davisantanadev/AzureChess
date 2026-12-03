@@ -1,6 +1,7 @@
 'use client';
 
 import * as React from 'react';
+import Link from 'next/link';
 import {
   AlertTriangle,
   Eye,
@@ -278,7 +279,7 @@ export function BoardWorkbench({ audioPort }: BoardWorkbenchProps): React.JSX.El
             </div>
           </div>
 
-          <div className="order-2 flex items-center gap-2.5 lg:order-3">
+          <div className="order-2 flex flex-wrap items-center gap-2.5 lg:order-3">
             <span
               data-testid="workbench-status-badge"
               className={cn(
@@ -297,6 +298,12 @@ export function BoardWorkbench({ audioPort }: BoardWorkbenchProps): React.JSX.El
             </span>
 
             <AppNav />
+            <Link
+              href="/design-system"
+              className="inline-flex min-h-11 items-center px-2 text-xs font-bold text-ac-text-muted underline underline-offset-2 hover:text-ac-text focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[var(--ac-focus-ring)]"
+            >
+              Design System
+            </Link>
           </div>
         </div>
       </header>

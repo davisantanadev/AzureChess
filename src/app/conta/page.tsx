@@ -1,21 +1,26 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import { GamificationHudSlot } from '@/app/_client/gamification-hud-slot';
+import { AppNav } from '@/shared/design-system/app-nav';
+import { AccountRoot } from './_components/account-root';
 
 export const metadata: Metadata = {
   title: 'Conta · AzureChess',
   robots: { index: false, follow: false },
 };
 
-/** Página provisória até o PR 3.5 (criar conta e salvar progresso). */
 export default function ContaPage() {
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col items-start justify-center gap-4 px-4 py-8">
-      <h1 className="font-display text-2xl font-bold tracking-tight">Conta</h1>
-      <p>Em breve: criar conta e salvar progresso.</p>
-      <p className="text-ac-text-muted">Por enquanto, seu avanço fica salvo neste aparelho.</p>
-      <Link href="/aprender" className="font-bold underline">
-        Voltar para Aprender
-      </Link>
-    </main>
+    <div className="min-h-dvh bg-ac-bg text-ac-text">
+      <header className="border-b-2 border-ac-border bg-ac-surface/90">
+        <div className="mx-auto flex w-full max-w-3xl flex-wrap items-center justify-between gap-3 px-4 py-3">
+          <h1 className="font-display text-2xl font-bold tracking-tight">Conta</h1>
+          <AppNav />
+        </div>
+      </header>
+      <main className="mx-auto w-full max-w-xl px-4 py-6">
+        <GamificationHudSlot className="mb-4" />
+        <AccountRoot />
+      </main>
+    </div>
   );
 }
