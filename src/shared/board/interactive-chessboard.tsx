@@ -71,20 +71,21 @@ const ARROW_STROKE_WIDTH = 1.85;
 const ARROW_START_OFFSET = 2.2;
 const ARROW_END_OFFSET = 3.2;
 
-const LIGHT_SQUARE_STYLE: React.CSSProperties = { backgroundColor: '#EEF6FA' };
-const DARK_SQUARE_STYLE: React.CSSProperties = { backgroundColor: '#4A89B8' };
+/** Cores das casas e das coordenadas vêm de CSS vars: o tema equipado troca `data-board-theme` no <html>. */
+const LIGHT_SQUARE_STYLE: React.CSSProperties = { backgroundColor: 'var(--ac-board-light)' };
+const DARK_SQUARE_STYLE: React.CSSProperties = { backgroundColor: 'var(--ac-board-dark)' };
 const DROP_SQUARE_STYLE: React.CSSProperties = {
   boxShadow: 'inset 0 0 0 3px rgba(28, 176, 246, 0.78)',
 };
 const LIGHT_NOTATION_STYLE: React.CSSProperties = {
-  color: '#4A89B8',
+  color: 'var(--ac-board-coord-on-light)',
   fontFamily: 'var(--font-mono)',
   fontWeight: 700,
   fontSize: '11px',
   lineHeight: 1,
 };
 const DARK_NOTATION_STYLE: React.CSSProperties = {
-  color: '#EEF6FA',
+  color: 'var(--ac-board-coord-on-dark)',
   fontFamily: 'var(--font-mono)',
   fontWeight: 700,
   fontSize: '11px',

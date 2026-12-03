@@ -9,5 +9,7 @@ export { getProfileView } from './profile-view';
 export type { ProfileView } from './profile-view';
 export { equip, purchase } from './shop';
 export type { EquipOutcome, PurchaseOutcome } from './shop';
+export { normalizeIanaTimeZone, updateTimezone } from './update-timezone';
+export type { TimezoneUpdateOutcome } from './update-timezone';
 export { rejected } from './types';
 export type { GamificationUseCaseDeps, IdempotentInput, UseCaseResult } from './types';

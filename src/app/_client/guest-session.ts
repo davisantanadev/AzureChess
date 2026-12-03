@@ -11,7 +11,13 @@ export interface AuthErrorLike {
 
 export interface GuestAuthClient {
   getSession(): Promise<{
-    data: { user?: { isAnonymous?: boolean | null; name?: string | null } | null } | null;
+    data: {
+      user?: {
+        isAnonymous?: boolean | null;
+        name?: string | null;
+        email?: string | null;
+      } | null;
+    } | null;
     error: AuthErrorLike | null;
   }>;
   signIn: {
@@ -22,7 +28,7 @@ export interface GuestAuthClient {
 export type SessionInfo =
   /** `settled`: o bootstrap desistiu de criar sessão (offline/429), a UI não deve esperar. */
   | { hasSession: false; settled?: boolean }
-  | { hasSession: true; isAnonymous: boolean; name: string | null };
+  | { hasSession: true; isAnonymous: boolean; name: string | null; email?: string };
 
 /** Lê a sessão atual. Falha de rede/servidor propaga (o TanStack Query decide o retry). */
 export async function readSessionInfo(auth: GuestAuthClient): Promise<SessionInfo> {
@@ -31,7 +37,15 @@ export async function readSessionInfo(auth: GuestAuthClient): Promise<SessionInf
   const user = data?.user;
   if (!user) return { hasSession: false };
   const name = user.name?.trim() ? user.name : null;
-  return { hasSession: true, isAnonymous: user.isAnonymous === true, name };
+  const isAnonymous = user.isAnonymous === true;
+  // E-mail só de conta (o de convidado é sintético e não deve aparecer na UI).
+  const email = !isAnonymous && typeof user.email === 'string' ? user.email : undefined;
+  return {
+    hasSession: true,
+    isAnonymous,
+    name,
+    ...(email !== undefined ? { email } : {}),
+  };
 }
 
 export type EnsureGuestSessionResult = 'existing' | 'created' | 'failed';

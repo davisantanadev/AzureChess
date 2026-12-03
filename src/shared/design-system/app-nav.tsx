@@ -7,8 +7,10 @@ import { cn } from '@/shared/lib/cn';
 
 const NAV_ITEMS = [
   { href: '/aprender', label: 'Aprender' },
+  { href: '/ligas', label: 'Ligas' },
+  { href: '/loja', label: 'Loja' },
   { href: '/', label: 'Bancada FEN' },
-  { href: '/design-system', label: 'Design System' },
+  { href: '/conta', label: 'Conta' },
 ] as const;
 
 function isActive(pathname: string | null, href: string): boolean {

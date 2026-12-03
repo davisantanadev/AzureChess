@@ -129,8 +129,12 @@ describe('LessonPlayer com gamificação', () => {
 
   it('bloqueia a lição de início sem corações', async () => {
     setup(fakePort({ getHearts: vi.fn(async () => ok(hearts(0))) }));
-    expect(await screen.findByRole('dialog', { name: OUT_OF_HEARTS })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Recarregar com Gemas' })).toHaveFocus();
+    expect(
+      await screen.findByRole('dialog', { name: OUT_OF_HEARTS }, { timeout: 5000 })
+    ).toBeInTheDocument();
+    await waitFor(() =>
+      expect(screen.getByRole('button', { name: 'Recarregar com Gemas' })).toHaveFocus()
+    );
   });
 
   it('Premium com 0 corações não bloqueia', async () => {

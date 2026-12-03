@@ -28,9 +28,7 @@
   --ac-streak-lip: #e07e00;
   --ac-focus-ring: #0b74b8;
 
-  /* Tabuleiro "Azure Slate" */
-  --ac-board-light: #eef6fa;
-  --ac-board-dark: #4a89b8;
+  /* Destaques do tabuleiro (comuns a todos os temas) */
   --ac-board-last-move: rgba(132, 216, 255, 0.42);
   --ac-board-selected: rgba(255, 200, 0, 0.5);
   --ac-board-check: radial-gradient(circle, #ff4b4b 0%, rgba(255, 75, 75, 0) 72%);
@@ -102,6 +100,41 @@
   --ac-section-4-lip: #5b21b6;
   --ac-section-5-lip: #9f1239;
   --ac-section-6-lip: #cc9200;
+}
+
+/*
+ * Temas de tabuleiro (loja). `azure_slate` é o padrão (:root, sem atributo); os demais entram via
+ * `data-board-theme` no <html> (BoardThemeSync) e também em qualquer elemento (prévias da loja).
+ * Cada tema define as casas e a cor das coordenadas sobre casa clara/escura (>= 4,5:1; ver DESIGN.md).
+ * Devem vir DEPOIS de :root/[data-theme] (mesma especificidade: a ordem decide).
+ */
+:root,
+[data-board-theme='azure_slate'] {
+  --ac-board-light: #eef6fa;
+  --ac-board-dark: #4c8bba;
+  --ac-board-coord-on-light: #1f5580;
+  --ac-board-coord-on-dark: #131f24;
+}
+
+[data-board-theme='board_theme_emerald'] {
+  --ac-board-light: #edf6e6;
+  --ac-board-dark: #46a06a;
+  --ac-board-coord-on-light: #1b5233;
+  --ac-board-coord-on-dark: #131f24;
+}
+
+[data-board-theme='board_theme_classic_wood'] {
+  --ac-board-light: #f9eeda;
+  --ac-board-dark: #9a6b3c;
+  --ac-board-coord-on-light: #5e3a18;
+  --ac-board-coord-on-dark: #ffffff;
+}
+
+[data-board-theme='board_theme_royal_night'] {
+  --ac-board-light: #e4e9f7;
+  --ac-board-dark: #5a6bb0;
+  --ac-board-coord-on-light: #26346b;
+  --ac-board-coord-on-dark: #ffffff;
 }
 
 [data-colorblind='true'] {

@@ -9,22 +9,26 @@ import { AppNav } from '@/shared/design-system/app-nav';
 describe('AppNav', () => {
   afterEach(cleanup);
 
-  it('expõe os 3 links na navegação principal', () => {
+  it('expõe os 5 links na navegação principal', () => {
     render(<AppNav />);
     const nav = screen.getByRole('navigation', { name: 'Navegação principal' });
     expect(nav).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Aprender' })).toHaveAttribute('href', '/aprender');
     expect(screen.getByRole('link', { name: 'Bancada FEN' })).toHaveAttribute('href', '/');
-    expect(screen.getByRole('link', { name: 'Design System' })).toHaveAttribute(
-      'href',
-      '/design-system'
-    );
+    expect(screen.getByRole('link', { name: 'Ligas' })).toHaveAttribute('href', '/ligas');
+    expect(screen.getByRole('link', { name: 'Loja' })).toHaveAttribute('href', '/loja');
+    expect(screen.getByRole('link', { name: 'Conta' })).toHaveAttribute('href', '/conta');
+    expect(screen.getAllByRole('link')).toHaveLength(5);
+    expect(screen.queryByRole('link', { name: 'Design System' })).not.toBeInTheDocument();
   });
 
   it.each([
     ['/', 'Bancada FEN'],
     ['/aprender', 'Aprender'],
-    ['/design-system', 'Design System'],
+    ['/ligas', 'Ligas'],
+    ['/loja', 'Loja'],
+    ['/conta', 'Conta'],
+    ['/aprender/licao/abc', 'Aprender'],
   ])('marca aria-current apenas no link ativo para %s', (path, label) => {
     pathnameMock.mockReturnValue(path);
     render(<AppNav />);

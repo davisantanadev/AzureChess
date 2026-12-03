@@ -47,11 +47,31 @@ Justificativa: branco sobre azul/teal claros falhava AA; usa-se a tinta escura d
 
 | Token CSS | Papel | Valor |
 | --- | --- | --- |
-| `--ac-board-light` | Casas claras | `#EEF6FA` |
-| `--ac-board-dark` | Casas escuras | `#4A89B8` |
+| `--ac-board-light` | Casas claras (tema padrão; muda por tema, ver abaixo) | `#EEF6FA` |
+| `--ac-board-dark` | Casas escuras (tema padrão) | `#4C8BBA` (era `#4A89B8`: ajuste mínimo para a coordenada atingir 4,5:1) |
+| `--ac-board-coord-on-light` | Cor das coordenadas sobre casa clara | `#1F5580` |
+| `--ac-board-coord-on-dark` | Cor das coordenadas sobre casa escura | `#131F24` |
 | `--ac-board-last-move` | Destaque de último lance | `rgba(132, 216, 255, 0.42)` |
 | `--ac-board-selected` | Casa selecionada | `rgba(255, 200, 0, 0.50)` |
 | `--ac-board-check` | Rei em xeque (gradiente radial) | `radial-gradient(circle, #FF4B4B 0%, rgba(255, 75, 75, 0) 72%)` |
+
+### Temas de Tabuleiro (Loja)
+
+O `InteractiveChessboard` lê as casas e as coordenadas de CSS vars. O tema equipado no perfil vira `data-board-theme` no `<html>` (`BoardThemeSync`; `azure_slate` = sem atributo, valores do `:root`). O mesmo atributo em qualquer elemento redefine as vars só ali, o que alimenta as prévias 4×4 da loja. Os blocos de tema ficam em `globals.css` depois de `:root`/`[data-theme]` (mesma especificidade: a ordem decide). Casas e coordenadas independem de claro/escuro e do modo daltônico; só setas e dicas mudam no modo daltônico.
+
+| `data-board-theme` | Nome | Preço | Casa clara | Casa escura | Coord. sobre clara | Coord. sobre escura |
+| --- | --- | --- | --- | --- | --- | --- |
+| (ausente) / `azure_slate` | Azure Slate | grátis | `#EEF6FA` | `#4C8BBA` | `#1F5580` = 7,19:1 | `#131F24` = 4,57:1 |
+| `board_theme_emerald` | Esmeralda Tática | 300 | `#EDF6E6` | `#46A06A` | `#1B5233` = 8,22:1 | `#131F24` = 5,20:1 |
+| `board_theme_classic_wood` | Madeira Clássica | 400 | `#F9EEDA` | `#9A6B3C` | `#5E3A18` = 8,72:1 | `#FFFFFF` = 4,62:1 |
+| `board_theme_royal_night` | Noite Real | 500 | `#E4E9F7` | `#5A6BB0` | `#26346B` = 9,69:1 | `#FFFFFF` = 5,04:1 |
+
+Regras e razões:
+
+- **Coordenadas (texto de 11px):** >= 4,5:1 em todos os temas, validado por `tests/features/shop-board-theme-contrast.test.tsx` lendo o CSS. Casas escuras de tom médio (Azure, Esmeralda) usam tinta `#131F24`; as mais escuras (Madeira, Noite) usam branco. O Azure Slate antigo (`#4A89B8` com coordenada `#EEF6FA`) dava 3,4:1, abaixo do mínimo; por isso a casa escura subiu de `#4A89B8` para `#4C8BBA` (diferença imperceptível) e a coordenada passou a ser tinta escura.
+- **Peças pretas:** casas escuras mantêm luminância entre 0,13 e 0,28, o que dá >= 3,4:1 para peças `#1B1B1B` e >= 4,5:1 para coordenada branca/tinta. Não usar casas escuras abaixo disso (Noite Real foi clareada de `#34447F` para `#5A6BB0` por isso).
+- **Setas Okabe-Ito:** as cores não mudam por tema (seção 5). O contraste das setas contra as casas é baixo já no Azure Slate (traço de 1,85 sem contorno: bom `#58CC02` ~1,9:1; ameaça `#FF4B4B` ~3,0:1 sobre a casa clara); por isso a identidade vem do padrão de traço e da ponta, nunca da cor. Os temas novos foram escolhidos para manter >= 80% do melhor contraste de cada seta do Azure Slate (testado).
+- **Destaques (`lastMove`, `selected`, `hint`, `check`):** são camadas translúcidas sobre a casa do tema; o contraste das coordenadas sob essas camadas não foi medido.
 
 ---
 

@@ -106,9 +106,66 @@ const COLOR_TOKENS: readonly ColorTokenItem[] = [
   {
     token: '--ac-board-dark',
     role: 'Casas escuras ("Azure Slate")',
-    lightHex: '#4A89B8',
-    darkHex: '#4A89B8',
+    lightHex: '#4C8BBA',
+    darkHex: '#4C8BBA',
     previewStyle: 'var(--ac-board-dark)',
+  },
+  {
+    token: '--ac-board-coord-on-light',
+    role: 'Coordenadas sobre casa clara (>= 4,5:1)',
+    lightHex: '#1F5580',
+    darkHex: '#1F5580',
+    previewStyle: 'var(--ac-board-coord-on-light)',
+  },
+  {
+    token: '--ac-board-coord-on-dark',
+    role: 'Coordenadas sobre casa escura (>= 4,5:1)',
+    lightHex: '#131F24',
+    darkHex: '#131F24',
+    previewStyle: 'var(--ac-board-coord-on-dark)',
+  },
+];
+
+/** Temas de tabuleiro (valores de `src/app/globals.css`, blocos `[data-board-theme]`). */
+const BOARD_THEMES: ReadonlyArray<{
+  id: string;
+  name: string;
+  light: string;
+  dark: string;
+  coordOnLight: string;
+  coordOnDark: string;
+}> = [
+  {
+    id: 'azure_slate',
+    name: 'Azure Slate (grátis)',
+    light: '#EEF6FA',
+    dark: '#4C8BBA',
+    coordOnLight: '#1F5580',
+    coordOnDark: '#131F24',
+  },
+  {
+    id: 'board_theme_emerald',
+    name: 'Esmeralda Tática',
+    light: '#EDF6E6',
+    dark: '#46A06A',
+    coordOnLight: '#1B5233',
+    coordOnDark: '#131F24',
+  },
+  {
+    id: 'board_theme_classic_wood',
+    name: 'Madeira Clássica',
+    light: '#F9EEDA',
+    dark: '#9A6B3C',
+    coordOnLight: '#5E3A18',
+    coordOnDark: '#FFFFFF',
+  },
+  {
+    id: 'board_theme_royal_night',
+    name: 'Noite Real',
+    light: '#E4E9F7',
+    dark: '#5A6BB0',
+    coordOnLight: '#26346B',
+    coordOnDark: '#FFFFFF',
   },
 ];
 
@@ -303,6 +360,33 @@ export default function DesignSystemPage() {
               </div>
             ))}
           </div>
+
+          <h3 className="font-display text-lg font-bold">Temas de tabuleiro</h3>
+          <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {BOARD_THEMES.map((theme) => (
+              <li
+                key={theme.id}
+                className="flex items-center gap-3.5 rounded-2xl border-2 border-ac-border bg-ac-surface p-3.5"
+              >
+                <div
+                  className="flex shrink-0 overflow-hidden rounded-xl border-2 border-ac-border"
+                  aria-hidden="true"
+                >
+                  <span className="h-12 w-6" style={{ background: theme.light }} />
+                  <span className="h-12 w-6" style={{ background: theme.dark }} />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className="text-sm font-bold text-ac-text">{theme.name}</p>
+                  <p className="font-mono-notation text-[11px] font-medium text-ac-text-muted">
+                    Clara {theme.light} · Escura {theme.dark}
+                  </p>
+                  <p className="font-mono-notation text-[11px] font-medium text-ac-text-muted">
+                    Coord. sobre clara {theme.coordOnLight} · sobre escura {theme.coordOnDark}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </section>
 
         {/* 2. Botões 3D Táteis (JuicyButton) */}

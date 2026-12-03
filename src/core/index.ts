@@ -128,8 +128,10 @@ export {
   getProfileView,
   importLocalTrailSnapshot,
   migrateGuestProgress,
+  normalizeIanaTimeZone,
   purchase,
   recordMistake,
+  updateTimezone,
 } from './gamification/use-cases';
 export type {
   CompleteLessonInput,
@@ -141,5 +143,6 @@ export type {
   MigrationOutcome,
   ProfileView,
   PurchaseOutcome,
+  TimezoneUpdateOutcome,
   UseCaseResult,
 } from './gamification/use-cases';
