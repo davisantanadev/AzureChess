@@ -85,3 +85,49 @@ export type {
   LeagueCohortRecord,
   LeagueRepositoryPort,
 } from './league-repository-port';
+
+export { EngineAnalysisResultSchema, EngineScoreSchema, MultiPvLineSchema } from './engine-port';
+export type {
+  CancellationSignal,
+  EngineAnalysisResult,
+  EngineEvaluateOptions,
+  EnginePort,
+  EngineScore,
+  MultiPvLine,
+} from './engine-port';
+
+export {
+  BOT_ASSIST_MODES,
+  BOT_MOVE_SOURCES,
+  BotAssistModeSchema,
+  BotMoveResultSchema,
+  BotMoveSourceSchema,
+  BotProfileSchema,
+  GUILD_BOT_PROFILES,
+} from './bot-port';
+export type {
+  BotAssistMode,
+  BotChooseMoveOptions,
+  BotMoveResult,
+  BotMoveSource,
+  BotPort,
+  BotProfile,
+} from './bot-port';
+
+export {
+  ClassificationCountsSchema,
+  GameReviewReportSchema,
+  MOVE_CLASSIFICATIONS,
+  MoveClassificationSchema,
+  PlayerReviewSummarySchema,
+  RetryPuzzleSchema,
+  ReviewedMoveSchema,
+} from './game-review-schema';
+export type {
+  ClassificationCounts,
+  GameReviewReport,
+  MoveClassification,
+  PlayerReviewSummary,
+  RetryPuzzle,
+  ReviewedMove,
+} from './game-review-schema';
