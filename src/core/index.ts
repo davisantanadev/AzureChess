@@ -28,6 +28,26 @@ export {
   loadChessPosition,
 } from './chess/chess-engine-rules';
 
+export {
+  computeMoveAccuracy,
+  computePlayerAccuracy,
+  normalizeScoreForMover,
+  scoreToWinPercent,
+} from './review/win-percent';
+
+export {
+  OPENING_BOOK_ENTRIES,
+  findOpeningBookMove,
+  isOpeningBookMove,
+} from './review/opening-book-lite';
+export type { OpeningBookEntry, OpeningBookMatch } from './review/opening-book-lite';
+
+export { buildGameReviewReport, classifyMove, extractRetryPuzzles } from './review/classify-move';
+export type { ClassifyMoveInput, ClassifyMoveResult } from './review/classify-move';
+
+export { createEngineAlternativeMoveValidator } from './review/alternative-move-evaluator';
+export type { EngineAlternativeMoveValidatorOptions } from './review/alternative-move-evaluator';
+
 export { validateExerciseIntegrity } from './curriculum/validate-exercise';
 export type { ExerciseIntegrityResult } from './curriculum/validate-exercise';
 
